@@ -1,0 +1,22 @@
+﻿# CAFM P16 - Encargar la Inspeccion geologica nacional (abre je_ca_national_geological_survey)
+ca_decision_geological_survey = {
+	is_shown = {
+		is_ca_culture_country = yes
+		NOT = { has_journal_entry = je_ca_national_geological_survey }
+		NOT = { has_variable = ca_survey_completed }
+	}
+
+	possible = {
+		has_technology_researched = prospecting
+		ca_mm_can_pay = { VALUE = ca_money_medium }
+	}
+
+	when_taken = {
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		add_journal_entry = { type = je_ca_national_geological_survey }
+	}
+
+	ai_chance = {
+		value = 50
+	}
+}

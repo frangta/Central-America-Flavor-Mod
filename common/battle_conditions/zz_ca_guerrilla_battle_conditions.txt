@@ -1,0 +1,79 @@
+﻿# CAFM P15 - Condiciones de batalla de la guerra de guerrillas de Guanacaste.
+# Copias de battle_condition_guerilla_* de vanilla, con is_in_ca_guerilla_war.
+# Con peso alto salen casi siempre frente a las normales (peso ~1).
+
+battle_condition_ca_guerrilla_skirmish = {
+	icon = "gfx/interface/icons/battle_conditions/battle_condition_careful_maneuver.dds"
+
+	modifier = {
+		battle_casualties_mult = -0.9
+		unit_morale_loss_mult = 0.5
+		unit_morale_damage_mult = 0.5
+	}
+
+	possible = {
+		scope:character ?= {
+			has_role_of_type = general
+			owner ?= {
+				is_in_ca_guerilla_war = yes
+			}
+		}
+	}
+
+	weight = {
+		value = 100
+	}
+}
+
+battle_condition_ca_guerrilla_ambush = {
+	icon = "gfx/interface/icons/battle_conditions/battle_condition_aggressive_maneuver.dds"
+
+	modifier = {
+		battle_casualties_mult = -0.9
+		unit_morale_loss_mult = 0.25
+		unit_morale_damage_mult = 1.5
+	}
+
+	possible = {
+		scope:character ?= {
+			has_role_of_type = general
+			owner ?= {
+				is_in_ca_guerilla_war = yes
+			}
+		}
+	}
+
+	weight = {
+		value = 25
+		multiply = {
+			value = 1
+			scope:character ?= {
+				add = modifier:character_battle_condition_guerilla_ambush_mult
+			}
+			min = 0
+		}
+	}
+}
+
+battle_condition_ca_guerrilla_disarray = {
+	icon = "gfx/interface/icons/battle_conditions/battle_condition_broken_supply_line.dds"
+
+	modifier = {
+		battle_casualties_mult = -0.9
+		unit_morale_loss_mult = 0.75
+		unit_morale_damage_mult = 0.25
+	}
+
+	possible = {
+		scope:character ?= {
+			has_role_of_type = general
+			owner ?= {
+				is_in_ca_guerilla_war = yes
+			}
+		}
+	}
+
+	weight = {
+		value = 50
+	}
+}

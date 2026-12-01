@@ -1,0 +1,166 @@
+﻿# CAFM P15 - Acciones de los subditos subnacionales. No se pueden elegir en la interfaz.
+
+ca_municipalidad = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	# Solo por script
+	selectable = {
+		always = no
+	}
+
+	potential = {
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+		}
+	}
+
+	pact = {
+		cost = 0
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+		target_requires_approval_to_break = no
+		subject_type = subject_type_ca_municipalidad
+
+		actor_can_break = {
+			is_diplomatic_play_committed_participant = no
+		}
+		target_can_break = {
+			always = no
+		}
+	}
+
+	ai = {
+		will_propose = {
+			always = no
+		}
+		will_break = {
+			always = no
+		}
+		propose_score = {
+			value = 0
+		}
+		propose_break_score = {
+			value = 0
+		}
+		accept_score = {
+			value = 0
+		}
+		junior_accept_score = {
+			value = 0
+		}
+	}
+}
+
+ca_province = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	# Solo por script
+	selectable = {
+		always = no
+	}
+
+	potential = {
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+		}
+	}
+
+	pact = {
+		cost = 0
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+		target_requires_approval_to_break = no
+		subject_type = subject_type_ca_province
+
+		actor_can_break = {
+			is_diplomatic_play_committed_participant = no
+		}
+		target_can_break = {
+			always = no
+		}
+	}
+
+	ai = {
+		will_propose = {
+			always = no
+		}
+		will_break = {
+			always = no
+		}
+		propose_score = {
+			value = 0
+		}
+		propose_break_score = {
+			value = 0
+		}
+		accept_score = {
+			value = 0
+		}
+		junior_accept_score = {
+			value = 0
+		}
+	}
+}
+
+ca_partido = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	# Solo por script
+	selectable = {
+		always = no
+	}
+
+	potential = {
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+		}
+	}
+
+	pact = {
+		cost = 0
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+		target_requires_approval_to_break = no
+		subject_type = subject_type_ca_partido
+
+		actor_can_break = {
+			is_diplomatic_play_committed_participant = no
+		}
+		target_can_break = {
+			always = no
+		}
+	}
+
+	ai = {
+		will_propose = {
+			always = no
+		}
+		will_break = {
+			always = no
+		}
+		propose_score = {
+			value = 0
+		}
+		propose_break_score = {
+			value = 0
+		}
+		accept_score = {
+			value = 0
+		}
+		junior_accept_score = {
+			value = 0
+		}
+	}
+}
