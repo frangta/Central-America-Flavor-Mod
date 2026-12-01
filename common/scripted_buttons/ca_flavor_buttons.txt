@@ -140,10 +140,10 @@
 
 # CAFM F9: je_restore_order_cos_button reescrito o borrado (ver el final del archivo)
 # CAFM F9: je_restore_order_els_button reescrito o borrado (ver el final del archivo)
-fund_survey_expedition = {
+fund_survey_expedition = { # CAFM P16: cada 6 meses, coste mediano del mod
     name = "FUND_SURVEY_EXPEDITION"
     desc = "FUND_SURVEY_EXPEDITION_DESC"
-    
+
     visible = {
         has_journal_entry = je_ca_national_geological_survey
     }
@@ -151,27 +151,28 @@ fund_survey_expedition = {
     possible = {
         has_variable = ca_survey_progress
         var:ca_survey_progress < 100
-        gold_reserves >= 2000
+        custom_tooltip = {
+            text = ca_survey_fund_cooldown_tt
+            NOT = { has_variable = ca_survey_fund_cd }
+        }
+        ca_mm_can_pay = { VALUE = ca_money_medium }
     }
 
     effect = {
-        add_treasury = -2000
+        add_treasury = { value = ca_money_medium multiply = -1 }
         change_variable = {
             name = ca_survey_progress
             add = 10
         }
+        set_variable = { name = ca_survey_fund_cd days = 180 }
     }
 
     ai_chance = {
-        value = 10
-        if = {
-            limit = { gold_reserves >= 10000 }
-            add = 40
-        }
+        value = 20
     }
 }
 
-hire_foreign_geologists = {
+hire_foreign_geologists = { # CAFM P16: cada ano, coste grande, como mucho 3 veces
     name = "HIRE_FOREIGN_GEOLOGISTS"
     desc = "HIRE_FOREIGN_GEOLOGISTS_DESC"
 
@@ -182,27 +183,38 @@ hire_foreign_geologists = {
     possible = {
         has_variable = ca_survey_progress
         var:ca_survey_progress < 100
-        gold_reserves >= 5000
+        custom_tooltip = {
+            text = ca_survey_geologists_cooldown_tt
+            NOT = { has_variable = ca_survey_geologists_cd }
+        }
+        custom_tooltip = {
+            text = ca_survey_geologists_max_tt
+            OR = {
+                NOT = { has_variable = ca_survey_geologists_count }
+                var:ca_survey_geologists_count < 3
+            }
+        }
+        ca_mm_can_pay = { VALUE = ca_money_large }
     }
 
     effect = {
-        add_treasury = -5000
-        
-        # CAFM: los geologos extranjeros enojan a los campesinos (antes every_state_pop, que no existe)
+        add_treasury = { value = ca_money_large multiply = -1 }
+        # Los geologos extranjeros enojan a los campesinos
         add_radicals = { value = 0.05 interest_group = ig:ig_rural_folk }
-        
         change_variable = {
             name = ca_survey_progress
-            add = 25
+            add = 20
         }
+        set_variable = { name = ca_survey_geologists_cd days = 365 }
+        if = {
+            limit = { NOT = { has_variable = ca_survey_geologists_count } }
+            set_variable = { name = ca_survey_geologists_count value = 0 }
+        }
+        change_variable = { name = ca_survey_geologists_count add = 1 }
     }
 
     ai_chance = {
-        value = 5
-        if = {
-            limit = { gold_reserves >= 30000 }
-            add = 20
-        }
+        value = 10
     }
 }
 # CAFM F7 (grupo 6): fuente secundaria de las peticiones de intervencion. Un estado de la IA pone

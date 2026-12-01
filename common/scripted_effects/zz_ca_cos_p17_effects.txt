@@ -1,0 +1,94 @@
+﻿# CAFM P17 - Renuncia de Braulio Carrillo (ca_costa_rica_events.3.b)
+# Efectos y triggers comprobados en effects.log / triggers.log del juego:
+# add_character_role, remove_as_interest_group_leader, is_interest_group_leader,
+# set_ideology, set_character_as_ruler, create_character, has_role_of_type.
+
+# Scope: Costa Rica
+ca_cos_carrillo_renuncia_effect = {
+	set_variable = ca_cos_renuncia_carrillo_aceptada
+	ruler ?= {
+		save_scope_as = ca_cos_carrillo_dimitido
+		set_variable = ca_cos_dimitido
+	}
+	# El nuevo jefe de Estado
+	random_list = {
+		25 = { ca_cos_elegir_jefe_effect = { IDEOLOGY = ideology_ca_federalist IG = ig_intelligentsia } }
+		25 = { ca_cos_elegir_jefe_effect = { IDEOLOGY = ideology_ca_unitarian IG = ig_landowners } }
+		15 = { ca_cos_elegir_jefe_effect = { IDEOLOGY = ideology_ca_leader_autocratic_autonomist IG = ig_armed_forces } }
+		35 = { ca_cos_elegir_jefe_libre_effect = yes }
+	}
+	# Carrillo se queda como notable (el rol de gobernante se lo quita el juego al
+	# nombrar a otro) y deja de liderar su grupo de interes
+	scope:ca_cos_carrillo_dimitido ?= {
+		if = {
+			limit = { is_interest_group_leader = yes }
+			remove_as_interest_group_leader = yes
+		}
+		if = {
+			limit = { NOT = { has_role = character_role_notable } }
+			add_character_role = character_role_notable
+		}
+	}
+}
+
+# Mitad de las veces un politico historico del cast de Costa Rica (si queda alguno),
+# con la ideologia que salio; si no, uno nuevo con esa ideologia y ese grupo de interes.
+# Scope: Costa Rica
+ca_cos_elegir_jefe_effect = {
+	if = {
+		limit = { any_scope_character = { ca_cos_candidato_jefe_trigger = yes } }
+		random_list = {
+			50 = {
+				random_scope_character = {
+					limit = { ca_cos_candidato_jefe_trigger = yes }
+					set_ideology = ideology:$IDEOLOGY$
+					set_character_as_ruler = yes
+				}
+			}
+			50 = {
+				create_character = {
+					ruler = yes
+					culture = cu:costa_rican
+					ideology = $IDEOLOGY$
+					interest_group = $IG$
+				}
+			}
+		}
+	}
+	else = {
+		create_character = {
+			ruler = yes
+			culture = cu:costa_rican
+			ideology = $IDEOLOGY$
+			interest_group = $IG$
+		}
+	}
+}
+
+# Sin ideologia fija: la que tenga el historico o la que le de el juego al nuevo
+# Scope: Costa Rica
+ca_cos_elegir_jefe_libre_effect = {
+	if = {
+		limit = { any_scope_character = { ca_cos_candidato_jefe_trigger = yes } }
+		random_list = {
+			50 = {
+				random_scope_character = {
+					limit = { ca_cos_candidato_jefe_trigger = yes }
+					set_character_as_ruler = yes
+				}
+			}
+			50 = {
+				create_character = {
+					ruler = yes
+					culture = cu:costa_rican
+				}
+			}
+		}
+	}
+	else = {
+		create_character = {
+			ruler = yes
+			culture = cu:costa_rican
+		}
+	}
+}

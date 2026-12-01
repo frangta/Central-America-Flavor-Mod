@@ -1,0 +1,108 @@
+﻿# CAFM P15 - Botones de la Pacificacion del Norte (como los de la guerra carlista)
+
+ca_cos_pn_villasenor_button = {
+	name = "ca_cos_pn_villasenor_button"
+	desc = "ca_cos_pn_villasenor_button_desc"
+
+	visible = {
+		NOT = { has_variable = ca_cos_expedicion_en_campo }
+	}
+	possible = {
+		ca_mm_can_pay = { VALUE = ca_money_medium }
+	}
+	effect = {
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		set_variable = ca_cos_expedicion_en_campo
+		add_modifier = { name = ca_cos_expedicion_villasenor months = 6 }
+		ca_cos_pn_progress_add = { VALUE = 10 }
+		if = {
+			limit = { NOT = { has_global_variable = cafm_hc_villasenor } }
+			cafm_spawn_or_transfer = { KEY = villasenor TEMPLATE = cafm_vicente_villasenor RULER = no }
+		}
+	}
+	ai_chance = {
+		value = 50
+		if = {
+			limit = { has_variable = ca_cos_pn_ligueros_alzados }
+			add = 100
+		}
+	}
+}
+
+ca_cos_pn_indulto_button = {
+	name = "ca_cos_pn_indulto_button"
+	desc = "ca_cos_pn_indulto_button_desc"
+
+	visible = {
+		NOT = { has_variable = ca_cos_ligueros_indultados }
+	}
+	possible = {
+		custom_tooltip = {
+			text = ca_cos_pn_indulto_date_tt
+			game_date <= 1836.8.1
+		}
+	}
+	effect = {
+		set_variable = ca_cos_ligueros_indultados
+		add_loyalists = { value = 0.05 culture = cu:costa_rican }
+		ca_cos_pn_progress_add = { VALUE = 5 }
+	}
+	ai_chance = {
+		value = 30
+	}
+}
+
+ca_cos_pn_belatin_button = {
+	name = "ca_cos_pn_belatin_button"
+	desc = "ca_cos_pn_belatin_button_desc"
+
+	visible = {
+		has_variable = ca_cos_expedicion_en_campo
+		NOT = { has_variable = ca_desembarco_bolson_fired }
+	}
+	possible = {
+		ca_mm_can_pay = { VALUE = ca_money_small }
+	}
+	effect = {
+		add_treasury = { value = ca_money_small multiply = -1 }
+		set_variable = ca_desembarco_bolson_fired
+		ca_cos_pn_progress_add = { VALUE = 10 }
+		trigger_event = { id = ca_costa_rica_events.7 popup = yes }
+	}
+	ai_chance = {
+		value = 40
+	}
+}
+
+ca_cos_pn_ofensiva_button = {
+	name = "ca_cos_pn_ofensiva_button"
+	desc = "ca_cos_pn_ofensiva_button_desc"
+
+	visible = {
+		has_variable = ca_cos_guerrilla
+	}
+	possible = {
+		OR = {
+			custom_tooltip = {
+				text = ca_cos_pn_ofensiva_progress_tt
+				has_variable = ca_pacificacion_progress
+				var:ca_pacificacion_progress >= 60
+			}
+			game_date >= 1836.9.1
+		}
+	}
+	selected = {
+		has_variable = ca_cos_pn_ofensiva_final
+	}
+	effect = {
+		ca_cos_pn_end_guerrilla = yes
+		add_modifier = {
+			name = ca_cos_ofensiva_final
+			years = 1
+			is_decaying = yes
+		}
+	}
+	ai_chance = {
+		value = 100
+	}
+}

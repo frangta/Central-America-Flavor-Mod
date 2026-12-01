@@ -1,0 +1,894 @@
+﻿# CAFM P18 - Cast: alta anual y registro de muertes
+
+# Cada ano, cada pais crea a los personajes de su cast que acaban de entrar en su
+# ventana "desde-hasta". zz_cafm_create_cast.txt ya evita duplicados y no revive muertos.
+# Scope: pais
+cafm_cast_yearly_create = {
+	if = {
+		limit = { c:UCA ?= this }
+		cafm_create_cast_uca = { ALL = no }
+	}
+	else_if = {
+		limit = { c:GUA ?= this }
+		cafm_create_cast_gua = { ALL = no }
+	}
+	else_if = {
+		limit = { c:ALT ?= this }
+		cafm_create_cast_alt = { ALL = no }
+	}
+	else_if = {
+		limit = { c:ELS ?= this }
+		cafm_create_cast_els = { ALL = no }
+	}
+	else_if = {
+		limit = { c:HON ?= this }
+		cafm_create_cast_hon = { ALL = no }
+	}
+	else_if = {
+		limit = { c:NIC ?= this }
+		cafm_create_cast_nic = { ALL = no }
+	}
+	else_if = {
+		limit = { c:COS ?= this }
+		cafm_create_cast_cos = { ALL = no }
+	}
+	else_if = {
+		limit = { c:PNM ?= this }
+		cafm_create_cast_pnm = { ALL = no }
+	}
+	else_if = {
+		limit = { c:CIP ?= this }
+		cafm_create_cast_cip = { ALL = no }
+	}
+}
+
+# Al morir un personaje del cast, se marca cafm_dead_<clave>, sea cual sea la causa
+# (muerte natural, kill_character en un evento, ejecucion...). Asi cafm_spawn_or_transfer
+# y cafm_create_cast_member no lo traen ni lo crean de nuevo.
+# Scope: personaje (120 claves, sacadas de los on_created de las plantillas)
+cafm_cast_register_death = {
+	if = {
+		limit = { NOT = { has_variable = cafm_cast_death_done } }
+		set_variable = cafm_cast_death_done
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_aguilar_chacon }
+				global_var:cafm_hc_aguilar_chacon ?= this
+			}
+			set_global_variable = cafm_dead_aguilar_chacon
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_agustin_guzman }
+				global_var:cafm_hc_agustin_guzman ?= this
+			}
+			set_global_variable = cafm_dead_agustin_guzman
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_alfaro_zamora }
+				global_var:cafm_hc_alfaro_zamora ?= this
+			}
+			set_global_variable = cafm_dead_alfaro_zamora
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_antonio_jose_canas }
+				global_var:cafm_hc_antonio_jose_canas ?= this
+			}
+			set_global_variable = cafm_dead_antonio_jose_canas
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_arce }
+				global_var:cafm_hc_arce ?= this
+			}
+			set_global_variable = cafm_dead_arce
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_baez }
+				global_var:cafm_hc_baez ?= this
+			}
+			set_global_variable = cafm_dead_baez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_barillas }
+				global_var:cafm_hc_barillas ?= this
+			}
+			set_global_variable = cafm_dead_barillas
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_barrundia }
+				global_var:cafm_hc_barrundia ?= this
+			}
+			set_global_variable = cafm_dead_barrundia
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_batres }
+				global_var:cafm_hc_batres ?= this
+			}
+			set_global_variable = cafm_dead_batres
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_bernardo_mendez }
+				global_var:cafm_hc_bernardo_mendez ?= this
+			}
+			set_global_variable = cafm_dead_bernardo_mendez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_bernardo_soto }
+				global_var:cafm_hc_bernardo_soto ?= this
+			}
+			set_global_variable = cafm_dead_bernardo_soto
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_bogran }
+				global_var:cafm_hc_bogran ?= this
+			}
+			set_global_variable = cafm_dead_bogran
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_bonilla_nava }
+				global_var:cafm_hc_bonilla_nava ?= this
+			}
+			set_global_variable = cafm_dead_bonilla_nava
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_buitrago }
+				global_var:cafm_hc_buitrago ?= this
+			}
+			set_global_variable = cafm_dead_buitrago
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_cabanas }
+				global_var:cafm_hc_cabanas ?= this
+			}
+			set_global_variable = cafm_dead_cabanas
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_calvo }
+				global_var:cafm_hc_calvo ?= this
+			}
+			set_global_variable = cafm_dead_calvo
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_carlos_salazar }
+				global_var:cafm_hc_carlos_salazar ?= this
+			}
+			set_global_variable = cafm_dead_carlos_salazar
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_carrera }
+				global_var:cafm_hc_carrera ?= this
+			}
+			set_global_variable = cafm_dead_carrera
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_carrillo }
+				global_var:cafm_hc_carrillo ?= this
+			}
+			set_global_variable = cafm_dead_carrillo
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_casaus }
+				global_var:cafm_hc_casaus ?= this
+			}
+			set_global_variable = cafm_dead_casaus
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_castellon }
+				global_var:cafm_hc_castellon ?= this
+			}
+			set_global_variable = cafm_dead_castellon
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_casto_fonseca }
+				global_var:cafm_hc_casto_fonseca ?= this
+			}
+			set_global_variable = cafm_dead_casto_fonseca
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_castro_madriz }
+				global_var:cafm_hc_castro_madriz ?= this
+			}
+			set_global_variable = cafm_dead_castro_madriz
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_cerna }
+				global_var:cafm_hc_cerna ?= this
+			}
+			set_global_variable = cafm_dead_cerna
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_coronado_chavez }
+				global_var:cafm_hc_coronado_chavez ?= this
+			}
+			set_global_variable = cafm_dead_coronado_chavez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_corzo }
+				global_var:cafm_hc_corzo ?= this
+			}
+			set_global_variable = cafm_dead_corzo
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_dionisio_herrera }
+				global_var:cafm_hc_dionisio_herrera ?= this
+			}
+			set_global_variable = cafm_dead_dionisio_herrera
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_duarte }
+				global_var:cafm_hc_duarte ?= this
+			}
+			set_global_variable = cafm_dead_duarte
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_duenas }
+				global_var:cafm_hc_duenas ?= this
+			}
+			set_global_variable = cafm_dead_duenas
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_emiliano_madriz }
+				global_var:cafm_hc_emiliano_madriz ?= this
+			}
+			set_global_variable = cafm_dead_emiliano_madriz
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_eugenio_aguilar }
+				global_var:cafm_hc_eugenio_aguilar ?= this
+			}
+			set_global_variable = cafm_dead_eugenio_aguilar
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_felix_juarez }
+				global_var:cafm_hc_felix_juarez ?= this
+			}
+			set_global_variable = cafm_dead_felix_juarez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_fernando_antonio_martinez }
+				global_var:cafm_hc_fernando_antonio_martinez ?= this
+			}
+			set_global_variable = cafm_dead_fernando_antonio_martinez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_ferrera }
+				global_var:cafm_hc_ferrera ?= this
+			}
+			set_global_variable = cafm_dead_ferrera
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_francisco_gomez_els }
+				global_var:cafm_hc_francisco_gomez_els ?= this
+			}
+			set_global_variable = cafm_dead_francisco_gomez_els
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_fruto_chamorro }
+				global_var:cafm_hc_fruto_chamorro ?= this
+			}
+			set_global_variable = cafm_dead_fruto_chamorro
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_galindo }
+				global_var:cafm_hc_galindo ?= this
+			}
+			set_global_variable = cafm_dead_galindo
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_gallegos }
+				global_var:cafm_hc_gallegos ?= this
+			}
+			set_global_variable = cafm_dead_gallegos
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_galvez }
+				global_var:cafm_hc_galvez ?= this
+			}
+			set_global_variable = cafm_dead_galvez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_garcia_granados }
+				global_var:cafm_hc_garcia_granados ?= this
+			}
+			set_global_variable = cafm_dead_garcia_granados
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_garcia_pelaez }
+				global_var:cafm_hc_garcia_pelaez ?= this
+			}
+			set_global_variable = cafm_dead_garcia_pelaez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_george_augustus_frederic }
+				global_var:cafm_hc_george_augustus_frederic ?= this
+			}
+			set_global_variable = cafm_dead_george_augustus_frederic
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_gerardo_barrios }
+				global_var:cafm_hc_gerardo_barrios ?= this
+			}
+			set_global_variable = cafm_dead_gerardo_barrios
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_gregorio_salazar }
+				global_var:cafm_hc_gregorio_salazar ?= this
+			}
+			set_global_variable = cafm_dead_gregorio_salazar
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_guardiola }
+				global_var:cafm_hc_guardiola ?= this
+			}
+			set_global_variable = cafm_dead_guardiola
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_jerez }
+				global_var:cafm_hc_jerez ?= this
+			}
+			set_global_variable = cafm_dead_jerez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_joaquin_cossio }
+				global_var:cafm_hc_joaquin_cossio ?= this
+			}
+			set_global_variable = cafm_dead_joaquin_cossio
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_joaquin_eufrasio_guzman }
+				global_var:cafm_hc_joaquin_eufrasio_guzman ?= this
+			}
+			set_global_variable = cafm_dead_joaquin_eufrasio_guzman
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_joaquin_miguel_gutierrez }
+				global_var:cafm_hc_joaquin_miguel_gutierrez ?= this
+			}
+			set_global_variable = cafm_dead_joaquin_miguel_gutierrez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_joaquin_mont }
+				global_var:cafm_hc_joaquin_mont ?= this
+			}
+			set_global_variable = cafm_dead_joaquin_mont
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_joaquin_mora }
+				global_var:cafm_hc_joaquin_mora ?= this
+			}
+			set_global_variable = cafm_dead_joaquin_mora
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_joaquin_rivera }
+				global_var:cafm_hc_joaquin_rivera ?= this
+			}
+			set_global_variable = cafm_dead_joaquin_rivera
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_jose_guerrero }
+				global_var:cafm_hc_jose_guerrero ?= this
+			}
+			set_global_variable = cafm_dead_jose_guerrero
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_jose_manuel_quiros }
+				global_var:cafm_hc_jose_manuel_quiros ?= this
+			}
+			set_global_variable = cafm_dead_jose_manuel_quiros
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_jose_nunez }
+				global_var:cafm_hc_jose_nunez ?= this
+			}
+			set_global_variable = cafm_dead_jose_nunez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_jose_trinidad_reyes }
+				global_var:cafm_hc_jose_trinidad_reyes ?= this
+			}
+			set_global_variable = cafm_dead_jose_trinidad_reyes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_juan_antonio_martinez_gua }
+				global_var:cafm_hc_juan_antonio_martinez_gua ?= this
+			}
+			set_global_variable = cafm_dead_juan_antonio_martinez_gua
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_juan_francisco_molina }
+				global_var:cafm_hc_juan_francisco_molina ?= this
+			}
+			set_global_variable = cafm_dead_juan_francisco_molina
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_juan_jose_aycinena }
+				global_var:cafm_hc_juan_jose_aycinena ?= this
+			}
+			set_global_variable = cafm_dead_juan_jose_aycinena
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_juan_jose_guzman }
+				global_var:cafm_hc_juan_jose_guzman ?= this
+			}
+			set_global_variable = cafm_dead_juan_jose_guzman
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_juan_mora_fernandez }
+				global_var:cafm_hc_juan_mora_fernandez ?= this
+			}
+			set_global_variable = cafm_dead_juan_mora_fernandez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_juan_rafael_mora }
+				global_var:cafm_hc_juan_rafael_mora ?= this
+			}
+			set_global_variable = cafm_dead_juan_rafael_mora
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_justo_arosemena }
+				global_var:cafm_hc_justo_arosemena ?= this
+			}
+			set_global_variable = cafm_dead_justo_arosemena
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_justo_herrera }
+				global_var:cafm_hc_justo_herrera ?= this
+			}
+			set_global_variable = cafm_dead_justo_herrera
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_justo_rufino_barrios }
+				global_var:cafm_hc_justo_rufino_barrios ?= this
+			}
+			set_global_variable = cafm_dead_justo_rufino_barrios
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_larrazabal }
+				global_var:cafm_hc_larrazabal ?= this
+			}
+			set_global_variable = cafm_dead_larrazabal
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_leon_sandoval }
+				global_var:cafm_hc_leon_sandoval ?= this
+			}
+			set_global_variable = cafm_dead_leon_sandoval
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_lindo }
+				global_var:cafm_hc_lindo ?= this
+			}
+			set_global_variable = cafm_dead_lindo
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_lucio_lopez }
+				global_var:cafm_hc_lucio_lopez ?= this
+			}
+			set_global_variable = cafm_dead_lucio_lopez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_luperon }
+				global_var:cafm_hc_luperon ?= this
+			}
+			set_global_variable = cafm_dead_luperon
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_malespin }
+				global_var:cafm_hc_malespin ?= this
+			}
+			set_global_variable = cafm_dead_malespin
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_manuel_perez }
+				global_var:cafm_hc_manuel_perez ?= this
+			}
+			set_global_variable = cafm_dead_manuel_perez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_marcelo_molina }
+				global_var:cafm_hc_marcelo_molina ?= this
+			}
+			set_global_variable = cafm_dead_marcelo_molina
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_marco_aurelio_soto }
+				global_var:cafm_hc_marco_aurelio_soto ?= this
+			}
+			set_global_variable = cafm_dead_marco_aurelio_soto
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_mariano_arosemena }
+				global_var:cafm_hc_mariano_arosemena ?= this
+			}
+			set_global_variable = cafm_dead_mariano_arosemena
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_mariano_aycinena }
+				global_var:cafm_hc_mariano_aycinena ?= this
+			}
+			set_global_variable = cafm_dead_mariano_aycinena
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_mariano_paredes_gua }
+				global_var:cafm_hc_mariano_paredes_gua ?= this
+			}
+			set_global_variable = cafm_dead_mariano_paredes_gua
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_martinez_salinas }
+				global_var:cafm_hc_martinez_salinas ?= this
+			}
+			set_global_variable = cafm_dead_martinez_salinas
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_mejia }
+				global_var:cafm_hc_mejia ?= this
+			}
+			set_global_variable = cafm_dead_mejia
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_mendiola }
+				global_var:cafm_hc_mendiola ?= this
+			}
+			set_global_variable = cafm_dead_mendiola
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_molina }
+				global_var:cafm_hc_molina ?= this
+			}
+			set_global_variable = cafm_dead_molina
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_morazan }
+				global_var:cafm_hc_morazan ?= this
+			}
+			set_global_variable = cafm_dead_morazan
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_norberto_ramirez }
+				global_var:cafm_hc_norberto_ramirez ?= this
+			}
+			set_global_variable = cafm_dead_norberto_ramirez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_obaldia }
+				global_var:cafm_hc_obaldia ?= this
+			}
+			set_global_variable = cafm_dead_obaldia
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_oreamuno }
+				global_var:cafm_hc_oreamuno ?= this
+			}
+			set_global_variable = cafm_dead_oreamuno
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_pancha_carrasco }
+				global_var:cafm_hc_pancha_carrasco ?= this
+			}
+			set_global_variable = cafm_dead_pancha_carrasco
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_patricio_rivas }
+				global_var:cafm_hc_patricio_rivas ?= this
+			}
+			set_global_variable = cafm_dead_patricio_rivas
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_patrick_walker }
+				global_var:cafm_hc_patrick_walker ?= this
+			}
+			set_global_variable = cafm_dead_patrick_walker
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_pavon }
+				global_var:cafm_hc_pavon ?= this
+			}
+			set_global_variable = cafm_dead_pavon
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_pedro_aycinena }
+				global_var:cafm_hc_pedro_aycinena ?= this
+			}
+			set_global_variable = cafm_dead_pedro_aycinena
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_pedro_molina }
+				global_var:cafm_hc_pedro_molina ?= this
+			}
+			set_global_variable = cafm_dead_pedro_molina
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_pinto_soares }
+				global_var:cafm_hc_pinto_soares ?= this
+			}
+			set_global_variable = cafm_dead_pinto_soares
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_polanco }
+				global_var:cafm_hc_polanco ?= this
+			}
+			set_global_variable = cafm_dead_polanco
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_prospero_fernandez }
+				global_var:cafm_hc_prospero_fernandez ?= this
+			}
+			set_global_variable = cafm_dead_prospero_fernandez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_quijano }
+				global_var:cafm_hc_quijano ?= this
+			}
+			set_global_variable = cafm_dead_quijano
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_rafael_moya }
+				global_var:cafm_hc_rafael_moya ?= this
+			}
+			set_global_variable = cafm_dead_rafael_moya
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_rivera_paz }
+				global_var:cafm_hc_rivera_paz ?= this
+			}
+			set_global_variable = cafm_dead_rivera_paz
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_robert_charles_frederic }
+				global_var:cafm_hc_robert_charles_frederic ?= this
+			}
+			set_global_variable = cafm_dead_robert_charles_frederic
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_sacasa }
+				global_var:cafm_hc_sacasa ?= this
+			}
+			set_global_variable = cafm_dead_sacasa
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_salcedo }
+				global_var:cafm_hc_salcedo ?= this
+			}
+			set_global_variable = cafm_dead_salcedo
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_santana }
+				global_var:cafm_hc_santana ?= this
+			}
+			set_global_variable = cafm_dead_santana
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_santiago_guardia }
+				global_var:cafm_hc_santiago_guardia ?= this
+			}
+			set_global_variable = cafm_dead_santiago_guardia
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_serapio_cruz }
+				global_var:cafm_hc_serapio_cruz ?= this
+			}
+			set_global_variable = cafm_dead_serapio_cruz
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_silvestre_selva }
+				global_var:cafm_hc_silvestre_selva ?= this
+			}
+			set_global_variable = cafm_dead_silvestre_selva
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_sinibaldi }
+				global_var:cafm_hc_sinibaldi ?= this
+			}
+			set_global_variable = cafm_dead_sinibaldi
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_timoteo_menendez }
+				global_var:cafm_hc_timoteo_menendez ?= this
+			}
+			set_global_variable = cafm_dead_timoteo_menendez
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_tomas_guardia }
+				global_var:cafm_hc_tomas_guardia ?= this
+			}
+			set_global_variable = cafm_dead_tomas_guardia
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_tomas_herrera }
+				global_var:cafm_hc_tomas_herrera ?= this
+			}
+			set_global_variable = cafm_dead_tomas_herrera
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_tomas_valladares }
+				global_var:cafm_hc_tomas_valladares ?= this
+			}
+			set_global_variable = cafm_dead_tomas_valladares
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_trinidad_munoz }
+				global_var:cafm_hc_trinidad_munoz ?= this
+			}
+			set_global_variable = cafm_dead_trinidad_munoz
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_ugarte }
+				global_var:cafm_hc_ugarte ?= this
+			}
+			set_global_variable = cafm_dead_ugarte
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_valenzuela }
+				global_var:cafm_hc_valenzuela ?= this
+			}
+			set_global_variable = cafm_dead_valenzuela
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_vasconcelos }
+				global_var:cafm_hc_vasconcelos ?= this
+			}
+			set_global_variable = cafm_dead_vasconcelos
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_vicente_cruz }
+				global_var:cafm_hc_vicente_cruz ?= this
+			}
+			set_global_variable = cafm_dead_vicente_cruz
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_vigil }
+				global_var:cafm_hc_vigil ?= this
+			}
+			set_global_variable = cafm_dead_vigil
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_villasenor }
+				global_var:cafm_hc_villasenor ?= this
+			}
+			set_global_variable = cafm_dead_villasenor
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_viteri }
+				global_var:cafm_hc_viteri ?= this
+			}
+			set_global_variable = cafm_dead_viteri
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_walker }
+				global_var:cafm_hc_walker ?= this
+			}
+			set_global_variable = cafm_dead_walker
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_zelaya_ayes }
+				global_var:cafm_hc_zelaya_ayes ?= this
+			}
+			set_global_variable = cafm_dead_zelaya_ayes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = cafm_dead_zepeda }
+				global_var:cafm_hc_zepeda ?= this
+			}
+			set_global_variable = cafm_dead_zepeda
+		}
+	}
+}

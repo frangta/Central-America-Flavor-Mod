@@ -1,0 +1,91 @@
+﻿# CAFM P18 - Llaves de los partidos del mod. Scope: pais centroamericano.
+# Una llave abierta no se cierra: el partido puede desaparecer si se queda sin
+# miembros, pero vuelve a poder formarse.
+ca_party_open_key = {
+	if = {
+		limit = { NOT = { has_variable = ca_party_key_$KEY$ } }
+		set_variable = ca_party_key_$KEY$
+	}
+}
+
+ca_party_keys_effect = {
+	# Serviles y fiebres: desde la independencia
+	ca_party_open_key = { KEY = conservative }
+	ca_party_open_key = { KEY = liberal }
+	# Militar: tras un golpe, o con un general en el poder
+	if = {
+		limit = {
+			OR = {
+				ruler ?= { has_role_of_type = general }
+				has_variable = recent_coup_or_revolution_var
+				has_variable = ca_centralist_coup_done
+				has_variable = ca_golpe_josefino_fired
+				has_variable = nic_golpe_triunfa
+				has_variable = ca_p11_coup_side_won
+			}
+		}
+		ca_party_open_key = { KEY = military }
+	}
+	# Librecambista: libre comercio o laissez-faire
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_free_trade
+				has_law_or_variant = law_type:law_laissez_faire
+			}
+		}
+		ca_party_open_key = { KEY = free_trade }
+	}
+	# Radical: sufragio universal o la revolucion liberal
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_universal_suffrage
+				has_variable = frca_liberal_revolution
+			}
+		}
+		ca_party_open_key = { KEY = radical }
+	}
+	# Agrario: propiedad campesina
+	if = {
+		limit = { has_law_or_variant = law_type:law_peasant_proprietorship }
+		ca_party_open_key = { KEY = agrarian }
+	}
+	# Revolucionario: tras una revolucion
+	if = {
+		limit = {
+			OR = {
+				is_revolutionary = yes
+				has_variable = recent_coup_or_revolution_var
+			}
+		}
+		ca_party_open_key = { KEY = revolutionary }
+	}
+	# Religioso: crisis Iglesia-Estado (separacion o ateismo de Estado)
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_total_separation
+				has_law_or_variant = law_type:law_state_atheism
+			}
+		}
+		ca_party_open_key = { KEY = religious }
+	}
+	# Ideologias modernas: por tecnologia, como en vanilla
+	if = {
+		limit = { has_technology_researched = socialism }
+		ca_party_open_key = { KEY = social_democrat }
+	}
+	if = {
+		limit = { has_technology_researched = dialectics }
+		ca_party_open_key = { KEY = communist }
+	}
+	if = {
+		limit = { has_technology_researched = anarchism }
+		ca_party_open_key = { KEY = anarchist }
+	}
+	if = {
+		limit = { has_technology_researched = pan-nationalism }
+		ca_party_open_key = { KEY = fascist }
+	}
+}

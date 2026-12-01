@@ -161,6 +161,8 @@ ca_cos_close_mother_effect = {
 # Fuente: Fernandez Guardia, Revista del Archivo Nacional 3 (1939).
 # -------------------------------------------------------------------------
 ca_cos_pacificacion_beats_effect = {
+	# CAFM P15: solo el ancla. El .40 programa las demas etapas con days exactos
+	# (ca_cos_pn.1-.7); antes salia una etapa por semana y se acumulaba el retraso.
 	# May 1836: Joaquin Rivas, insultado en la villa de Nicaragua
 	if = {
 		limit = {
@@ -170,72 +172,29 @@ ca_cos_pacificacion_beats_effect = {
 		set_variable = ca_cos_pn_comisionado_fired
 		trigger_event = { id = ca_costa_rica_events.40 popup = yes }
 	}
-	# 24-27 jun: llega el correo de la invasion; facultades extraordinarias
+	# Etapas con condicion: si el despachador las salto porque la condicion no se
+	# cumplia ese dia, salen la primera semana en que se cumpla.
 	else_if = {
 		limit = {
-			game_date >= 1836.6.25
-			NOT = { has_variable = ca_cos_pn_ligueros_fired }
-		}
-		set_variable = ca_cos_pn_ligueros_fired
-		trigger_event = { id = ca_costa_rica_events.41 popup = yes }
-	}
-	# 29 jun: el motin de la Villa (el .4 dispara el .5)
-	else_if = {
-		limit = {
-			game_date >= 1836.6.29
-			NOT = { has_variable = ca_motin_villa_fired }
-		}
-		set_variable = ca_motin_villa_fired
-		trigger_event = { id = ca_costa_rica_events.4 popup = yes }
-	}
-	# 7 jul: el saqueo de Bagaces
-	else_if = {
-		limit = {
-			game_date >= 1836.7.7
-			NOT = { has_variable = ca_saqueo_bagaces_fired }
-		}
-		set_variable = ca_saqueo_bagaces_fired
-		trigger_event = { id = ca_costa_rica_events.6 popup = yes }
-	}
-	# 8 jul: el segundo asalto
-	else_if = {
-		limit = {
-			game_date >= 1836.7.8
-			NOT = { has_variable = ca_cos_pn_segundo_asalto_fired }
-		}
-		set_variable = ca_cos_pn_segundo_asalto_fired
-		trigger_event = { id = ca_costa_rica_events.61 popup = yes }
-	}
-	# Julio: El Bolson, solo si la campana va bien (progreso >= 40)
-	else_if = {
-		limit = {
-			game_date >= 1836.7.15
+			game_date >= 1836.7.16
 			NOT = { has_variable = ca_desembarco_bolson_fired }
+			has_variable = ca_pacificacion_progress
 			var:ca_pacificacion_progress >= 40
 		}
 		set_variable = ca_desembarco_bolson_fired
 		trigger_event = { id = ca_costa_rica_events.7 popup = yes }
 	}
-	# 24 jul: Sapoa, solo con la expedicion en campana
 	else_if = {
 		limit = {
-			game_date >= 1836.7.24
+			game_date >= 1836.7.25
 			NOT = { has_variable = ca_cos_pn_sapoa_fired }
 			has_variable = ca_cos_expedicion_en_campo
 		}
 		set_variable = ca_cos_pn_sapoa_fired
 		trigger_event = { id = ca_costa_rica_events.71 popup = yes }
 	}
-	# 4 ago: Morazan envia a Mora Fernandez y Bermudez (evento de la UCA)
-	else_if = {
-		limit = {
-			game_date >= 1836.8.4
-			NOT = { has_variable = ca_cos_pn_mediacion_pedida }
-			exists = c:UCA
-		}
-		set_variable = ca_cos_pn_mediacion_pedida
-		c:UCA ?= { trigger_event = { id = ca_costa_rica_events.8 popup = yes } }
-	}
+	# Partido de Guanacaste y fin de la guerra
+	ca_cos_pn_weekly_check = yes
 
 	# Avance semanal: la campana pacifica el norte poco a poco
 	if = {
@@ -335,6 +294,8 @@ ca_cos_bocas_beats_effect = {
 # Diario madre: hitos sueltos (pulso semanal)
 # -------------------------------------------------------------------------
 ca_cos_madre_weekly_effect = {
+	# CAFM P15: los capitulos se abren cada semana (antes cada mes: hasta 30 dias tarde)
+	ca_cos_chapter_scheduler_effect = yes
 	# 14 nov 1838: la Asamblea Constituyente decide la separacion
 	if = {
 		limit = {

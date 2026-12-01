@@ -15,7 +15,11 @@ ca_role_support_federation = {
 		is_ai = yes
 	}
 	ai_chance = {
-		value = ca_role_ai_w_federation # P12: ca_role_ai_values.txt
+		base = 0 # P12: ca_role_ai_values.txt
+		modifier = {
+			always = yes
+			add = ca_role_ai_w_federation
+		}
 	}
 	ai_frequency = 1
 }
@@ -35,7 +39,11 @@ ca_role_support_confederation = {
 		is_ai = yes
 	}
 	ai_chance = {
-		value = ca_role_ai_w_confederation # P12: ca_role_ai_values.txt
+		base = 0 # P12: ca_role_ai_values.txt
+		modifier = {
+			always = yes
+			add = ca_role_ai_w_confederation
+		}
 	}
 	ai_frequency = 1
 }
@@ -55,7 +63,11 @@ ca_role_sabotage_federation = {
 		is_ai = yes
 	}
 	ai_chance = {
-		value = ca_role_ai_w_sabotage # P12: ca_role_ai_values.txt
+		base = 0 # P12: ca_role_ai_values.txt
+		modifier = {
+			always = yes
+			add = ca_role_ai_w_sabotage
+		}
 	}
 	ai_frequency = 1
 }
@@ -75,7 +87,11 @@ ca_role_support_centralists = {
 		is_ai = yes
 	}
 	ai_chance = {
-		value = ca_role_ai_w_centralists # P12: ca_role_ai_values.txt
+		base = 0 # P12: ca_role_ai_values.txt
+		modifier = {
+			always = yes
+			add = ca_role_ai_w_centralists
+		}
 	}
 	ai_frequency = 1
 }

@@ -1,0 +1,290 @@
+﻿# CAFM P15 - Pacificacion del Norte: Partido de Guanacaste, Ligueros de Quijano y guerra.
+# Provincias de Guanacaste (PC2): p:x478109 (villa de Guanacaste) y p:xD88369.
+
+# Suma (o resta) a la barra de la Pacificacion. Scope: Costa Rica.
+# Uso: ca_cos_pn_progress_add = { VALUE = 5 }
+ca_cos_pn_progress_add = {
+	if = {
+		limit = { NOT = { has_variable = ca_pacificacion_progress } }
+		set_variable = { name = ca_pacificacion_progress value = 0 }
+	}
+	change_variable = { name = ca_pacificacion_progress add = $VALUE$ }
+	if = {
+		limit = { var:ca_pacificacion_progress < 0 }
+		set_variable = { name = ca_pacificacion_progress value = 0 }
+	}
+}
+
+# -------------------------------------------------------------------------
+# Al abrirse el diario: Guanacaste pasa a ser el Partido de Guanacaste (PC2),
+# subdito subject_type_ca_partido de Costa Rica. Si el pacto no se puede crear,
+# Guanacaste vuelve a Costa Rica con el modificador ca_cos_partido_guanacaste.
+# Scope: Costa Rica.
+# -------------------------------------------------------------------------
+ca_cos_pn_create_partido = {
+	if = {
+		limit = {
+			NOT = { exists = c:PC2 }
+			NOT = { has_variable = ca_cos_pn_partido_hecho }
+			p:x478109.state ?= { owner = root }
+		}
+		set_variable = ca_cos_pn_partido_hecho
+		save_scope_as = ca_cos_scope
+		create_country = {
+			tag = PC2
+			origin = root
+			province = p:x478109
+			province = p:xD88369
+			province = p:x8342D1
+			on_created = {
+				set_variable = ca_pc2_partido
+				# Rudesindo de la Guardia, jefe politico leal a San Jose
+				create_character = {
+					first_name = "cafm_Rudesindo"
+					last_name = "cafm_de_la_Guardia"
+					ruler = yes
+					culture = cu:costa_rican
+					age = 50
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:PC2 }
+			create_diplomatic_pact = {
+				country = c:PC2
+				type = ca_partido
+			}
+		}
+		# Alternativa: el pacto no se creo
+		if = {
+			limit = {
+				exists = c:PC2
+				NOT = { c:PC2 = { is_subject_of = root } }
+			}
+			annex = c:PC2
+			p:x478109.state ?= {
+				add_modifier = { name = ca_cos_partido_guanacaste }
+			}
+			set_variable = ca_cos_pn_partido_fallido
+		}
+	}
+}
+
+# -------------------------------------------------------------------------
+# El motin de la Villa triunfa: Guanacaste rompe con San Jose y nacen los
+# Ligueros de Quijano, aliados de Nicaragua. Empieza la guerra de guerrillas.
+# Scope: Costa Rica.
+# -------------------------------------------------------------------------
+ca_cos_pn_ligueros_rise = {
+	set_variable = ca_cos_pn_ligueros_alzados
+	# a) Si el Partido no existia (alternativa), se crea ahora con la villa
+	if = {
+		limit = {
+			NOT = { exists = c:PC2 }
+			p:x478109.state ?= { owner = root }
+		}
+		p:x478109.state ?= { remove_modifier = ca_cos_partido_guanacaste }
+		create_country = {
+			tag = PC2
+			origin = root
+			province = p:x478109
+			province = p:xD88369
+			province = p:x8342D1
+		}
+	}
+	if = {
+		limit = { exists = c:PC2 }
+		# b) Rompe con Costa Rica
+		if = {
+			limit = { c:PC2 = { is_subject_of = root } }
+			c:PC2 = { make_independent = yes }
+		}
+		c:PC2 = {
+			set_variable = ca_pc2_ligueros
+			remove_variable = ca_pc2_partido
+			set_variable = ca_cos_guerrilla
+			add_modifier = { name = ca_cos_ligueros_partidas months = 12 }
+			# Juan Rafael Munoz, alcalde segundo, se declara jefe politico
+			create_character = {
+				first_name = "cafm_Juan_Rafael"
+				last_name = "cafm_Munoz"
+				ruler = yes
+				culture = cu:costa_rican
+				age = 40
+			}
+			# Manuel Quijano al frente de las partidas
+			cafm_spawn_or_transfer = { KEY = quijano TEMPLATE = cafm_manuel_quijano RULER = no }
+			# Partidas armadas: mas con los 500 hombres de Zepeda o su apoyo abierto
+			create_military_formation = {
+				type = army
+				hq_region = sr:region_central_america
+				name = "Partidas de Quijano"
+				combat_unit = {
+					type = unit_type:combat_unit_type_irregular_infantry
+					state_region = s:STATE_COSTA_RICA
+					count = 3
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_variable = ca_nic_zepeda_apoyo_abierto
+						root = { has_variable = ca_cos_pn_los_500_de_zepeda }
+					}
+				}
+				create_military_formation = {
+					type = army
+					hq_region = sr:region_central_america
+					name = "Los 500 de Zepeda"
+					combat_unit = {
+						type = unit_type:combat_unit_type_irregular_infantry
+						state_region = s:STATE_COSTA_RICA
+						count = 3
+					}
+				}
+			}
+		}
+		# c) Alianza con Nicaragua (como en .99)
+		if = {
+			limit = {
+				exists = c:NIC
+				NOT = { has_global_variable = ca_nic_zepeda_expulsa }
+			}
+			create_treaty = {
+				first_country = c:PC2
+				second_country = c:NIC
+				is_draft = no
+				binding_period = { years = 5 }
+				articles_to_create = {
+					{ article = alliance }
+				}
+			}
+		}
+		# d) La guerra: Costa Rica quiere anexionar a los ligueros
+		set_variable = ca_cos_guerrilla
+		# CAFM P17: la jugada se crea desde el pais objetivo y el atacante va en initiator
+		# (target_country no es un campo de create_diplomatic_play; ver effects.log)
+		c:PC2 = {
+			create_diplomatic_play = {
+				name = ca_cos_guerra_de_la_liga
+				initiator = root
+				type = dp_annex_war
+				war = yes
+				escalation = 100
+			}
+		}
+		# Si el juego no deja empezar la guerra (Costa Rica es subdita de la UCA),
+		# se recurre a la guerra civil
+		if = {
+			limit = {
+				exists = c:PC2
+				NOT = { has_war_with = c:PC2 }
+				is_diplomatic_play_committed_participant = no
+			}
+			annex_as_civil_war = c:PC2
+			set_variable = ca_cos_pn_guerra_civil
+		}
+	}
+}
+
+# -------------------------------------------------------------------------
+# Boton "Ofensiva final": termina la fase de guerrillas. Scope: Costa Rica.
+# -------------------------------------------------------------------------
+ca_cos_pn_end_guerrilla = {
+	remove_variable = ca_cos_guerrilla
+	c:PC2 ?= { remove_variable = ca_cos_guerrilla }
+	set_variable = ca_cos_pn_ofensiva_final
+}
+
+# -------------------------------------------------------------------------
+# Revision semanal (pulso del diario). Scope: Costa Rica.
+# -------------------------------------------------------------------------
+ca_cos_pn_weekly_check = {
+	# La guerra ya empezo (la jugada diplomatica puede tardar en escalar)
+	if = {
+		limit = {
+			has_variable = ca_cos_pn_ligueros_alzados
+			NOT = { has_variable = ca_cos_pn_guerra_vista }
+			exists = c:PC2
+			has_war_with = c:PC2
+		}
+		set_variable = ca_cos_pn_guerra_vista
+	}
+	# La guerra termino y los ligueros siguen en pie: Costa Rica perdio
+	if = {
+		limit = {
+			has_variable = ca_cos_pn_ligueros_alzados
+			exists = c:PC2
+			c:PC2 = { has_variable = ca_pc2_ligueros }
+			has_variable = ca_cos_pn_guerra_vista
+			NOT = { has_war_with = c:PC2 }
+			NOT = { has_variable = ca_cos_pn_derrota }
+		}
+		set_variable = ca_cos_pn_derrota
+	}
+	# Fin de la guerra: quitar la variable de guerrilla
+	if = {
+		limit = {
+			has_variable = ca_cos_guerrilla
+			has_variable = ca_cos_pn_guerra_vista
+			OR = {
+				NOT = { exists = c:PC2 }
+				NOT = { has_war_with = c:PC2 }
+			}
+		}
+		ca_cos_pn_end_guerrilla = yes
+	}
+}
+
+# -------------------------------------------------------------------------
+# Exito: Guanacaste vuelve a Costa Rica. Scope: Costa Rica.
+# -------------------------------------------------------------------------
+ca_cos_pn_success_cleanup = {
+	ca_cos_pn_end_guerrilla = yes
+	if = {
+		limit = {
+			exists = c:PC2
+			OR = {
+				c:PC2 = { is_subject_of = root }
+				NOT = { has_war_with = c:PC2 }
+			}
+		}
+		annex = c:PC2
+	}
+	p:x478109.state ?= {
+		if = {
+			limit = { has_modifier = ca_cos_partido_guanacaste }
+			remove_modifier = ca_cos_partido_guanacaste
+		}
+	}
+}
+
+# -------------------------------------------------------------------------
+# Fracaso: Guanacaste pasa a Nicaragua (Zepeda la reclamaba). Scope: Costa Rica.
+# -------------------------------------------------------------------------
+ca_cos_pn_failure_cleanup = {
+	ca_cos_pn_end_guerrilla = yes
+	set_variable = ca_cos_guanacaste_perdido
+	if = {
+		limit = { exists = c:PC2 }
+		if = {
+			limit = { c:PC2 = { is_subject_of = root } }
+			c:PC2 = { make_independent = yes }
+		}
+		if = {
+			limit = { exists = c:NIC }
+			c:NIC = { annex = c:PC2 }
+		}
+	}
+	else_if = {
+		# Guanacaste seguia en Costa Rica (alternativa): Nicaragua se lo queda
+		limit = {
+			exists = c:NIC
+			p:x478109.state ?= { owner = root }
+		}
+		p:x478109.state = {
+			remove_modifier = ca_cos_partido_guanacaste
+			set_state_owner = c:NIC
+		}
+	}
+}

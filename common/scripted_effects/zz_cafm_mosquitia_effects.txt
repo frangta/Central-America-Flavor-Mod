@@ -182,9 +182,9 @@ ca_mkt_beats = {
 			limit = {
 				NOT = { has_variable = mkt_e19_fired }
 				game_date >= 1849.1.1
+				exists = c:HON # CAFM P15b: estaba fuera del limit
 			}
 			set_variable = mkt_e19_fired
-			exists = c:HON
 			trigger_event = { id = ca_mosquitia_events.19 popup = yes }
 		}
 	}
