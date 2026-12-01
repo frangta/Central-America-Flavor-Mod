@@ -1,0 +1,9 @@
+﻿# CAFM P18 - Requisito comun de los partidos del mod. Scope: grupo de interes.
+#   PARTY = clave del partido (para no expulsar a quien ya es miembro)
+ca_party_ig_can_join_trigger = {
+	OR = {
+		party ?= { is_party_type = $PARTY$ }
+		ig_clout >= ca_party_min_clout
+		is_in_government = yes
+	}
+}

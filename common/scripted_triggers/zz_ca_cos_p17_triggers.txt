@@ -1,0 +1,11 @@
+﻿# CAFM P17 - Politico historico de Costa Rica que puede suceder a Carrillo
+# (en 1836: Juan Mora Fernandez, Joaquin Mora Fernandez o Jose Rafael de Gallegos)
+# Scope: personaje
+ca_cos_candidato_jefe_trigger = {
+	has_variable = cafm_cast_cos
+	NOT = { has_variable = is_carrillo }
+	NOT = { has_variable = ca_cos_dimitido }
+	has_role_of_type = politician
+	NOT = { has_role_of_type = general }
+	NOT = { has_role_of_type = admiral }
+}
