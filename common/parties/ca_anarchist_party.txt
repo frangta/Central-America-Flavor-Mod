@@ -31,13 +31,22 @@
 	icon = { default = "gfx/interface/icons/political_parties/anarchist.dds" }
 	unlocking_technologies = { anarchism }
 
-	valid_for_country = { is_ca_culture_country = yes }
-	available_for_interest_group = {
+	valid_for_country = { # CAFM P18: llave del partido (ca_party_keys_effect)
+		is_ca_culture_country = yes
+		has_variable = ca_party_key_anarchist
+	}
+	available_for_interest_group = { # CAFM P18: requisitos para unirse
 		owner = { country_has_voting_franchise = yes }
-		leader ?= {
-			OR = {
-				has_ideology = ideology:ideology_anarchist
-				has_ideology = ideology:ideology_ca_tropical_utopian
+		# Peso: 25 % de clout, estar en el gobierno o ser ya miembro
+		ca_party_ig_can_join_trigger = { PARTY = ca_anarchist_party }
+		# Afinidad: el tipo de grupo de interes o la ideologia propios del partido
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_anarchist
+					has_ideology = ideology:ideology_ca_tropical_utopian
+				}
 			}
 		}
 	}
@@ -49,11 +58,11 @@
 		# Líder anarquista (vanilla) o utopista selvático
 		if = {
 			limit = { leader ?= { has_ideology = ideology:ideology_anarchist } }
-			add = { value = 15 desc = "ca_party_join_leader_core" }
+			add = { value = 10 desc = "ca_party_join_leader_core" }
 		}
 		if = {
 			limit = { leader ?= { has_ideology = ideology:ideology_ca_tropical_utopian } }
-			add = { value = 12 desc = "ca_party_join_leader_core" }
+			add = { value = 8 desc = "ca_party_join_leader_core" }
 		}
 		# Comunalismo: tradición de autogestión campesina e indígena
 		if = {
@@ -74,6 +83,11 @@
 				}
 			}
 			add = { value = 3 desc = "ca_party_join_ig_type" }
+		}
+		# CAFM P18: quien ya esta en el partido no lo deja por un cambio de lider
+		if = {
+			limit = { party ?= { is_party_type = ca_anarchist_party } }
+			add = { value = 5 desc = "ca_party_join_member" }
 		}
 	}
 }

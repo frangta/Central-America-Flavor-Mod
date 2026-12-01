@@ -1,5 +1,5 @@
-﻿TRY_INJECT:communist_party = {
-	
+﻿ca_communist_party = { # CAFM P18: partido propio del mod (antes TRY_INJECT sobre el de vanilla)
+	color = { 170 25 25 }
 	name = {
 		first_valid = {
 			triggered_desc = {
@@ -20,28 +20,75 @@
 			}
 		}
 	}
-	
+	icon = { default = "gfx/interface/icons/political_parties/revolutionary.dds" }
+	unlocking_technologies = { dialectics }
+
+	valid_for_country = { # CAFM P18: llave del partido (ca_party_keys_effect)
+		is_ca_culture_country = yes
+		has_variable = ca_party_key_communist
+	}
+	available_for_interest_group = { # CAFM P18: requisitos para unirse
+		owner = { country_has_voting_franchise = yes }
+		# Peso: 25 % de clout, estar en el gobierno o ser ya miembro
+		ca_party_ig_can_join_trigger = { PARTY = ca_communist_party }
+		# Afinidad: el tipo de grupo de interes o la ideologia propios del partido
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_proletarian
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_communist_leader
+					has_ideology = ideology:ideology_vanguardist
+					has_ideology = ideology:ideology_state_socialist
+					has_ideology = ideology:ideology_ca_banana_socialism
+					has_ideology = ideology:ideology_anti_imperialist_sovereigntism
+					has_ideology = ideology:ideology_ca_cientifico_technocracy
+				}
+			}
+		}
+	}
+
 	join_weight = {
-		if = { 
+		value = 0
+		add = { value = -5 desc = "ca_party_join_base" }
+
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_proletarian
+				}
+			}
+			add = { value = 15 desc = "ca_party_join_ig_core" }
+		}
+		if = {
 			limit = {
 				leader ?= {
 					OR = {
+						has_ideology = ideology:ideology_communist_leader
+						has_ideology = ideology:ideology_vanguardist
+						has_ideology = ideology:ideology_state_socialist
 						has_ideology = ideology:ideology_ca_banana_socialism
 						has_ideology = ideology:ideology_anti_imperialist_sovereigntism
 						has_ideology = ideology:ideology_ca_cientifico_technocracy
 					}
 				}
 			}
-			add = { value = 30 desc = "from_ca_communist_leader" }
+			add = { value = 10 desc = "ca_party_join_leader_core" }
 		}
-		if = { 
+		if = {
 			limit = {
 				OR = {
-					leader ?= { has_ideology = ideology:ideology_ca_banana_socialism }
-					leader ?= { has_ideology = ideology:ideology_anti_imperialist_sovereigntism }
+					is_interest_group_type = ig_trade_unions
+					is_interest_group_type = ig_rural_folk
 				}
 			}
-			add = { value = 20 desc = "from_ca_communist_ig" }
+			add = { value = 8 desc = "ca_party_join_ig_type" }
+		}
+		# CAFM P18: quien ya esta en el partido no lo deja por un cambio de lider
+		if = {
+			limit = { party ?= { is_party_type = ca_communist_party } }
+			add = { value = 5 desc = "ca_party_join_member" }
 		}
 	}
 }

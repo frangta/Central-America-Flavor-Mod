@@ -13,7 +13,8 @@ je_ca_ig_struggle_armed_forces = {
 	}
 
 	should_be_pinned_by_default_involved = yes
-
+	should_be_pinned_by_default_uninvolved_or_context = yes
+        weight = 1000
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
@@ -32,7 +33,7 @@ je_ca_ig_struggle_armed_forces = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_armed_forces_bar
-	weight = 50
+	
 
 	on_monthly_pulse = {
 		effect = {
@@ -72,6 +73,7 @@ je_ca_ig_struggle_armed_forces = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = armed_forces }
 		}
 	}
@@ -93,6 +95,7 @@ je_ca_ig_struggle_armed_forces = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = armed_forces }
 		}
 	}
@@ -141,7 +144,7 @@ je_ca_ig_struggle_devout = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_devout_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -181,6 +184,7 @@ je_ca_ig_struggle_devout = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = devout }
 		}
 	}
@@ -202,6 +206,7 @@ je_ca_ig_struggle_devout = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = devout }
 		}
 	}
@@ -250,7 +255,7 @@ je_ca_ig_struggle_industrialists = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_industrialists_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -290,6 +295,7 @@ je_ca_ig_struggle_industrialists = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = industrialists }
 		}
 	}
@@ -311,6 +317,7 @@ je_ca_ig_struggle_industrialists = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = industrialists }
 		}
 	}
@@ -359,7 +366,7 @@ je_ca_ig_struggle_intelligentsia = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_intelligentsia_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -399,6 +406,7 @@ je_ca_ig_struggle_intelligentsia = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = intelligentsia }
 		}
 	}
@@ -420,6 +428,7 @@ je_ca_ig_struggle_intelligentsia = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = intelligentsia }
 		}
 	}
@@ -468,7 +477,7 @@ je_ca_ig_struggle_landowners = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_landowners_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -508,6 +517,7 @@ je_ca_ig_struggle_landowners = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = landowners }
 		}
 	}
@@ -529,6 +539,7 @@ je_ca_ig_struggle_landowners = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = landowners }
 		}
 	}
@@ -577,7 +588,7 @@ je_ca_ig_struggle_petty_bourgeoisie = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_petty_bourgeoisie_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -617,6 +628,7 @@ je_ca_ig_struggle_petty_bourgeoisie = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = petty_bourgeoisie }
 		}
 	}
@@ -638,6 +650,7 @@ je_ca_ig_struggle_petty_bourgeoisie = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = petty_bourgeoisie }
 		}
 	}
@@ -686,7 +699,7 @@ je_ca_ig_struggle_rural_folk = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_rural_folk_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -726,6 +739,7 @@ je_ca_ig_struggle_rural_folk = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = rural_folk }
 		}
 	}
@@ -747,6 +761,7 @@ je_ca_ig_struggle_rural_folk = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = rural_folk }
 		}
 	}
@@ -795,7 +810,7 @@ je_ca_ig_struggle_trade_unions = {
 	}
 
 	scripted_progress_bar = ca_ig_struggle_trade_unions_bar
-	weight = 50
+	weight = 1000
 
 	on_monthly_pulse = {
 		effect = {
@@ -835,6 +850,7 @@ je_ca_ig_struggle_trade_unions = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_change_outcome_tt # CAFM P19
 			ca_struggle_end_change = { IG = trade_unions }
 		}
 	}
@@ -856,6 +872,7 @@ je_ca_ig_struggle_trade_unions = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_ig_struggle_keep_outcome_tt # CAFM P19
 			ca_struggle_end_keep = { IG = trade_unions }
 		}
 	}

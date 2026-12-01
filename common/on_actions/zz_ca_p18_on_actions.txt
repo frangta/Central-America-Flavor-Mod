@@ -1,0 +1,27 @@
+﻿# CAFM P18
+
+# Llaves de los partidos (cada mes, solo en paises centroamericanos)
+on_monthly_pulse_country = {
+	on_actions = { ca_party_keys_monthly }
+}
+ca_party_keys_monthly = {
+	trigger = { is_ca_culture_country = yes }
+	effect = { ca_party_keys_effect = yes }
+}
+
+# Cast: alta anual de los personajes que entran en su ventana
+on_yearly_pulse_country = {
+	on_actions = { cafm_cast_yearly_create_country }
+}
+cafm_cast_yearly_create_country = {
+	effect = { cafm_cast_yearly_create = yes }
+}
+
+# Cast: registrar cualquier muerte (root = personaje)
+on_character_death = {
+	on_actions = { cafm_cast_death_register }
+}
+cafm_cast_death_register = {
+	trigger = { has_variable = cafm_hc_registered }
+	effect = { cafm_cast_register_death = yes }
+}

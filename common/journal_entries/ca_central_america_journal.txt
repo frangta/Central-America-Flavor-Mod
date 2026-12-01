@@ -91,7 +91,7 @@ je_historic_central_america_falls_apart = {
 
 	scripted_progress_bar = frca_support_bar
 	scripted_progress_bar = ca_frca_fvc_bar # UCA: mi bando (izq.) <-> el rival (der.)
-	weight = 100
+	weight = 1000
 
 	# F9: minimapa de lealtad (gui/ca_frca_minimap.gui)
 	widget = {
@@ -318,6 +318,7 @@ je_historic_central_america_falls_apart = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_frca_complete_outcome_tt # CAFM P19
 			ca_frca_journal_cleanup = yes
 			if = {
 				limit = { ca_frca_route_federal = yes has_variable = frca_diet_signed }
@@ -555,6 +556,7 @@ je_ca_coffee_boom = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_coffee_boom_complete_tt # CAFM P19
 			set_variable = ca_coffee_boom_consolidated
 			trigger_event = { id = ca_coffee_events.2 popup = yes }
 		}
@@ -792,6 +794,7 @@ je_ca_federalists_vs_separatists_situation = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_fvs_complete_outcome_tt # CAFM P19
 			ca_fvs_resolve_self = { RESULT = beats CAUSE = journal }
 		}
 	}
@@ -814,6 +817,7 @@ je_ca_federalists_vs_separatists_situation = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_fvs_fail_outcome_tt # CAFM P19
 			ca_fvs_resolve_self = { RESULT = falls CAUSE = journal }
 		}
 	}
@@ -1052,6 +1056,7 @@ je_ca_military_reform = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_military_reform_fail_outcome_tt # CAFM P19
 			ca_military_reform_failure = yes
 		}
 	}
@@ -1062,6 +1067,7 @@ je_ca_military_reform = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_military_reform_timeout_outcome_tt # CAFM P19
 			ca_military_reform_failure = yes
 		}
 	}

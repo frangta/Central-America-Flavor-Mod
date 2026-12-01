@@ -38,9 +38,31 @@
 	}
 	icon = { default = "gfx/interface/icons/political_parties/agrarians.dds" }
 
-	valid_for_country = { is_ca_culture_country = yes }
-	available_for_interest_group = {
+	valid_for_country = { # CAFM P18: llave del partido (ca_party_keys_effect)
+		is_ca_culture_country = yes
+		has_variable = ca_party_key_agrarian
+	}
+	available_for_interest_group = { # CAFM P18: requisitos para unirse
 		owner = { country_has_voting_franchise = yes }
+		# Peso: 25 % de clout, estar en el gobierno o ser ya miembro
+		ca_party_ig_can_join_trigger = { PARTY = ca_agrarian_party }
+		# Afinidad: el tipo de grupo de interes o la ideologia propios del partido
+		OR = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ca_artesanado
+			has_ideology = ideology:ideology_ca_guilds
+			has_ideology = ideology:ideology_law_regionalist_militia
+			has_ideology = ideology:ideology_ca_comunal_milicia
+			has_ideology = ideology:ideology_ca_indigenous_communalism
+			has_ideology = ideology:ideology_ca_communalist
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_ca_agrarian_luddism
+					has_ideology = ideology:ideology_ca_peasant_caudillismo
+					has_ideology = ideology:ideology_maya_autonomism
+				}
+			}
+		}
 	}
 
 	join_weight = {
@@ -59,7 +81,7 @@
 					has_ideology = ideology:ideology_ca_communalist
 				}
 			}
-			add = { value = 12 desc = "ca_party_join_ig_core" }
+			add = { value = 15 desc = "ca_party_join_ig_core" }
 		}
 		# Ideologías de IG afines
 		if = {
@@ -91,7 +113,7 @@
 					}
 				}
 			}
-			add = { value = 15 desc = "ca_party_join_leader_core" }
+			add = { value = 10 desc = "ca_party_join_leader_core" }
 		}
 		# Ideologías de líder afines
 		if = {
@@ -120,6 +142,11 @@
 		if = {
 			limit = { is_interest_group_type = ig_rural_folk }
 			add = { value = 5 desc = "ca_party_join_ig_type" }
+		}
+		# CAFM P18: quien ya esta en el partido no lo deja por un cambio de lider
+		if = {
+			limit = { party ?= { is_party_type = ca_agrarian_party } }
+			add = { value = 5 desc = "ca_party_join_member" }
 		}
 	}
 }

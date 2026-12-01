@@ -126,6 +126,7 @@ je_ca_historic_situation_in_costarica = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_cos_mother_complete_outcome_tt # CAFM P19
 			ca_cos_close_mother_effect = yes
 			trigger_event = { id = ca_costa_rica_events.300 popup = yes }
 		}
@@ -151,6 +152,7 @@ je_ca_historic_situation_in_costarica = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_cos_mother_fail_outcome_tt # CAFM P19
 			ca_cos_close_mother_effect = yes
 			# Fracaso gradual: la barra decide cuan grave es la caida
 			if = {
@@ -175,6 +177,7 @@ je_ca_historic_situation_in_costarica = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_cos_mother_timeout_outcome_tt # CAFM P19
 			ca_cos_close_mother_effect = yes
 			# La era de Carrillo termina: empieza la Republica de los cafetaleros
 			if = {
@@ -236,7 +239,15 @@ je_ca_pacificacion_norte = {
 		add = 100
 	}
 
+	# CAFM P15: botones (como los de la guerra carlista)
+	scripted_button = ca_cos_pn_villasenor_button
+	scripted_button = ca_cos_pn_indulto_button
+	scripted_button = ca_cos_pn_belatin_button
+	scripted_button = ca_cos_pn_ofensiva_button
+
 	immediate = {
+		# CAFM P15: Guanacaste pasa a ser el Partido de Guanacaste (subdito de Costa Rica)
+		ca_cos_pn_create_partido = yes
 		set_variable = ca_crisis_guanacaste_active
 		if = {
 			limit = { NOT = { has_variable = ca_pacificacion_progress } }
@@ -268,9 +279,19 @@ je_ca_pacificacion_norte = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		color = "gold_positive"
 		trigger = {
-			scope:journal_entry = { is_goal_complete = yes }
+			OR = {
+				scope:journal_entry = { is_goal_complete = yes }
+				# CAFM P15: los Ligueros de Quijano fueron derrotados (Costa Rica los anexiono)
+				AND = {
+					has_variable = ca_cos_pn_ligueros_alzados
+					NOT = { exists = c:PC2 }
+					NOT = { has_variable = ca_cos_guanacaste_perdido }
+				}
+			}
 		}
 		effect = {
+			custom_tooltip = je_ca_pn_complete_outcome_tt # CAFM P19
+			ca_cos_pn_success_cleanup = yes # CAFM P15
 			remove_variable = ca_crisis_guanacaste_active
 			set_variable = ca_cos_cap_a_exito
 			ca_cos_change_soberania_effect = { VALUE = 20 }
@@ -285,9 +306,13 @@ je_ca_pacificacion_norte = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		color = "blue_negative"
 		trigger = {
-			game_date >= 1837.1.1
+			OR = {
+				game_date >= 1837.1.1
+				has_variable = ca_cos_pn_derrota # CAFM P15: la guerra contra los ligueros se perdio
+			}
 		}
 		effect = {
+			custom_tooltip = je_ca_pn_fail_outcome_tt # CAFM P19
 			remove_variable = ca_crisis_guanacaste_active
 			set_variable = ca_cos_guanacaste_perdido
 			ca_cos_change_soberania_effect = { VALUE = -30 }
@@ -376,6 +401,7 @@ je_ca_cos_bocas_del_toro = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_cos_bocas_complete_outcome_tt # CAFM P19
 			if = {
 				limit = { has_variable = ca_epifania_tragica }
 				# La humillacion alimenta el orgullo de San Jose frente a la Federacion
@@ -411,7 +437,9 @@ je_ca_cos_bocas_del_toro = {
 		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
-		effect = { }
+		effect = {
+			custom_tooltip = je_ca_cos_bocas_timeout_outcome_tt # CAFM P19
+		}
 	}
 
 
@@ -468,6 +496,7 @@ je_ca_cos_urnas_y_cuartel = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_cos_urnas_complete_outcome_tt # CAFM P19
 			if = {
 				limit = { has_variable = ca_golpe_josefino_fired }
 				set_variable = ca_cos_ruta_separatista
@@ -496,6 +525,7 @@ je_ca_cos_urnas_y_cuartel = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_cos_urnas_timeout_outcome_tt # CAFM P19
 			set_variable = ca_cos_ruta_federal
 		}
 	}
@@ -552,6 +582,7 @@ je_ca_cos_regreso_aguila = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_cos_aguila_complete_outcome_tt # CAFM P19
 			set_variable = ca_cos_cap_d_exito
 			ca_cos_change_soberania_effect = { VALUE = 15 }
 		}
@@ -565,7 +596,9 @@ je_ca_cos_regreso_aguila = {
 		trigger = {
 			has_variable = ca_cos_morazan_victorioso
 		}
-		effect = { }
+		effect = {
+			custom_tooltip = je_ca_cos_aguila_fail_outcome_tt # CAFM P19
+		}
 	}
 
 	outcome = {
@@ -574,6 +607,7 @@ je_ca_cos_regreso_aguila = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_cos_aguila_timeout_outcome_tt # CAFM P19
 			set_variable = ca_cos_cap_d_exito
 		}
 	}
@@ -632,7 +666,9 @@ je_ca_cos_caida_morazan = {
 		trigger = {
 			has_variable = ca_cos_revuelta_fired
 		}
-		effect = { }
+		effect = {
+			custom_tooltip = je_ca_cos_caida_complete_outcome_tt # CAFM P19
+		}
 	}
 
 	outcome = {
@@ -641,6 +677,7 @@ je_ca_cos_caida_morazan = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_cos_caida_timeout_outcome_tt # CAFM P19
 			if = {
 				limit = { NOT = { has_variable = ca_cos_revuelta_fired } }
 				trigger_event = { id = ca_costa_rica_events.350 popup = yes }
@@ -712,6 +749,7 @@ je_ca_cos_nueva_liga = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_cos_liga_complete_outcome_tt # CAFM P19
 			if = {
 				limit = {
 					OR = {
@@ -736,6 +774,7 @@ je_ca_cos_nueva_liga = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_cos_liga_timeout_outcome_tt # CAFM P19
 			trigger_event = { id = ca_costa_rica_events.362 popup = yes }
 		}
 	}
@@ -956,7 +995,9 @@ je_ca_cos_republica = {
 		trigger = {
 			has_variable = ca_cos_quiros_1850_fired
 		}
-		effect = { }
+		effect = {
+			custom_tooltip = je_ca_cos_republica_complete_outcome_tt # CAFM P19
+		}
 	}
 
 	outcome = {
@@ -965,6 +1006,7 @@ je_ca_cos_republica = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_cos_republica_timeout_outcome_tt # CAFM P19
 			set_variable = ca_cos_republica_cerrada
 		}
 	}

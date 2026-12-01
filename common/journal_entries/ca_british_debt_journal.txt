@@ -145,6 +145,7 @@ je_ca_british_debt = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_british_debt_complete_tt # CAFM P19
 			set_variable = ca_british_debt_closed
 			save_scope_as = ca_debtor_scope
 			trigger_event = { id = ca_british_debt.1 popup = yes }
@@ -171,6 +172,7 @@ je_ca_british_debt = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_british_debt_fail_tt # CAFM P19
 			set_variable = ca_british_debt_closed
 			save_scope_as = ca_debtor_scope
 			c:GBR ?= { trigger_event = { id = ca_british_debt.6 popup = yes } }

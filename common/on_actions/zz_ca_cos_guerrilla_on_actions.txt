@@ -1,0 +1,23 @@
+﻿# CAFM P15 - Cada batalla de la guerra de guerrillas mueve la barra de la Pacificacion.
+on_battle_won = {
+	on_actions = {
+		ca_cos_guerrilla_battle_score
+	}
+}
+
+# Root = pais que gana la batalla; scope:enemy_country = el que la pierde
+ca_cos_guerrilla_battle_score = {
+	trigger = {
+		has_variable = ca_cos_guerrilla
+		scope:enemy_country ?= { has_variable = ca_cos_guerrilla }
+	}
+	effect = {
+		if = {
+			limit = { c:COS ?= this }
+			ca_cos_pn_progress_add = { VALUE = 5 }
+		}
+		else = {
+			c:COS ?= { ca_cos_pn_progress_add = { VALUE = -5 } }
+		}
+	}
+}

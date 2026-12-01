@@ -1,5 +1,5 @@
-﻿TRY_INJECT:social_democrat_party = {
-
+﻿ca_social_democrat_party = { # CAFM P18: partido propio del mod (antes TRY_INJECT sobre el de vanilla)
+	color = { 220 90 90 }
 	name = {
 		first_valid = {
 			triggered_desc = {
@@ -16,9 +16,69 @@
 			}
 		}
 	}
-	
-	join_weight = {
-		
+	icon = { default = "gfx/interface/icons/political_parties/radical.dds" }
+	unlocking_technologies = { socialism }
+
+	valid_for_country = { # CAFM P18: llave del partido (ca_party_keys_effect)
+		is_ca_culture_country = yes
+		has_variable = ca_party_key_social_democrat
+	}
+	available_for_interest_group = { # CAFM P18: requisitos para unirse
+		owner = { country_has_voting_franchise = yes }
+		# Peso: 25 % de clout, estar en el gobierno o ser ya miembro
+		ca_party_ig_can_join_trigger = { PARTY = ca_social_democrat_party }
+		# Afinidad: el tipo de grupo de interes o la ideologia propios del partido
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			is_interest_group_type = ig_intelligentsia
+			has_ideology = ideology:ideology_proletarian
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_reformer
+					has_ideology = ideology:ideology_humanitarian
+					has_ideology = ideology:ideology_chacara_social_democracy
+				}
+			}
+		}
 	}
 
+	join_weight = {
+		value = 0
+		add = { value = -5 desc = "ca_party_join_base" }
+
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_proletarian
+				}
+			}
+			add = { value = 15 desc = "ca_party_join_ig_core" }
+		}
+		if = {
+			limit = {
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_reformer
+						has_ideology = ideology:ideology_humanitarian
+						has_ideology = ideology:ideology_chacara_social_democracy
+					}
+				}
+			}
+			add = { value = 10 desc = "ca_party_join_leader_core" }
+		}
+		if = {
+			limit = {
+				OR = {
+					is_interest_group_type = ig_trade_unions
+					is_interest_group_type = ig_intelligentsia
+				}
+			}
+			add = { value = 8 desc = "ca_party_join_ig_type" }
+		}
+		# CAFM P18: quien ya esta en el partido no lo deja por un cambio de lider
+		if = {
+			limit = { party ?= { is_party_type = ca_social_democrat_party } }
+			add = { value = 5 desc = "ca_party_join_member" }
+		}
+	}
 }

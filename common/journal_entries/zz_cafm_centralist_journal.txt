@@ -1,4 +1,4 @@
-############################################################################
+﻿############################################################################
 # CAFM - Ruta centralista de la UCA (18 nov 2026)
 # Diario je_ca_centralist_republic. Lo abre ca_central_america.119 (opcion B) desde
 # ca_frca_choose_route. En esta ruta el diario general (je_historic_central_america_falls_apart)
@@ -82,7 +82,7 @@ je_ca_centralist_republic = {
 	scripted_progress_bar = ca_frca_unity_bar
 	scripted_progress_bar = ca_frca_cvf_bar
 	scripted_progress_bar = ca_cen_army_bar
-	weight = 100
+	weight = 1000
 
 	# Minimapa de lealtad y panel de la ruta (leen la UCA con JournalEntry.GetCountry)
 	widget = {
@@ -178,7 +178,8 @@ je_ca_centralist_republic = {
 			OR = {
 				# La Republica unitaria
 				AND = {
-					custom_tooltip = { text = je_frca_outcome_unitary_tt always = yes }
+					custom_tooltip = { text = je_frca_outcome_unitary_tt 
+                                                has_law_or_variant = law_type:law_ca_central_american_unitary }
 					custom_tooltip = {
 						text = je_ca_centralist_unity_full_tt
 						scope:journal_entry = { "scripted_bar_progress(ca_frca_unity_bar)" >= ca_cen_unity_complete }
@@ -233,6 +234,7 @@ je_ca_centralist_republic = {
 			}
 		}
 		effect = {
+			custom_tooltip = je_ca_centralist_complete_outcome_tt # CAFM P19
 			ca_frca_journal_cleanup = yes
 			if = {
 				limit = { has_variable = frca_won_war game_date >= 1845.1.1 }
@@ -275,10 +277,10 @@ je_ca_centralist_republic = {
 					text = je_frca_fail_liberal_revolution_tt
 					ca_fvc_liberal_revolution = yes
 				}
-				custom_tooltip = {
-					text = je_ca_centralist_fail_separatist_tt
-					ca_cen_separatist_revolt = yes
-				}
+				#custom_tooltip = {
+				#	text = je_ca_centralist_fail_separatist_tt
+				#	ca_cen_separatist_revolt = yes
+				#}
 			}
 		}
 		effect = {
@@ -320,6 +322,7 @@ je_ca_centralist_republic = {
 		header = JOURNAL_ENTRY_TIMEOUT
 		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		color = "blue_negative" # CAFM P15b
 		trigger = {
 			custom_tooltip = { text = je_ca_centralist_deadline_tt game_date >= 1845.1.8 }
 		}
@@ -338,6 +341,7 @@ je_ca_centralist_republic = {
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		flags = { timeout }
 		effect = {
+			custom_tooltip = je_ca_centralist_timeout_outcome_tt # CAFM P19
 			set_variable = frca_outcome_d2
 			ca_frca_journal_cleanup = yes
 			trigger_event = { id = ca_central_america.122 popup = yes }
