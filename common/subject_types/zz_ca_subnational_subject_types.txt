@@ -1,0 +1,173 @@
+﻿# CAFM P15 - Subditos subnacionales: divisiones internas de un Estado centroamericano.
+# Solo los crea el script (create_diplomatic_pact); la IA nunca los propone.
+
+# MUNICIPALIDAD: una ciudad o villa con cabildo propio (p. ej. las ciudades de la Liga).
+subject_type_ca_municipalidad = {
+	allow_change_country_flag = yes
+	use_overlord_map_color = yes
+	use_overlord_ruler = no
+	annex_on_country_formation = no
+	can_start_own_diplomatic_plays = no
+	join_overlord_wars = yes
+	can_have_subjects = no
+	overlord_must_be_higher_rank = no
+	overlord_must_be_same_country_type = no
+	use_for_release_country = no
+	gives_prestige_to_overlord = no
+
+	diplomatic_action = ca_municipalidad
+
+	autonomy_level = 1
+	category = same_as_puppet
+
+	# A diferencia de los demas tipos del mod, el soberano puede ser de cualquier rango:
+	# Costa Rica (o cualquier estado de la UCA) suele ser potencia insignificante.
+	valid_overlord_country_types = {
+		recognized
+		colonial
+		unrecognized
+	}
+
+	valid_subject_country_types = {
+		recognized
+		colonial
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	valid_subject_ranks = {
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	# La IA no busca crear ni ser este subdito: solo lo crea el script
+	ai_value = {
+		value = 0
+	}
+}
+
+# PROVINCIA: una provincia con jefe politico propio, sometida al gobierno del Estado.
+subject_type_ca_province = {
+	allow_change_country_flag = yes
+	use_overlord_map_color = yes
+	use_overlord_ruler = no
+	annex_on_country_formation = no
+	can_start_own_diplomatic_plays = no
+	join_overlord_wars = yes
+	can_have_subjects = no
+	overlord_must_be_higher_rank = no
+	overlord_must_be_same_country_type = no
+	use_for_release_country = no
+	gives_prestige_to_overlord = no
+
+	diplomatic_action = ca_province
+
+	autonomy_level = 2
+	category = same_as_puppet
+
+	# A diferencia de los demas tipos del mod, el soberano puede ser de cualquier rango:
+	# Costa Rica (o cualquier estado de la UCA) suele ser potencia insignificante.
+	valid_overlord_country_types = {
+		recognized
+		colonial
+		unrecognized
+	}
+
+	valid_subject_country_types = {
+		recognized
+		colonial
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	valid_subject_ranks = {
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	# La IA no busca crear ni ser este subdito: solo lo crea el script
+	ai_value = {
+		value = 0
+	}
+}
+
+# PARTIDO: un distrito con fuerte autonomia y lealtad dudosa (p. ej. el Partido de Guanacaste).
+subject_type_ca_partido = {
+	allow_change_country_flag = yes
+	use_overlord_map_color = yes
+	use_overlord_ruler = no
+	annex_on_country_formation = no
+	can_start_own_diplomatic_plays = no
+	join_overlord_wars = yes
+	can_have_subjects = no
+	overlord_must_be_higher_rank = no
+	overlord_must_be_same_country_type = no
+	use_for_release_country = no
+	gives_prestige_to_overlord = no
+
+	diplomatic_action = ca_partido
+
+	autonomy_level = 3
+	category = same_as_puppet
+
+	# A diferencia de los demas tipos del mod, el soberano puede ser de cualquier rango:
+	# Costa Rica (o cualquier estado de la UCA) suele ser potencia insignificante.
+	valid_overlord_country_types = {
+		recognized
+		colonial
+		unrecognized
+	}
+
+	valid_subject_country_types = {
+		recognized
+		colonial
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	valid_subject_ranks = {
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	# La IA no busca crear ni ser este subdito: solo lo crea el script
+	ai_value = {
+		value = 0
+	}
+}
