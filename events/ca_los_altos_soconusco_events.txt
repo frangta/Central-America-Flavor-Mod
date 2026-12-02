@@ -1,4 +1,4 @@
-﻿namespace = ca_los_altos_soconusco_events
+namespace = ca_los_altos_soconusco_events
 
 # CAFM F14 (D3): "El Soconusco". .1-.5 historicos; .6-.10 dinamicos. Diario de CIP: je_ca_soconusco.
 
@@ -14,7 +14,7 @@ ca_los_altos_soconusco_events.1 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_1_fired }
 	}
@@ -33,12 +33,12 @@ ca_los_altos_soconusco_events.2 = {
 	desc = ca_los_altos_soconusco_events.2.d
 	flavor = ca_los_altos_soconusco_events.2.f
 	event_image = { video = "asia_farmers_market" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_2_fired }
 		exists = c:ALT
@@ -73,7 +73,7 @@ ca_los_altos_soconusco_events.3 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_3_fired }
 		exists = c:MEX
@@ -111,7 +111,7 @@ ca_los_altos_soconusco_events.4 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soconusco_irrevocable }
 		exists = c:MEX
@@ -134,15 +134,15 @@ ca_los_altos_soconusco_events.5 = {
 	desc = ca_los_altos_soconusco_events.5.d
 	flavor = ca_los_altos_soconusco_events.5.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
 		OR = {
-			this = c:GUA
+			c:GUA ?= this
 			AND = {
-				this = c:UCA
+				c:UCA ?= this
 				NOT = { exists = c:GUA }
 			}
 		}
@@ -182,7 +182,7 @@ ca_los_altos_soconusco_events.6 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_6_cd }
 
@@ -215,7 +215,7 @@ ca_los_altos_soconusco_events.7 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_7_cd }
 		exists = ruler
@@ -250,7 +250,7 @@ ca_los_altos_soconusco_events.8 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_8_cd }
 
@@ -288,7 +288,7 @@ ca_los_altos_soconusco_events.9 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_9_cd }
 		exists = c:MEX
@@ -326,7 +326,7 @@ ca_los_altos_soconusco_events.10 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		has_journal_entry = je_ca_soconusco
 		NOT = { has_variable = ca_soc_10_cd }
 

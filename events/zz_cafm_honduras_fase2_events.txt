@@ -29,13 +29,13 @@ ca_honduras_events.43 = {
 	event_image = {
 		video = "unspecific_signed_contract"
 	}
-	icon = "gfx/interface/icons/event_icons/event_flag.dds"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
 		name = ca_honduras_events.43.a
 		default_option = yes
-		add_authority = 100
+		add_modifier = { name = cafm_authority_gain months = 12 multiplier = 2 } # CAFM fix dic 2026: antes add_authority = 100
 		custom_tooltip = {
 			text = hon_republica_up_5_tt
 			change_variable = { name = hon_republica add = 5 }
@@ -160,7 +160,7 @@ ca_honduras_events.47 = {
 			text = hon_republica_down_5_tt
 			change_variable = { name = hon_republica subtract = 5 }
 		}
-		add_authority = 100
+		add_modifier = { name = cafm_authority_gain months = 12 multiplier = 2 } # CAFM fix dic 2026: antes add_authority = 100
 		ai_chance = { base = 25 }
 	}
 }
@@ -211,7 +211,7 @@ ca_honduras_events.69 = {
 	event_image = {
 		video = "middleeast_jungle_expedition"
 	}
-	icon = "gfx/interface/icons/event_icons/event_colonial.dds"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -426,7 +426,7 @@ ca_honduras_events.54 = {
 			change_variable = { name = hon_republica subtract = 5 }
 		}
 		add_treasury = -15000
-		add_authority = 50
+		add_modifier = { name = cafm_authority_gain months = 12 } # CAFM fix dic 2026: antes add_authority = 50
 		ai_chance = { base = 55 }
 	}
 	option = {
@@ -536,7 +536,7 @@ ca_honduras_events.58 = {
 	event_image = {
 		video = "unspecific_politicians_arguing"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -622,7 +622,7 @@ ca_honduras_events.60 = {
 			text = hon_republica_up_3_tt
 			change_variable = { name = hon_republica add = 3 }
 		}
-		add_authority = 50
+		add_modifier = { name = cafm_authority_gain months = 12 } # CAFM fix dic 2026: antes add_authority = 50
 		ai_chance = { base = 25 }
 	}
 }
@@ -705,7 +705,7 @@ ca_honduras_events.63 = {
 	event_image = {
 		video = "africa_diplomats_negotiating"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -738,7 +738,7 @@ ca_honduras_events.64 = {
 	event_image = {
 		video = "unspecific_military_parade"
 	}
-	icon = "gfx/interface/icons/event_icons/event_flag.dds"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -765,7 +765,7 @@ ca_honduras_events.65 = {
 	event_image = {
 		video = "unspecific_politicians_arguing"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -792,7 +792,7 @@ ca_honduras_events.66 = {
 	event_image = {
 		video = "europenorthamerica_london_center"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {

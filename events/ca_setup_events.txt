@@ -7,7 +7,7 @@ ca_setup_events.3 = {
 	hidden = yes
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		# Solo se ejecuta una vez al inicio
 		NOT = { has_variable = ca_setup_executed }
 	}
@@ -78,7 +78,7 @@ ca_setup_events.4 = {
 	hidden = yes
 
 	trigger = {
-		this = c:UCA # CAFM fix: sin trigger salia cada año en todos los paises del mundo
+		c:UCA ?= this # CAFM fix: sin trigger salia cada año en todos los paises del mundo
 		NOT = { has_variable = ca_setup_4_done }
 	}
 
@@ -116,4 +116,4 @@ ca_setup_events.4 = {
             }
         }
 	}
-}
+}

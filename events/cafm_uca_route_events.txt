@@ -1,4 +1,4 @@
-﻿namespace = cafm_uca_route
+namespace = cafm_uca_route
 
 ############################################################################
 # CAFM - Rediseño del diario de la UCA, entrega 2 (10 nov 2026)
@@ -187,7 +187,14 @@ cafm_uca_route.7 = {
 		default_option = yes
 		if = {
 			limit = { var:ca_bloc_event_bloc = flag:federal }
-			ca_uca_main_add = { VALUE = 10 }
+			# Ruta federal: sube el apoyo. Ruta centralista: el federalismo gana terreno (C<->F).
+			if = {
+				limit = { ca_frca_route_centralist = yes }
+				ca_uca_rival_add = { VALUE = ca_fvc_shift_f10 }
+			}
+			else = {
+				ca_uca_main_add = { VALUE = 10 }
+			}
 		}
 		else_if = {
 			limit = { var:ca_bloc_event_bloc = flag:centralist }
@@ -231,7 +238,14 @@ cafm_uca_route.8 = {
 		default_option = yes
 		if = {
 			limit = { var:ca_bloc_event_bloc = flag:federal }
-			ca_uca_main_add = { VALUE = -5 }
+			# Ruta federal: baja el apoyo. Ruta centralista: el federalismo pierde terreno (C<->F).
+			if = {
+				limit = { ca_frca_route_centralist = yes }
+				ca_uca_rival_add = { VALUE = ca_fvc_shift_c10 }
+			}
+			else = {
+				ca_uca_main_add = { VALUE = -5 }
+			}
 		}
 		else_if = {
 			limit = { var:ca_bloc_event_bloc = flag:centralist }
@@ -251,7 +265,7 @@ cafm_uca_route.9 = {
 	desc = cafm_uca_route.9.d
 	flavor = cafm_uca_route.9.f
 	event_image = { video = "unspecific_military_parade" }
-	icon = "gfx/interface/icons/event_icons/event_flag.dds"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 

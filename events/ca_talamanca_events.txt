@@ -307,8 +307,8 @@ ca_talamanca_events.9 = {
 		has_journal_entry = je_ca_historic_situation_in_talamanca
 		NOT = { has_variable = ca_tal_9_cd }
 		OR = {
-			p:x47C5F8.state.owner ?= c:CLM
-			p:x47C5F8.state.owner ?= c:PNM
+			c:CLM ?= p:x47C5F8.state.owner # CAFM P14
+			c:PNM ?= p:x47C5F8.state.owner # CAFM P14
 		}
 	}
 	option = {
@@ -370,7 +370,7 @@ ca_talamanca_events.11 = {
 	duration = 3
 
 	trigger = {
-		this = c:RDT
+		c:RDT ?= this
 		is_ai = no
 		is_subject = yes
 	}

@@ -1,4 +1,4 @@
-﻿
+
 namespace = ca_central_america
 
 #Culturas del mod :
@@ -601,7 +601,7 @@ ca_central_america.1 = {
     trigger = {
         game_date >= 1836.5.1
         exists = c:UCA
-        this = c:UCA
+        c:UCA ?= this
         exists = s:STATE_GUATEMALA.region_state:UCA
         NOT = { has_global_variable = ca_los_altos_proposal_fired }
     }
@@ -688,7 +688,7 @@ ca_central_america.2 = {
     duration = 3
 
     trigger = {
-        this = c:UCA
+        c:UCA ?= this
         has_global_variable = ca_los_altos_question
         NOT = { exists = c:ALT }
         ca_frca_route_federal = yes
@@ -759,7 +759,7 @@ ca_central_america.2 = {
         }
         change_variable = { name = frca_alt_vote_postponed add = 1 }
         if = {
-            limit = { var:frca_alt_vote_postponed >= 2 }
+            limit = { has_variable = frca_alt_vote_postponed var:frca_alt_vote_postponed >= 2 } # CAFM P14: sin has_variable fallaba al dibujar el tooltip
             custom_tooltip = ca_central_america.2.postpone_rebellion_tt
             set_variable = frca_alt_rebellion_pending
             trigger_event = { id = ca_central_america.4 days = 30 }
@@ -800,7 +800,7 @@ ca_central_america.3 = {
     duration = 3
 
     trigger = {
-        this = c:UCA
+        c:UCA ?= this
         has_variable = los_altos_autonomy_approved_and_granted
         NOT = { exists = c:ALT }
         NOT = { has_global_variable = ca_los_altos_established }
@@ -882,7 +882,7 @@ ca_central_america.4 = {
     duration = 3
 
     trigger = {
-        this = c:UCA
+        c:UCA ?= this
         has_variable = frca_alt_rebellion_pending
         NOT = { exists = c:ALT }
         NOT = { has_global_variable = ca_los_altos_rebellion_fired }
@@ -994,7 +994,7 @@ ca_central_america.5 = {
 	duration = 3
 
 	trigger = {
-		this = c:CIP
+		c:CIP ?= this
 		OR = {
 			has_variable = ca_soconusco_result_central
 			has_variable = ca_soconusco_result_mexico
@@ -1143,7 +1143,7 @@ ca_central_america.6 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { exists = c:COS }
 		NOT = { has_global_variable = ca_bocas_intro_fired }
 		game_date >= 1836.2.1
@@ -1231,7 +1231,7 @@ ca_central_america.7 = {
 	duration = 3
 
 	trigger = {
-		this = c:GBR
+		c:GBR ?= this
 		has_global_variable = ca_bocas_intro_fired
 		NOT = { has_global_variable = ca_bocas_gbr_decided }
 	}
@@ -1294,7 +1294,7 @@ ca_central_america.8 = {
 	duration = 3
 
 	trigger = {
-		this = c:CLM
+		c:CLM ?= this
 		has_global_variable = ca_bocas_intro_fired
 		NOT = { has_global_variable = ca_bocas_clm_decided }
 	}
@@ -1353,7 +1353,7 @@ ca_central_america.9 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { exists = c:COS }
 		NOT = { has_variable = ca_bocas_9_fired }
 		game_date >= 1836.5.30
@@ -1417,7 +1417,7 @@ ca_central_america.10 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = ca_bocas_10_fired }
 		game_date >= 1837.1.1
 		c:PP1 ?= { is_subject_of = c:UCA }
@@ -1470,7 +1470,7 @@ ca_central_america.11 = {
 			triggered_desc = {
 				desc = ca_central_america.11.d
 				trigger = {
-					this = c:UCA
+					c:UCA ?= this
 				}
 			}
 			triggered_desc = {
@@ -1489,10 +1489,10 @@ ca_central_america.11 = {
 
 	trigger = {
 		OR = {
-			this = c:UCA
-			this = c:GBR
-			this = c:CLM
-			this = c:USA
+			c:UCA ?= this
+			c:GBR ?= this
+			c:CLM ?= this
+			c:USA ?= this
 		}
 		exists = c:PP1
 		NOT = { has_variable = ca_bocas_11_fired }
@@ -1501,7 +1501,7 @@ ca_central_america.11 = {
 		name = ca_central_america.11.uca_a
 		default_option = yes
 		trigger = {
-			this = c:UCA
+			c:UCA ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		c:PP1 ?= {
@@ -1518,7 +1518,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.uca_b
 		trigger = {
-			this = c:UCA
+			c:UCA ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		if = {
@@ -1537,7 +1537,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.gbr_a
 		trigger = {
-			this = c:GBR
+			c:GBR ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		ai_chance = { base = 80 }
@@ -1545,7 +1545,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.gbr_b
 		trigger = {
-			this = c:GBR
+			c:GBR ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		if = {
@@ -1577,7 +1577,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.clm_a
 		trigger = {
-			this = c:CLM
+			c:CLM ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		if = {
@@ -1604,7 +1604,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.clm_b
 		trigger = {
-			this = c:CLM
+			c:CLM ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		c:PP1 ?= { change_relations = { country = root value = 30 } }
@@ -1614,7 +1614,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.usa_a
 		trigger = {
-			this = c:USA
+			c:USA ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		ai_chance = { base = 80 }
@@ -1622,7 +1622,7 @@ ca_central_america.11 = {
 	option = {
 		name = ca_central_america.11.usa_b
 		trigger = {
-			this = c:USA
+			c:USA ?= this
 		}
 		set_variable = ca_bocas_11_fired
 		c:PP1 ?= { change_relations = { country = root value = 40 } }
@@ -1645,7 +1645,7 @@ ca_central_america.12 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { exists = c:COS }
 		NOT = { has_variable = ca_bocas_12_fired }
 		p:x47C5F8.state.owner ?= c:CLM
@@ -1690,7 +1690,7 @@ ca_central_america.13 = {
     on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     
     trigger = {
-        this = c:UCA
+        c:UCA ?= this
         NOT = { has_global_variable = ca_dissolution_fired } # Freno de seguridad
     }
 
@@ -2123,7 +2123,7 @@ ca_central_america.14 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		NOT = { has_variable = ca_livingston_applied }
 		NOT = { has_variable = ca_livingston_rejected }
@@ -2173,8 +2173,8 @@ ca_central_america.15 = {
 
 	trigger = {
 		OR = {
-			this = c:UCA
-			this = c:GUA
+			c:UCA ?= this
+			c:GUA ?= this
 		}
 		NOT = { has_global_variable = ca_gua_cholera_fired }
 		game_date >= 1837.2.1
@@ -2203,7 +2203,7 @@ ca_central_america.15 = {
 		}
 		set_global_variable = ca_carrera_revolt_seed
 		if = {
-			limit = { this = c:UCA }
+			limit = { c:UCA ?= this }
 			ca_frca_loyalty_down = { TAG = gua }
 			ca_frca_bar_minor_down = yes
 		}
@@ -2375,7 +2375,7 @@ ca_central_america.18 = {
 		first_valid = {
 			triggered_desc = {
 				desc = ca_central_america.18.d
-				trigger = { this = c:UCA }
+				trigger = { c:UCA ?= this }
 			}
 			triggered_desc = {
 				desc = ca_central_america.18.d2
@@ -2396,7 +2396,7 @@ ca_central_america.18 = {
 		OR = {
 			# V1
 			AND = {
-				this = c:UCA
+				c:UCA ?= this
 				NOT = { exists = c:COS }
 				exists = s:STATE_COSTA_RICA.region_state:UCA
 				OR = {
@@ -2454,7 +2454,7 @@ ca_central_america.18 = {
 	option = {
 		name = ca_central_america.18.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_cos_fired
 		ca_frca_secession_create = { TAG = cos CTAG = COS NAME = costarica }
 		c:COS ?= { change_relations = { country = c:UCA value = 20 } }
@@ -2469,7 +2469,7 @@ ca_central_america.18 = {
 	# b. Negociar concesiones: no se separa todavia; vuelve en 12 meses si la lealtad cae a <= 1
 	option = {
 		name = ca_central_america.18.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		ca_frca_loyalty_set = { TAG = cos VALUE = 2 }
 		s:STATE_COSTA_RICA.region_state:UCA ?= {
 			add_modifier = { name = ca_autonomy_granted months = 24 }
@@ -2486,7 +2486,7 @@ ca_central_america.18 = {
 	# c. Mano dura: se crea el estado y estalla su levantamiento armado
 	option = {
 		name = ca_central_america.18.c
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_cos_fired
 		ca_frca_secession_create = { TAG = cos CTAG = COS NAME = costarica }
 		c:COS ?= { change_relations = { country = c:UCA value = -50 } }
@@ -2506,7 +2506,7 @@ ca_central_america.18 = {
 	option = {
 		name = ca_central_america.18.v2a
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_global_variable = ca_sep_cos_fired
 		ca_role_add_journal = yes
 		ca_fvs_add_journal = yes
@@ -2525,7 +2525,7 @@ ca_central_america.18 = {
 	# b. Contener a los separatistas
 	option = {
 		name = ca_central_america.18.v2b
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_frca_loyalty_up = { TAG = cos }
 		every_scope_state = {
 			add_modifier = { name = ca_separatist_agitation_modifier months = 12 }
@@ -2541,7 +2541,7 @@ ca_central_america.18 = {
 	# c. Pedir intervencion federal (.28-.33, F7)
 	option = {
 		name = ca_central_america.18.v2c
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = { name = ca_intervention_request_active days = 180 }
 		c:UCA ?= {
 			set_variable = { name = frca_sep_cooldown_cos days = 365 }
@@ -2567,7 +2567,7 @@ ca_central_america.19 = {
 		first_valid = {
 			triggered_desc = {
 				desc = ca_central_america.19.d
-				trigger = { this = c:UCA }
+				trigger = { c:UCA ?= this }
 			}
 			triggered_desc = {
 				desc = ca_central_america.19.d2
@@ -2588,7 +2588,7 @@ ca_central_america.19 = {
 		OR = {
 			# V1
 			AND = {
-				this = c:UCA
+				c:UCA ?= this
 				NOT = { exists = c:NIC }
 				exists = s:STATE_NICARAGUA.region_state:UCA
 				OR = {
@@ -2660,7 +2660,7 @@ ca_central_america.19 = {
 	option = {
 		name = ca_central_america.19.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_nic_fired
 		ca_frca_secession_create = { TAG = nic CTAG = NIC NAME = nicaragua }
 		c:NIC ?= { change_relations = { country = c:UCA value = 20 } }
@@ -2675,7 +2675,7 @@ ca_central_america.19 = {
 	# b. Negociar concesiones: no se separa todavia; vuelve en 12 meses si la lealtad cae a <= 1
 	option = {
 		name = ca_central_america.19.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		ca_frca_loyalty_set = { TAG = nic VALUE = 2 }
 		s:STATE_NICARAGUA.region_state:UCA ?= {
 			add_modifier = { name = ca_autonomy_granted months = 24 }
@@ -2692,7 +2692,7 @@ ca_central_america.19 = {
 	# c. Mano dura: se crea el estado y estalla su levantamiento armado
 	option = {
 		name = ca_central_america.19.c
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_nic_fired
 		ca_frca_secession_create = { TAG = nic CTAG = NIC NAME = nicaragua }
 		c:NIC ?= { change_relations = { country = c:UCA value = -50 } }
@@ -2712,7 +2712,7 @@ ca_central_america.19 = {
 	option = {
 		name = ca_central_america.19.v2a
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_global_variable = ca_sep_nic_fired
 		ca_role_add_journal = yes
 		ca_fvs_add_journal = yes
@@ -2731,7 +2731,7 @@ ca_central_america.19 = {
 	# b. Contener a los separatistas
 	option = {
 		name = ca_central_america.19.v2b
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_frca_loyalty_up = { TAG = nic }
 		every_scope_state = {
 			add_modifier = { name = ca_separatist_agitation_modifier months = 12 }
@@ -2747,7 +2747,7 @@ ca_central_america.19 = {
 	# c. Pedir intervencion federal (.28-.33, F7)
 	option = {
 		name = ca_central_america.19.v2c
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = { name = ca_intervention_request_active days = 180 }
 		c:UCA ?= {
 			set_variable = { name = frca_sep_cooldown_nic days = 365 }
@@ -2773,7 +2773,7 @@ ca_central_america.20 = {
 		first_valid = {
 			triggered_desc = {
 				desc = ca_central_america.20.d
-				trigger = { this = c:UCA }
+				trigger = { c:UCA ?= this }
 			}
 			triggered_desc = {
 				desc = ca_central_america.20.d2
@@ -2794,7 +2794,7 @@ ca_central_america.20 = {
 		OR = {
 			# V1
 			AND = {
-				this = c:UCA
+				c:UCA ?= this
 				NOT = { exists = c:GUA }
 				exists = s:STATE_GUATEMALA.region_state:UCA
 				OR = {
@@ -2852,7 +2852,7 @@ ca_central_america.20 = {
 	option = {
 		name = ca_central_america.20.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_gua_fired
 		ca_frca_secession_create = { TAG = gua CTAG = GUA NAME = guatemala }
 		c:GUA ?= { change_relations = { country = c:UCA value = 20 } }
@@ -2867,7 +2867,7 @@ ca_central_america.20 = {
 	# b. Negociar concesiones: no se separa todavia; vuelve en 12 meses si la lealtad cae a <= 1
 	option = {
 		name = ca_central_america.20.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		ca_frca_loyalty_set = { TAG = gua VALUE = 2 }
 		s:STATE_GUATEMALA.region_state:UCA ?= {
 			add_modifier = { name = ca_autonomy_granted months = 24 }
@@ -2884,7 +2884,7 @@ ca_central_america.20 = {
 	# c. Mano dura: se crea el estado y estalla su levantamiento armado
 	option = {
 		name = ca_central_america.20.c
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_gua_fired
 		ca_frca_secession_create = { TAG = gua CTAG = GUA NAME = guatemala }
 		c:GUA ?= { change_relations = { country = c:UCA value = -50 } }
@@ -2904,7 +2904,7 @@ ca_central_america.20 = {
 	option = {
 		name = ca_central_america.20.v2a
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_global_variable = ca_sep_gua_fired
 		ca_role_add_journal = yes
 		ca_fvs_add_journal = yes
@@ -2923,7 +2923,7 @@ ca_central_america.20 = {
 	# b. Contener a los separatistas
 	option = {
 		name = ca_central_america.20.v2b
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_frca_loyalty_up = { TAG = gua }
 		every_scope_state = {
 			add_modifier = { name = ca_separatist_agitation_modifier months = 12 }
@@ -2939,7 +2939,7 @@ ca_central_america.20 = {
 	# c. Pedir intervencion federal (.28-.33, F7)
 	option = {
 		name = ca_central_america.20.v2c
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = { name = ca_intervention_request_active days = 180 }
 		c:UCA ?= {
 			set_variable = { name = frca_sep_cooldown_gua days = 365 }
@@ -2965,7 +2965,7 @@ ca_central_america.21 = {
 		first_valid = {
 			triggered_desc = {
 				desc = ca_central_america.21.d
-				trigger = { this = c:UCA }
+				trigger = { c:UCA ?= this }
 			}
 			triggered_desc = {
 				desc = ca_central_america.21.d2
@@ -2986,7 +2986,7 @@ ca_central_america.21 = {
 		OR = {
 			# V1
 			AND = {
-				this = c:UCA
+				c:UCA ?= this
 				NOT = { exists = c:HON }
 				exists = s:STATE_HONDURAS.region_state:UCA
 				OR = {
@@ -3058,7 +3058,7 @@ ca_central_america.21 = {
 	option = {
 		name = ca_central_america.21.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_hon_fired
 		ca_frca_secession_create = { TAG = hon CTAG = HON NAME = honduras }
 		c:HON ?= { change_relations = { country = c:UCA value = 20 } }
@@ -3073,7 +3073,7 @@ ca_central_america.21 = {
 	# b. Negociar concesiones: no se separa todavia; vuelve en 12 meses si la lealtad cae a <= 1
 	option = {
 		name = ca_central_america.21.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		ca_frca_loyalty_set = { TAG = hon VALUE = 2 }
 		s:STATE_HONDURAS.region_state:UCA ?= {
 			add_modifier = { name = ca_autonomy_granted months = 24 }
@@ -3090,7 +3090,7 @@ ca_central_america.21 = {
 	# c. Mano dura: se crea el estado y estalla su levantamiento armado
 	option = {
 		name = ca_central_america.21.c
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_hon_fired
 		ca_frca_secession_create = { TAG = hon CTAG = HON NAME = honduras }
 		c:HON ?= { change_relations = { country = c:UCA value = -50 } }
@@ -3110,7 +3110,7 @@ ca_central_america.21 = {
 	option = {
 		name = ca_central_america.21.v2a
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_global_variable = ca_sep_hon_fired
 		ca_role_add_journal = yes
 		ca_fvs_add_journal = yes
@@ -3129,7 +3129,7 @@ ca_central_america.21 = {
 	# b. Contener a los separatistas
 	option = {
 		name = ca_central_america.21.v2b
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_frca_loyalty_up = { TAG = hon }
 		every_scope_state = {
 			add_modifier = { name = ca_separatist_agitation_modifier months = 12 }
@@ -3145,7 +3145,7 @@ ca_central_america.21 = {
 	# c. Pedir intervencion federal (.28-.33, F7)
 	option = {
 		name = ca_central_america.21.v2c
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = { name = ca_intervention_request_active days = 180 }
 		c:UCA ?= {
 			set_variable = { name = frca_sep_cooldown_hon days = 365 }
@@ -3171,7 +3171,7 @@ ca_central_america.22 = {
 		first_valid = {
 			triggered_desc = {
 				desc = ca_central_america.22.d
-				trigger = { this = c:UCA }
+				trigger = { c:UCA ?= this }
 			}
 			triggered_desc = {
 				desc = ca_central_america.22.d2
@@ -3194,7 +3194,7 @@ ca_central_america.22 = {
 		OR = {
 			# V1
 			AND = {
-				this = c:UCA
+				c:UCA ?= this
 				NOT = { exists = c:ELS }
 				exists = s:STATE_SAN_SALVADOR.region_state:UCA
 				OR = {
@@ -3250,7 +3250,7 @@ ca_central_america.22 = {
 	option = {
 		name = ca_central_america.22.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_els_fired
 		ca_frca_secession_create = { TAG = els CTAG = ELS NAME = elsalvador }
 		c:ELS ?= { change_relations = { country = c:UCA value = 20 } }
@@ -3265,7 +3265,7 @@ ca_central_america.22 = {
 	# b. Negociar concesiones: no se separa todavia; vuelve en 12 meses si la lealtad cae a <= 1
 	option = {
 		name = ca_central_america.22.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		ca_frca_loyalty_set = { TAG = els VALUE = 2 }
 		s:STATE_SAN_SALVADOR.region_state:UCA ?= {
 			add_modifier = { name = ca_autonomy_granted months = 24 }
@@ -3282,7 +3282,7 @@ ca_central_america.22 = {
 	# c. Mano dura: se crea el estado y estalla su levantamiento armado
 	option = {
 		name = ca_central_america.22.c
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		set_global_variable = ca_sep_els_fired
 		ca_frca_secession_create = { TAG = els CTAG = ELS NAME = elsalvador }
 		c:ELS ?= { change_relations = { country = c:UCA value = -50 } }
@@ -3302,7 +3302,7 @@ ca_central_america.22 = {
 	option = {
 		name = ca_central_america.22.v2a
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_global_variable = ca_sep_els_fired
 		ca_role_add_journal = yes
 		ca_fvs_add_journal = yes
@@ -3321,7 +3321,7 @@ ca_central_america.22 = {
 	# b. Contener a los separatistas
 	option = {
 		name = ca_central_america.22.v2b
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_frca_loyalty_up = { TAG = els }
 		every_scope_state = {
 			add_modifier = { name = ca_separatist_agitation_modifier months = 12 }
@@ -3337,7 +3337,7 @@ ca_central_america.22 = {
 	# c. Pedir intervencion federal (.28-.33, F7)
 	option = {
 		name = ca_central_america.22.v2c
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = { name = ca_intervention_request_active days = 180 }
 		c:UCA ?= {
 			set_variable = { name = frca_sep_cooldown_els days = 365 }
@@ -3384,7 +3384,7 @@ ca_central_america.23 = {
 	option = {
 		name = ca_central_america.23.v2a
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_global_variable = ca_sep_alt_fired
 		ca_role_add_journal = yes
 		ca_fvs_add_journal = yes
@@ -3403,7 +3403,7 @@ ca_central_america.23 = {
 	# b. Contener a los separatistas
 	option = {
 		name = ca_central_america.23.v2b
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_frca_loyalty_up = { TAG = alt }
 		every_scope_state = {
 			add_modifier = { name = ca_separatist_agitation_modifier months = 12 }
@@ -3419,7 +3419,7 @@ ca_central_america.23 = {
 	# c. Pedir intervencion federal (.28-.33, F7)
 	option = {
 		name = ca_central_america.23.v2c
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = { name = ca_intervention_request_active days = 180 }
 		c:UCA ?= {
 			set_variable = { name = frca_sep_cooldown_alt days = 365 }
@@ -3457,7 +3457,7 @@ ca_central_america.24 = {
 	immediate = {
 		var:ca_reaction_target = { save_scope_as = secession_country }
 		if = {
-			limit = { NOT = { this = c:UCA } }
+			limit = { NOT = { c:UCA ?= this } }
 			# Lider unionista en el estado
 			create_character = {
 				ig_leader = yes
@@ -3471,7 +3471,7 @@ ca_central_america.24 = {
 	option = {
 		name = ca_central_america.24.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		add_treasury = { value = ca_money_small multiply = -1 }
 		scope:secession_country = {
 			set_variable = opposition_crisis_var
@@ -3486,7 +3486,7 @@ ca_central_america.24 = {
 	# UCA b. Pedir calma y orden
 	option = {
 		name = ca_central_america.24.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		ca_frca_bar_minor_down = yes
 		ai_chance = {
 			base = 60
@@ -3497,7 +3497,7 @@ ca_central_america.24 = {
 	option = {
 		name = ca_central_america.24.c
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		set_variable = opposition_crisis_var
 		add_radicals = { value = small_radicals }
 		ai_chance = {
@@ -3508,7 +3508,7 @@ ca_central_america.24 = {
 	# Estado b. Negociar con ellos: puede volver a la Federacion
 	option = {
 		name = ca_central_america.24.e
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		ca_state_loyalty_change = { VALUE = 1 }
 		ai_chance = {
 			base = 50
@@ -3539,7 +3539,7 @@ ca_central_america.25 = {
 	immediate = {
 		var:ca_reaction_target = { save_scope_as = secession_country }
 		if = {
-			limit = { NOT = { this = c:UCA } }
+			limit = { NOT = { c:UCA ?= this } }
 			# Lider moderado de los terratenientes en el estado
 			create_character = {
 				ig_leader = yes
@@ -3553,7 +3553,7 @@ ca_central_america.25 = {
 	option = {
 		name = ca_central_america.25.a
 		default_option = yes
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		scope:secession_country = {
 			change_relations = { country = c:UCA value = 20 }
 			set_variable = ca_no_civil_war
@@ -3567,7 +3567,7 @@ ca_central_america.25 = {
 	# UCA b. Es una traicion cobarde
 	option = {
 		name = ca_central_america.25.b
-		trigger = { this = c:UCA }
+		trigger = { c:UCA ?= this }
 		scope:secession_country = {
 			change_relations = { country = c:UCA value = -30 }
 			set_variable = opposition_crisis_var
@@ -3583,14 +3583,14 @@ ca_central_america.25 = {
 	option = {
 		name = ca_central_america.25.c
 		default_option = yes
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		add_modifier = { name = ca_secession_consolidated months = 60 }
 		ai_chance = { base = 60 }
 	}
 	# Estado b. Ofrecer un pacto de amistad a la Federacion (candidato a la Confederacion)
 	option = {
 		name = ca_central_america.25.e
-		trigger = { NOT = { this = c:UCA } }
+		trigger = { NOT = { c:UCA ?= this } }
 		change_relations = { country = c:UCA value = 30 }
 		set_variable = ca_confederation_candidate
 		ai_chance = {
@@ -3799,7 +3799,7 @@ ca_central_america.28 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:NIC ?= {
 			has_variable = ca_intervention_request_active
 			is_subject_of = c:UCA
@@ -3888,7 +3888,7 @@ ca_central_america.29 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:COS ?= {
 			has_variable = ca_intervention_request_active
 			is_subject_of = c:UCA
@@ -3971,7 +3971,7 @@ ca_central_america.30 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:HON ?= {
 			has_variable = ca_intervention_request_active
 			is_subject_of = c:UCA
@@ -4054,7 +4054,7 @@ ca_central_america.31 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:ELS ?= {
 			has_variable = ca_intervention_request_active
 			is_subject_of = c:UCA
@@ -4137,7 +4137,7 @@ ca_central_america.32 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:GUA ?= {
 			has_variable = ca_intervention_request_active
 			is_subject_of = c:UCA
@@ -4220,7 +4220,7 @@ ca_central_america.33 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:ALT ?= {
 			has_variable = ca_intervention_request_active
 			is_subject_of = c:UCA
@@ -4296,14 +4296,14 @@ ca_central_america.34 = {
 	desc = ca_central_america.34.d
 	flavor = ca_central_america.34.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
 		OR = {
-			this = c:UCA
-			this = c:COS
+			c:UCA ?= this
+			c:COS ?= this
 		}
 		exists = c:PNM
 		NOT = { has_variable = ca_isthmus_34_fired }
@@ -4316,7 +4316,7 @@ ca_central_america.34 = {
 		c:PNM = { change_relations = { country = root value = 30 } }
 		c:CLM ?= { change_relations = { country = root value = -30 } }
 		if = {
-			limit = { this = c:UCA }
+			limit = { c:UCA ?= this }
 			ca_frca_bar_minor_up = yes
 		}
 		ai_chance = { base = 30
@@ -4326,7 +4326,7 @@ ca_central_america.34 = {
 		name = ca_central_america.34.b
 		set_variable = ca_isthmus_34_fired
 		if = {
-			limit = { this = c:UCA }
+			limit = { c:UCA ?= this }
 			ca_frca_bar_minor_down = yes
 		}
 		ai_chance = { base = 70 }
@@ -4359,7 +4359,7 @@ ca_central_america.35 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:COS
 	}
 
@@ -4468,7 +4468,7 @@ ca_central_america.36 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:HON
 	}
 
@@ -4583,7 +4583,7 @@ ca_central_america.37 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:NIC
 	}
 
@@ -4692,7 +4692,7 @@ ca_central_america.38 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:ELS
 	}
 
@@ -4807,7 +4807,7 @@ ca_central_america.39 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:GUA
 	}
 
@@ -4928,7 +4928,7 @@ ca_central_america.40 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:ALT
 	}
 
@@ -5022,12 +5022,12 @@ ca_central_america.41 = {
 	desc = ca_central_america.41.d
 	flavor = ca_central_america.41.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_refused_target
 	}
 
@@ -5072,7 +5072,7 @@ ca_central_america.42 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		NOT = { has_variable = frca_fw_event_fired }
 		ca_frca_phase_ge = { VALUE = 3 }
@@ -5153,7 +5153,7 @@ ca_central_america.43 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_fw_resolved
 		NOT = { has_variable = frca_lost_war }
 		NOT = { has_variable = frca_won_war }
@@ -5181,7 +5181,7 @@ ca_central_america.44 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_fw_resolved
 		NOT = { has_variable = frca_won_war }
 		NOT = { has_variable = frca_lost_war }
@@ -5254,7 +5254,7 @@ ca_central_america.45 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = frca_cos_independence_done }
 		c:COS ?= {
 			is_subject_of = c:UCA
@@ -5336,7 +5336,7 @@ ca_central_america.46 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = frca_nic_independence_done }
 		c:NIC ?= {
 			is_subject_of = c:UCA
@@ -5418,7 +5418,7 @@ ca_central_america.47 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = frca_gua_independence_done }
 		c:GUA ?= {
 			is_subject_of = c:UCA
@@ -5500,7 +5500,7 @@ ca_central_america.48 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = frca_hon_independence_done }
 		c:HON ?= {
 			is_subject_of = c:UCA
@@ -5684,7 +5684,7 @@ ca_central_america.50 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:ELS ?= { has_variable = ca_fvs_result_beats }
 	}
 
@@ -5760,7 +5760,7 @@ ca_central_america.51 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:ELS ?= { has_variable = ca_fvs_result_falls }
 	}
 
@@ -5923,7 +5923,7 @@ ca_central_america.53 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:GUA ?= { has_variable = ca_fvs_result_beats }
 	}
 
@@ -5999,7 +5999,7 @@ ca_central_america.54 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:GUA ?= { has_variable = ca_fvs_result_falls }
 	}
 
@@ -6161,7 +6161,7 @@ ca_central_america.56 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:ALT ?= { has_variable = ca_fvs_result_beats }
 	}
 
@@ -6238,7 +6238,7 @@ ca_central_america.57 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:ALT ?= { has_variable = ca_fvs_result_falls }
 	}
 
@@ -6372,7 +6372,7 @@ ca_central_america.59 = {
 	desc = ca_central_america.59.d
 	flavor = ca_central_america.59.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -6415,14 +6415,14 @@ ca_central_america.60 = {
 	desc = ca_central_america.60.d
 	flavor = ca_central_america.60.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
 		OR = {
-			this = c:UCA
-			this = c:COS
+			c:UCA ?= this
+			c:COS ?= this
 		}
 		has_global_variable = ca_pnm_returned
 		NOT = { has_variable = ca_isthmus_60_fired }
@@ -6453,7 +6453,7 @@ ca_central_america.61 = {
 	duration = 3
 
 	trigger = {
-		this = c:CLM
+		c:CLM ?= this
 		NOT = { has_global_variable = ca_pnm_born }
 		NOT = { exists = c:PNM }
 		any_scope_state = { state_region = s:STATE_PANAMA }
@@ -6513,12 +6513,12 @@ ca_central_america.62 = {
 	desc = ca_central_america.62.d
 	flavor = ca_central_america.62.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = ca_isthmus_62_fired }
 		NOT = { has_global_variable = ca_world_historic }
 		c:PNM ?= {
@@ -6757,7 +6757,7 @@ ca_central_america.66 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_cos_armed_pending
 		c:COS ?= { is_subject_of = c:UCA }
 	}
@@ -6915,7 +6915,7 @@ ca_central_america.68 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_hon_armed_pending
 		c:HON ?= { is_subject_of = c:UCA }
 	}
@@ -7086,7 +7086,7 @@ ca_central_america.70 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_gua_armed_pending
 		c:GUA ?= { is_subject_of = c:UCA }
 	}
@@ -7244,7 +7244,7 @@ ca_central_america.72 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_els_armed_pending
 		c:ELS ?= { is_subject_of = c:UCA }
 		# El Salvador solo se separa si la capital de la UCA no esta en San Salvador (grupo 11)
@@ -7417,7 +7417,7 @@ ca_central_america.74 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_alt_armed_pending
 		c:ALT ?= { is_subject_of = c:UCA }
 	}
@@ -7536,7 +7536,7 @@ ca_central_america.76 = {
 	duration = 3
 
 	trigger = {
-		this = c:CLM
+		c:CLM ?= this
 		NOT = { exists = c:PNM }
 		NOT = { has_global_variable = ca_pnm_born }
 		has_variable = ca_istmo_crisis
@@ -7583,7 +7583,7 @@ ca_central_america.78 = {
     icon = "gfx/interface/icons/event_icons/event_fire.dds"
 
     trigger = {
-        this = c:UCA
+        c:UCA ?= this
         has_variable = frca_alt_independence_request
         NOT = { has_variable = losaltos_independence_event_var }
         c:ALT ?= {
@@ -7669,7 +7669,7 @@ ca_central_america.79 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		game_date >= 1838.5.30
 		NOT = { has_variable = frca_decree_event_fired }
@@ -7786,7 +7786,7 @@ ca_central_america.80 = {
     icon = "gfx/interface/icons/event_icons/event_default.dds"
 
     trigger = {
-        this = c:UCA
+        c:UCA ?= this
         is_ai = no
     }
 
@@ -8004,7 +8004,7 @@ ca_central_america.81 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:HON ?= { has_variable = ca_fvs_result_beats }
 	}
 
@@ -8080,7 +8080,7 @@ ca_central_america.82 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:HON ?= { has_variable = ca_fvs_result_falls }
 	}
 
@@ -8151,7 +8151,7 @@ ca_central_america.83 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:COS ?= { has_variable = ca_fvs_result_beats }
 	}
 
@@ -8227,7 +8227,7 @@ ca_central_america.84 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:COS ?= { has_variable = ca_fvs_result_falls }
 	}
 
@@ -8298,7 +8298,7 @@ ca_central_america.85 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:NIC ?= { has_variable = ca_fvs_result_beats }
 	}
 
@@ -8374,7 +8374,7 @@ ca_central_america.86 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		c:NIC ?= { has_variable = ca_fvs_result_falls }
 	}
 
@@ -8847,7 +8847,7 @@ ca_central_america.96 = {
 	desc = ca_central_america.96.d
 	flavor = ca_central_america.96.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -9020,7 +9020,7 @@ ca_central_america.101 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.101.a # "Malditos traidores..."
@@ -9057,7 +9057,7 @@ ca_central_america.102 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.102.a # "Abran las arcas del tesoro"
@@ -9104,7 +9104,7 @@ ca_central_america.103 = {
 	# CAFM: resolucion del capitulo de NIC. Llega por pulso mensual (zz_cafm_frca_on_actions.txt)
 	# 180 dias despues de la guerra civil, cuando la UCA ya no esta en guerra.
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = ca_chapter_nic_started
 		NOT = { has_variable = ca_chapter_nic_cooldown }
 		NOT = { has_variable = ca_chapter_nic_resolved }
@@ -9154,7 +9154,7 @@ ca_central_america.104 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.104.a # "Son unos desagradecidos"
@@ -9182,13 +9182,13 @@ ca_central_america.105 = {
 	placement = root
 	title = ca_central_america.105.t
 	desc = ca_central_america.105.d
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	
 	 
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.105.a # "Aceptamos el oro extranjero"
@@ -9235,7 +9235,7 @@ ca_central_america.106 = {
 	# CAFM: resolucion del capitulo de COS. Llega por pulso mensual (zz_cafm_frca_on_actions.txt)
 	# 180 dias despues de la guerra civil, cuando la UCA ya no esta en guerra.
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = ca_chapter_cos_started
 		NOT = { has_variable = ca_chapter_cos_cooldown }
 		NOT = { has_variable = ca_chapter_cos_resolved }
@@ -9292,7 +9292,7 @@ ca_central_america.107 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.107.a # "¡Es una traición imperdonable!"
@@ -9322,7 +9322,7 @@ ca_central_america.108 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 	    default_option = yes
@@ -9373,7 +9373,7 @@ ca_central_america.109 = {
 	# CAFM: resolucion del capitulo de HON. Llega por pulso mensual (zz_cafm_frca_on_actions.txt)
 	# 180 dias despues de la guerra civil, cuando la UCA ya no esta en guerra.
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = ca_chapter_hon_started
 		NOT = { has_variable = ca_chapter_hon_cooldown }
 		NOT = { has_variable = ca_chapter_hon_resolved }
@@ -9424,7 +9424,7 @@ ca_central_america.110 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.110.a # "La ignorancia es nuestro peor enemigo"
@@ -9457,13 +9457,13 @@ ca_central_america.111 = {
 	placement = root
 	title = ca_central_america.111.t
 	desc = ca_central_america.111.d
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	
 	 
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.111.a # "Morazán marchará a Guatemala"
@@ -9510,7 +9510,7 @@ ca_central_america.112 = {
 	# CAFM: resolucion del capitulo de GUA. Llega por pulso mensual (zz_cafm_frca_on_actions.txt)
 	# 180 dias despues de la guerra civil, cuando la UCA ya no esta en guerra.
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = ca_chapter_gua_started
 		NOT = { has_variable = ca_chapter_gua_cooldown }
 		NOT = { has_variable = ca_chapter_gua_resolved }
@@ -9564,7 +9564,7 @@ ca_central_america.113 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.113.a # "¡Protejan la capital a toda costa!"
@@ -9601,7 +9601,7 @@ ca_central_america.114 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.114.a # "Armen a los artesanos y campesinos"
@@ -9649,7 +9649,7 @@ ca_central_america.115 = {
 	# CAFM: resolucion del capitulo de ELS. Llega por pulso mensual (zz_cafm_frca_on_actions.txt)
 	# 180 dias despues de la guerra civil, cuando la UCA ya no esta en guerra.
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = ca_chapter_els_started
 		NOT = { has_variable = ca_chapter_els_cooldown }
 		NOT = { has_variable = ca_chapter_els_resolved }
@@ -9696,13 +9696,13 @@ ca_central_america.116 = {
 	placement = root
 	title = ca_central_america.116.t
 	desc = ca_central_america.116.d
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	
 	 
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.116.a # "¡Bienvenidos a la Federación!"
@@ -9745,7 +9745,7 @@ ca_central_america.117 = {
 
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 	}
 	option = {
 		name = ca_central_america.117.a # "Desvíen armas hacia el norte"
@@ -9795,7 +9795,7 @@ ca_central_america.118 = {
 	# CAFM: resolucion del capitulo de ALT. Llega por pulso mensual (zz_cafm_frca_on_actions.txt)
 	# 180 dias despues de la guerra civil, cuando la UCA ya no esta en guerra.
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = ca_chapter_alt_started
 		NOT = { has_variable = ca_chapter_alt_cooldown }
 		NOT = { has_variable = ca_chapter_alt_resolved }
@@ -9863,7 +9863,7 @@ ca_central_america.119 = {
 
     trigger = {
         exists = c:UCA
-        this = c:UCA
+        c:UCA ?= this
         game_date < 1836.2.1
         OR = {
             NOT = { has_global_variable = ca_fired }
@@ -9948,7 +9948,7 @@ ca_central_america.120 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes # ruta centralista: Los Altos tambien en esa ruta
 		has_global_variable = ca_los_altos_question
 		exists = s:STATE_GUATEMALA.region_state:UCA
@@ -10006,7 +10006,7 @@ ca_central_america.120 = {
 		}
 		change_variable = { name = ca_hidden_secession_var add = 1 }
 		if = {
-			limit = { var:ca_hidden_secession_var >= 2 }
+			limit = { has_variable = ca_hidden_secession_var var:ca_hidden_secession_var >= 2 } # CAFM P14: sin has_variable fallaba al dibujar el tooltip
 			set_variable = ca_grito_sexto_estado_fired
 			set_variable = frca_alt_rebellion_pending
 			trigger_event = { id = ca_central_america.4 days = 30 }
@@ -10049,7 +10049,7 @@ ca_central_america.121 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		game_date >= 1836.3.1
 		game_date < 1838.1.1
 		exists = s:STATE_GUATEMALA.region_state:UCA
@@ -10119,7 +10119,7 @@ ca_central_america.64 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_nic_armed_pending
 		c:NIC ?= { is_subject_of = c:UCA }
 	}
@@ -10199,7 +10199,7 @@ ca_central_america.99 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		NOT = { has_variable = frca_els_independence_done }
 		c:ELS ?= {
 			is_subject_of = c:UCA
@@ -10273,7 +10273,7 @@ ca_central_america.77 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		NOT = { has_variable = frca_morazan_exiled }
 		NOT = { has_variable = frca_won_war }
@@ -10315,7 +10315,7 @@ ca_central_america.122 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_variable = frca_outcome_d2
 		NOT = { has_global_variable = ca_frca_d2_fired }
 	}
@@ -10348,7 +10348,7 @@ ca_central_america.150 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_phase_ge = { VALUE = 4 }
 		NOT = { ca_frca_front_ge = { FRONT = british VALUE = 3 } }
@@ -10395,7 +10395,7 @@ ca_central_america.151 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_front_ge = { FRONT = british VALUE = 3 }
 		NOT = { has_variable = frca_front_british_lost_fired }
@@ -10443,7 +10443,7 @@ ca_central_america.152 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_phase_ge = { VALUE = 4 }
 		NOT = { ca_frca_front_ge = { FRONT = mexican VALUE = 3 } }
@@ -10495,7 +10495,7 @@ ca_central_america.153 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_front_ge = { FRONT = mexican VALUE = 3 }
 		NOT = { has_variable = frca_front_mexican_lost_fired }
@@ -10543,7 +10543,7 @@ ca_central_america.154 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_phase_ge = { VALUE = 4 }
 		NOT = { ca_frca_front_ge = { FRONT = conservative VALUE = 3 } }
@@ -10592,7 +10592,7 @@ ca_central_america.155 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_front_ge = { FRONT = conservative VALUE = 3 }
 		NOT = { has_variable = frca_front_conservative_lost_fired }
@@ -10629,7 +10629,7 @@ ca_central_america.156 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_phase_ge = { VALUE = 4 }
 		NOT = { ca_frca_front_ge = { FRONT = caudillos VALUE = 3 } }
@@ -10677,7 +10677,7 @@ ca_central_america.157 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		ca_frca_journal_active = yes
 		ca_frca_front_ge = { FRONT = caudillos VALUE = 3 }
 		NOT = { has_variable = frca_front_caudillos_lost_fired }
@@ -10724,7 +10724,7 @@ ca_central_america.158 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_journal_entry = je_ca_confederation
 		NOT = { has_variable = ca_conf_delegate_cd }
 		NOT = { has_variable = ca_conf_grace }
@@ -10759,12 +10759,12 @@ ca_central_america.159 = {
 	desc = ca_central_america.159.d
 	flavor = ca_central_america.159.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_journal_entry = je_ca_confederation
 		NOT = { has_variable = ca_conf_159_fired }
 		any_country = {
@@ -10820,7 +10820,7 @@ ca_central_america.160 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_journal_entry = je_ca_confederation
 		NOT = { has_variable = ca_conf_160_fired }
 		NOT = { has_variable = ca_conf_grace }
@@ -10891,7 +10891,7 @@ ca_central_america.161 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		has_journal_entry = je_ca_confederation
 		NOT = { has_variable = ca_conf_161_fired }
 		OR = {
@@ -10933,7 +10933,7 @@ ca_central_america.162 = {
 	desc = ca_central_america.162.d
 	flavor = ca_central_america.162.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -11085,7 +11085,7 @@ ca_central_america.165 = {
 	desc = ca_central_america.165.d
 	flavor = ca_central_america.165.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -11830,7 +11830,7 @@ ca_central_america.147 = {
 	title = ca_central_america.147.t
 	desc = ca_central_america.147.d
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -11971,7 +11971,7 @@ ca_central_america.169 = {
 	desc = ca_central_america.169.d
 	flavor = ca_central_america.169.f
 	event_image = { video = "africa_diplomats_negotiating" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -12297,7 +12297,7 @@ ca_central_america.176 = {
 	duration = 3
 
 	trigger = {
-		this = c:UCA
+		c:UCA ?= this
 		exists = c:GBR
 		ca_bocas_held_by_uca = yes
 		NOT = { ca_bocas_control_ge = { VALUE = 30 } }

@@ -1,0 +1,380 @@
+﻿namespace = cafm_stc
+
+############################################################################
+# CAFM P27 - Ruta centralista de los Estados (scope: el pais del Estado).
+#  .1/.2  aguja en -50, subdito: el Estado mas fuerte es la capital / los demas, departamento
+#  .3     aguja en +50, subdito: separatismo
+#  .5/.6  aguja en -50 / +50 con el Estado ya independiente (el diario sigue)
+#  .10-.15 eventos centralistas del lado del Estado (aguja en zona centralista)
+#  .20    IA: eleccion de ruta al hacerse subdito (50 historica, 15 centralista, 15 separatista, 20 federal)
+# Se lanzan desde el pulso mensual de je_ca_state_role_in_federation.
+############################################################################
+
+cafm_stc.1 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.1.t
+	desc = cafm_stc.1.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:UCA
+		is_subject_of = c:UCA
+		ca_role_spectrum_value <= -50
+		NOT = { has_variable = ca_stc_end_done }
+		ca_stc_strongest = yes
+	}
+
+	option = {
+		name = cafm_stc.1.a
+		default_option = yes
+		set_variable = ca_stc_end_done
+		set_variable = ca_stc_banner_unlocked
+		ca_state_loyalty_up = yes
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		c:UCA ?= {
+			if = {
+				limit = { ca_cen_journal_active = yes }
+				ca_cen_unity_add = { VALUE = ca_cen_unity_intendant }
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_stc.2 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.2.t
+	desc = cafm_stc.2.d
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:UCA
+		is_subject_of = c:UCA
+		ca_role_spectrum_value <= -50
+		NOT = { has_variable = ca_stc_end_done }
+		ca_stc_strongest = no
+	}
+
+	option = {
+		name = cafm_stc.2.a
+		default_option = yes
+		set_variable = ca_stc_end_done
+		ca_state_loyalty_up = yes
+		add_modifier = { name = ca_military_intendant months = 24 }
+		c:UCA ?= {
+			if = {
+				limit = { ca_cen_journal_active = yes }
+				ca_cen_unity_add = { VALUE = ca_cen_unity_intendant }
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_stc.3 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.3.t
+	desc = cafm_stc.3.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:UCA
+		is_subject_of = c:UCA
+		ca_role_spectrum_value >= 50
+		NOT = { has_variable = ca_stc_end_done }
+	}
+
+	option = {
+		name = cafm_stc.3.a
+		default_option = yes
+		set_variable = ca_stc_end_done
+		set_variable = ca_role_separatist
+		ca_state_loyalty_down = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_stc.5 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.5.t
+	desc = cafm_stc.5.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:UCA
+		NOT = { is_subject_of = c:UCA }
+		has_journal_entry = je_ca_state_role_in_federation
+		ca_role_spectrum_value <= -50
+		NOT = { has_variable = ca_stc_free_end_done }
+	}
+
+	option = {
+		name = cafm_stc.5.a
+		default_option = yes
+		set_variable = ca_stc_free_end_done
+		set_variable = ca_stc_banner_unlocked
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_stc.6 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.6.t
+	desc = cafm_stc.6.d
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:UCA
+		NOT = { is_subject_of = c:UCA }
+		has_journal_entry = je_ca_state_role_in_federation
+		ca_role_spectrum_value >= 50
+		NOT = { has_variable = ca_stc_free_end_done }
+	}
+
+	option = {
+		name = cafm_stc.6.a
+		default_option = yes
+		set_variable = ca_stc_free_end_done
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_stc.10 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.10.t
+	desc = cafm_stc.10.d
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	cooldown = { months = 36 }
+
+	trigger = {
+		exists = c:UCA
+		ca_role_zone_centralist = yes
+	}
+
+	option = {
+		name = cafm_stc.10.a
+		default_option = yes
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ca_role_spectrum_add = { VALUE = -3 }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = cafm_stc.10.b
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ca_role_spectrum_add = { VALUE = 3 }
+		ai_chance = { base = 40 }
+	}
+}
+
+cafm_stc.11 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.11.t
+	desc = cafm_stc.11.d
+	event_image = { video = "unspecific_vandalized_storefront" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	cooldown = { months = 36 }
+
+	trigger = {
+		exists = c:UCA
+		ca_role_zone_centralist = yes
+	}
+
+	option = {
+		name = cafm_stc.11.a
+		default_option = yes
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ca_role_spectrum_add = { VALUE = -3 }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = cafm_stc.11.b
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ca_role_spectrum_add = { VALUE = 3 }
+		ai_chance = { base = 40 }
+	}
+}
+
+cafm_stc.12 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.12.t
+	desc = cafm_stc.12.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	cooldown = { months = 36 }
+
+	trigger = {
+		exists = c:UCA
+		ca_role_zone_centralist = yes
+	}
+
+	option = {
+		name = cafm_stc.12.a
+		default_option = yes
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		add_radicals = { value = small_radicals strata = middle }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = cafm_stc.12.b
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+cafm_stc.13 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.13.t
+	desc = cafm_stc.13.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	cooldown = { months = 36 }
+
+	trigger = {
+		exists = c:UCA
+		ca_role_zone_centralist = yes
+	}
+
+	option = {
+		name = cafm_stc.13.a
+		default_option = yes
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ca_role_spectrum_add = { VALUE = -3 }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = cafm_stc.13.b
+		add_treasury = { value = ca_money_small multiply = -1 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+cafm_stc.14 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.14.t
+	desc = cafm_stc.14.d
+	event_image = { video = "southamerica_aristocrats" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	cooldown = { months = 36 }
+
+	trigger = {
+		exists = c:UCA
+		ca_role_zone_centralist = yes
+	}
+
+	option = {
+		name = cafm_stc.14.a
+		default_option = yes
+		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = cafm_stc.14.b
+		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+cafm_stc.15 = {
+	type = country_event
+	placement = root
+	title = cafm_stc.15.t
+	desc = cafm_stc.15.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	cooldown = { months = 36 }
+
+	trigger = {
+		exists = c:UCA
+		ca_role_zone_centralist = yes
+	}
+
+	option = {
+		name = cafm_stc.15.a
+		default_option = yes
+		ca_state_loyalty_up = yes
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = cafm_stc.15.b
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ca_role_spectrum_add = { VALUE = -3 }
+		ai_chance = { base = 40 }
+	}
+}
+
+cafm_stc.20 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		is_ai = yes
+		NOT = { has_variable = ca_stc_route_rolled }
+	}
+
+	immediate = {
+		set_variable = ca_stc_route_rolled
+		random_list = {
+			50 = { set_variable = ca_stc_route_historic }
+			15 = {
+				ca_role_spectrum_add = { VALUE = -25 }
+				change_variable = { name = ca_centralist_influence add = 1 }
+			}
+			15 = {
+				ca_role_spectrum_add = { VALUE = 25 }
+				change_variable = { name = ca_separatist_influence add = 1 }
+			}
+			20 = { set_variable = ca_stc_route_federal }
+		}
+	}
+}

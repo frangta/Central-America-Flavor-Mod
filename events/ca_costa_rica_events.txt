@@ -1,4 +1,4 @@
-﻿namespace = ca_costa_rica_events
+namespace = ca_costa_rica_events
 
 ###scope_COS
 #scope_PC1
@@ -32,7 +32,7 @@ ca_costa_rica_events.1 = {
 	icon = "gfx/interface/icons/event_icons/event_fire.dds"
 	trigger = {
         exists = c:UCA
-        this = c:UCA 
+        c:UCA ?= this 
         game_date < 1836.2.1 # CAFM F4: la lanza .119
 	}
 	
@@ -61,11 +61,12 @@ ca_costa_rica_events.2 = {
     title = ca_costa_rica_events.2.t
     desc = ca_costa_rica_events.2.d
     flavor = ca_costa_rica_events.2.f
+    event_image = { video = "unspecific_ruler_speaking_to_people" } # CAFM P14
     
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     
     trigger = {
-        this = c:COS
+        c:COS ?= this
 		game_date < 1836.1.1
         has_variable = ca_ecos_federacion_fired
         NOT = { has_variable = ca_cicatrices_ambulancia_fired }
@@ -99,11 +100,12 @@ ca_costa_rica_events.3 = {
     title = ca_costa_rica_events.3.t
     desc = ca_costa_rica_events.3.d
     flavor = ca_costa_rica_events.3.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
     
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
     
     trigger = {
-        this = c:COS
+        c:COS ?= this
         game_date >= 1836.3.2
         game_date <= 1836.6.1 # CAFM: ahora sale por el pulso mensual; sin tope saltaria en 1838
         NOT = { has_variable = ca_dimision_carrillo_fired }
@@ -138,9 +140,11 @@ ca_costa_rica_events.3 = {
         add_radicals = {
             value = 0.02
         }
-        # Retiramos a Carrillo (lo mata políticamente para que haya un nuevo líder)
-        ruler = {
-            kill_character = yes
+        # CAFM P17: Carrillo ya no muere. Deja el cargo, se queda en Costa Rica como
+        # notable y puede volver en el golpe de 1838. La Asamblea elige un nuevo jefe.
+        custom_tooltip = ca_costa_rica_events.3.b_tt
+        hidden_effect = {
+            ca_cos_carrillo_renuncia_effect = yes
         }
     }
 }
@@ -176,8 +180,9 @@ ca_costa_rica_events.40 = {
     title = ca_costa_rica_events.40.t
     desc = ca_costa_rica_events.40.d
     flavor = ca_costa_rica_events.40.f
+    event_image = { video = "africa_diplomats_negotiating" } # CAFM P14
 
-    icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
     duration = 3
@@ -188,6 +193,14 @@ ca_costa_rica_events.40 = {
 
     immediate = {
         set_variable = ca_cos_pn_comisionado_fired
+        # CAFM P15: calendario exacto desde el 10 de mayo de 1836
+        trigger_event = { id = ca_cos_pn.1 days = 46 }   # 25 jun: correo de la invasion
+        trigger_event = { id = ca_cos_pn.2 days = 50 }   # 29 jun: motin de la Villa
+        trigger_event = { id = ca_cos_pn.3 days = 58 }   # 7 jul: saqueo de Bagaces
+        trigger_event = { id = ca_cos_pn.4 days = 59 }   # 8 jul: segundo asalto
+        trigger_event = { id = ca_cos_pn.5 days = 66 }   # 15 jul: El Bolson (progreso >= 40)
+        trigger_event = { id = ca_cos_pn.6 days = 75 }   # 24 jul: Sapoa (expedicion en campana)
+        trigger_event = { id = ca_cos_pn.7 days = 86 }   # 4 ago: mediacion de Morazan (UCA)
     }
 
     # Historica: protesta diplomatica ante Zepeda
@@ -228,6 +241,7 @@ ca_costa_rica_events.41 = {
     title = ca_costa_rica_events.41.t
     desc = ca_costa_rica_events.41.d
     flavor = ca_costa_rica_events.41.f
+    event_image = { video = "unspecific_military_parade" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -285,6 +299,7 @@ ca_costa_rica_events.4 = {
     title = ca_costa_rica_events.4.t
     desc = ca_costa_rica_events.4.d
     flavor = ca_costa_rica_events.4.f
+    event_image = { video = "southamerica_war_civilians" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_fire.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -331,7 +346,27 @@ ca_costa_rica_events.4 = {
             limit = { has_global_variable = ca_nic_zepeda_expulsa }
             change_variable = { name = ca_pacificacion_progress add = 10 }
         }
-        trigger_event = { id = ca_costa_rica_events.5 days = 1 }
+        # CAFM P15: el motin puede triunfar (en la historia fracaso)
+        random_list = {
+            # Fracasa: los sublevados se vuelven contra Quijano
+            70 = {
+                modifier = {
+                    if = { limit = { has_variable = ca_cos_expedicion_en_campo } add = 20 }
+                    if = { limit = { has_variable = ca_cos_frontera_reforzada } add = 10 }
+                    if = { limit = { has_global_variable = ca_nic_zepeda_expulsa } add = 20 }
+                    if = { limit = { has_variable = ca_pacificacion_progress var:ca_pacificacion_progress >= 40 } add = 15 }
+                }
+                trigger_event = { id = ca_costa_rica_events.5 days = 1 }
+            }
+            # Triunfa: nacen los Ligueros de Quijano
+            30 = {
+                modifier = {
+                    if = { limit = { has_global_variable = ca_nic_zepeda_apoyo_abierto } add = 25 }
+                    if = { limit = { has_variable = ca_cos_pn_los_500_de_zepeda } add = 15 }
+                }
+                trigger_event = { id = ca_cos_pn.10 days = 1 }
+            }
+        }
     }
 }
 
@@ -343,6 +378,7 @@ ca_costa_rica_events.5 = {
     title = ca_costa_rica_events.5.t
     desc = ca_costa_rica_events.5.d
     flavor = ca_costa_rica_events.5.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
@@ -400,6 +436,7 @@ ca_costa_rica_events.6 = {
     title = ca_costa_rica_events.6.t
     desc = ca_costa_rica_events.6.d
     flavor = ca_costa_rica_events.6.f
+    event_image = { video = "unspecific_fire" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_fire.dds"
 
@@ -441,6 +478,7 @@ ca_costa_rica_events.61 = {
     title = ca_costa_rica_events.61.t
     desc = ca_costa_rica_events.61.d
     flavor = ca_costa_rica_events.61.f
+    event_image = { video = "europenorthamerica_before_the_battle" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
@@ -482,6 +520,7 @@ ca_costa_rica_events.7 = {
     title = ca_costa_rica_events.7.t
     desc = ca_costa_rica_events.7.d
     flavor = ca_costa_rica_events.7.f
+    event_image = { video = "europenorthamerica_before_the_battle" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
@@ -514,6 +553,7 @@ ca_costa_rica_events.71 = {
     title = ca_costa_rica_events.71.t
     desc = ca_costa_rica_events.71.d
     flavor = ca_costa_rica_events.71.f
+    event_image = { video = "southamerica_war_civilians" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -565,8 +605,9 @@ ca_costa_rica_events.8 = {
     title = ca_costa_rica_events.8.t
     desc = ca_costa_rica_events.8.d
     flavor = ca_costa_rica_events.8.f
+    event_image = { video = "africa_diplomats_negotiating" } # CAFM P14
 
-    icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
     duration = 3
 
@@ -597,6 +638,7 @@ ca_costa_rica_events.81 = {
     title = ca_costa_rica_events.81.t
     desc = ca_costa_rica_events.81.d
     flavor = ca_costa_rica_events.81.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -629,6 +671,7 @@ ca_costa_rica_events.10 = {
     title = ca_costa_rica_events.10.t
     desc = ca_costa_rica_events.10.d
     flavor = ca_costa_rica_events.10.f
+    event_image = { video = "unspecific_military_parade" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -663,6 +706,7 @@ ca_costa_rica_events.9 = {
     title = ca_costa_rica_events.9.t
     desc = ca_costa_rica_events.9.d
     flavor = ca_costa_rica_events.9.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -693,6 +737,7 @@ ca_costa_rica_events.11 = {
     title = ca_costa_rica_events.11.t
     desc = ca_costa_rica_events.11.d
     flavor = ca_costa_rica_events.11.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 
@@ -756,6 +801,7 @@ ca_costa_rica_events.99 = {
     title = ca_costa_rica_events.99.t
     desc = ca_costa_rica_events.99.d
     flavor = ca_costa_rica_events.99.f
+    event_image = { video = "unspecific_devastation" } # CAFM P14
     
     icon = "gfx/interface/icons/event_icons/event_military.dds"
     
@@ -767,36 +813,13 @@ ca_costa_rica_events.99 = {
         name = ca_costa_rica_events.99.a
         # "¡Hemos perdido el Norte!"
         
-        # Guanacaste (PC2) rompe lazos
+        # CAFM P15: Guanacaste pasa a Nicaragua (Zepeda la reclamaba desde 1824)
+        ca_cos_pn_failure_cleanup = yes
         if = {
-            limit = { 
-                exists = c:PC2
-                c:PC2 = { is_subject_of = c:COS }
-            }
-            c:PC2 = { make_independent = yes }
-            # Manuel Quijano se pone al frente de Guanacaste
-            if = {
-                limit = { NOT = { has_global_variable = cafm_hc_quijano } }
-                c:PC2 = { cafm_spawn_or_transfer = { KEY = quijano TEMPLATE = cafm_manuel_quijano RULER = no } }
-            }
-            
-            # Guanacaste se alía con Nicaragua si existe
-            if = {
-                limit = { exists = c:NIC }
-                
-                create_treaty = {
-                    first_country = c:PC2
-                    second_country = c:NIC
-                    is_draft = no
-                    binding_period = { years = 5 }
-                    articles_to_create = {
-                        { article = alliance }
-                    }
-                }
-                s:STATE_COSTA_RICA = { add_claim = c:NIC } 
-            }
+            limit = { exists = c:NIC }
+            s:STATE_COSTA_RICA = { add_claim = c:NIC }
         }
-        
+
         # Penalización masiva de prestigio y radicales
         add_modifier = { name = ca_economic_chaos_prestige_loss months = 60 } # CAFM F22 (add_prestige no existe)
         add_radicals = { value = 0.20 culture = cu:costa_rican }
@@ -831,6 +854,7 @@ ca_costa_rica_events.12 = {
     title = ca_costa_rica_events.12.t
     desc = ca_costa_rica_events.12.d
     flavor = ca_costa_rica_events.12.f
+    event_image = { video = "unspecific_steam_ship" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_trade.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -865,8 +889,9 @@ ca_costa_rica_events.13 = {
     title = ca_costa_rica_events.13.t
     desc = ca_costa_rica_events.13.d
     flavor = ca_costa_rica_events.13.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
-    icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
     duration = 3
 
@@ -910,6 +935,7 @@ ca_costa_rica_events.14 = {
     title = ca_costa_rica_events.14.t
     desc = ca_costa_rica_events.14.d
     flavor = ca_costa_rica_events.14.f
+    event_image = { video = "middleeast_jungle_expedition" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
@@ -951,6 +977,7 @@ ca_costa_rica_events.15 = {
     title = ca_costa_rica_events.15.t
     desc = ca_costa_rica_events.15.d
     flavor = ca_costa_rica_events.15.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_map.dds"
 
@@ -999,6 +1026,7 @@ ca_costa_rica_events.16 = {
     title = ca_costa_rica_events.16.t
     desc = ca_costa_rica_events.16.d
     flavor = ca_costa_rica_events.16.f
+    event_image = { video = "unspecific_steam_ship" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_trade.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1045,6 +1073,7 @@ ca_costa_rica_events.161 = {
         }
     }
     flavor = ca_costa_rica_events.161.f
+    event_image = { video = "europenorthamerica_before_the_battle" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
@@ -1109,6 +1138,7 @@ ca_costa_rica_events.162 = {
     title = ca_costa_rica_events.162.t
     desc = ca_costa_rica_events.162.d
     flavor = ca_costa_rica_events.162.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1164,6 +1194,7 @@ ca_costa_rica_events.17 = {
     title = ca_costa_rica_events.17.t
     desc = ca_costa_rica_events.17.d
     flavor = ca_costa_rica_events.17.f
+    event_image = { video = "unspecific_ruler_speaking_to_people" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
@@ -1203,8 +1234,9 @@ ca_costa_rica_events.18 = {
     title = ca_costa_rica_events.18.t
     desc = ca_costa_rica_events.18.d
     flavor = ca_costa_rica_events.18.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
-    icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
     duration = 3
 
@@ -1277,6 +1309,7 @@ ca_costa_rica_events.19 = {
     title = ca_costa_rica_events.19.t
     desc = ca_costa_rica_events.19.d
     flavor = ca_costa_rica_events.19.f
+    event_image = { video = "southamerica_election" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_election.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1335,6 +1368,7 @@ ca_costa_rica_events.191 = {
 
     title = ca_costa_rica_events.191.t
     desc = ca_costa_rica_events.191.d
+    event_image = { video = "southamerica_christianity" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_skull.dds"
 
@@ -1362,6 +1396,7 @@ ca_costa_rica_events.192 = {
     title = ca_costa_rica_events.192.t
     desc = ca_costa_rica_events.192.d
     flavor = ca_costa_rica_events.192.f
+    event_image = { video = "southamerica_aristocrats" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1407,6 +1442,7 @@ ca_costa_rica_events.193 = {
     title = ca_costa_rica_events.193.t
     desc = ca_costa_rica_events.193.d
     flavor = ca_costa_rica_events.193.f
+    event_image = { video = "europenorthamerica_political_extremism" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1452,6 +1488,7 @@ ca_costa_rica_events.194 = {
     title = ca_costa_rica_events.194.t
     desc = ca_costa_rica_events.194.d
     flavor = ca_costa_rica_events.194.f
+    event_image = { video = "unspecific_sick_in_hospital" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 
@@ -1484,6 +1521,7 @@ ca_costa_rica_events.195 = {
     title = ca_costa_rica_events.195.t
     desc = ca_costa_rica_events.195.d
     flavor = ca_costa_rica_events.195.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
@@ -1521,6 +1559,7 @@ ca_costa_rica_events.20 = {
     title = ca_costa_rica_events.20.t
     desc = ca_costa_rica_events.20.d
     flavor = ca_costa_rica_events.20.f
+    event_image = { video = "unspecific_military_parade" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1573,6 +1612,7 @@ ca_costa_rica_events.196 = {
     title = ca_costa_rica_events.196.t
     desc = ca_costa_rica_events.196.d
     flavor = ca_costa_rica_events.196.f
+    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1592,15 +1632,31 @@ ca_costa_rica_events.196 = {
         name = ca_costa_rica_events.196.a
         default_option = yes
         set_variable = ca_cos_separada_1838
+        # CAFM fix dic 2026: antes se independizaba aqui mismo y despues mandaba
+        # el .45, que exige que Costa Rica siga siendo subdito (nunca salia).
+        # Ahora va por el mismo camino que la peticion pacifica del .26.a:
+        # la UCA recibe la peticion y decide en el .45 (reconocer o negar).
         if = {
+            limit = {
+                exists = c:UCA
+                is_subject_of = c:UCA
+                c:UCA = { has_variable = frca_loyalty_cos }
+            }
+            set_variable = ca_independence_declared
+            ca_frca_loyalty_set = { TAG = cos VALUE = 0 }
+            c:UCA = {
+                set_variable = frca_cos_independence_request
+                trigger_event = { id = ca_central_america.45 days = 1 popup = yes }
+            }
+        }
+        # Sin diario de la Federacion (no hay lealtades): se separa directamente
+        else_if = {
             limit = {
                 exists = c:UCA
                 is_subject_of = c:UCA
             }
             make_independent = yes
         }
-        # La UCA responde: reconocer o restaurar el orden
-        c:UCA ?= { trigger_event = { id = ca_central_america.45 popup = yes } }
         ca_cos_change_soberania_effect = { VALUE = 10 }
         ai_chance = { base = 90 }
     }
@@ -1639,6 +1695,7 @@ ca_costa_rica_events.197 = {
     title = ca_costa_rica_events.197.t
     desc = ca_costa_rica_events.197.d
     flavor = ca_costa_rica_events.197.f
+    event_image = { video = "europenorthamerica_political_extremism" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1688,6 +1745,7 @@ ca_costa_rica_events.198 = {
     title = ca_costa_rica_events.198.t
     desc = ca_costa_rica_events.198.d
     flavor = ca_costa_rica_events.198.f
+    event_image = { video = "unspecific_steam_ship" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_map.dds"
 
@@ -1730,6 +1788,7 @@ ca_costa_rica_events.21 = {
     title = ca_costa_rica_events.21.t
     desc = ca_costa_rica_events.21.d
     flavor = ca_costa_rica_events.21.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_industry.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1790,6 +1849,7 @@ ca_costa_rica_events.201 = {
     title = ca_costa_rica_events.201.t
     desc = ca_costa_rica_events.201.d
     flavor = ca_costa_rica_events.201.f
+    event_image = { video = "europenorthamerica_political_extremism" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1834,8 +1894,9 @@ ca_costa_rica_events.205 = {
     title = ca_costa_rica_events.205.t
     desc = ca_costa_rica_events.205.d
     flavor = ca_costa_rica_events.205.f
+    event_image = { video = "africa_diplomats_negotiating" } # CAFM P14
 
-    icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
     duration = 3
 
@@ -1880,8 +1941,9 @@ ca_costa_rica_events.202 = {
     title = ca_costa_rica_events.202.t
     desc = ca_costa_rica_events.202.d
     flavor = ca_costa_rica_events.202.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
-    icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
     duration = 3
 
@@ -1923,6 +1985,7 @@ ca_costa_rica_events.203 = {
     title = ca_costa_rica_events.203.t
     desc = ca_costa_rica_events.203.d
     flavor = ca_costa_rica_events.203.f
+    event_image = { video = "middleeast_jungle_expedition" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
@@ -1986,6 +2049,7 @@ ca_costa_rica_events.25 = {
     title = ca_costa_rica_events.25.t
     desc = ca_costa_rica_events.25.d
     flavor = ca_costa_rica_events.25.f
+    event_image = { video = "middleeast_engineer_blueprint" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2016,6 +2080,7 @@ ca_costa_rica_events.26 = {
     title = ca_costa_rica_events.26.t
     desc = ca_costa_rica_events.26.d
     flavor = ca_costa_rica_events.26.f
+    event_image = { video = "unspecific_steam_ship" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_trade.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2046,6 +2111,7 @@ ca_costa_rica_events.27 = {
     title = ca_costa_rica_events.27.t
     desc = ca_costa_rica_events.27.d
     flavor = ca_costa_rica_events.27.f
+    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2082,6 +2148,7 @@ ca_costa_rica_events.22 = {
     title = ca_costa_rica_events.22.t
     desc = ca_costa_rica_events.22.d
     flavor = ca_costa_rica_events.22.f
+    event_image = { video = "southamerica_election" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_election.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2140,6 +2207,7 @@ ca_costa_rica_events.221 = {
     title = ca_costa_rica_events.221.t
     desc = ca_costa_rica_events.221.d
     flavor = ca_costa_rica_events.221.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica (si gano Oreamuno)
@@ -2171,6 +2239,7 @@ ca_costa_rica_events.222 = {
     title = ca_costa_rica_events.222.t
     desc = ca_costa_rica_events.222.d
     flavor = ca_costa_rica_events.222.f
+    event_image = { video = "southamerica_public_figure_assassination" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_skull.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica (si Carrillo esta en el exilio)
@@ -2202,6 +2271,7 @@ ca_costa_rica_events.223 = {
     title = ca_costa_rica_events.223.t
     desc = ca_costa_rica_events.223.d
     flavor = ca_costa_rica_events.223.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -2235,6 +2305,7 @@ ca_costa_rica_events.224 = {
     title = ca_costa_rica_events.224.t
     desc = ca_costa_rica_events.224.d
     flavor = ca_costa_rica_events.224.f
+    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2261,6 +2332,7 @@ ca_costa_rica_events.23 = {
     title = ca_costa_rica_events.23.t
     desc = ca_costa_rica_events.23.d
     flavor = ca_costa_rica_events.23.f
+    event_image = { video = "southamerica_election" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_election.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2293,6 +2365,7 @@ ca_costa_rica_events.231 = {
     title = ca_costa_rica_events.231.t
     desc = ca_costa_rica_events.231.d
     flavor = ca_costa_rica_events.231.f
+    event_image = { video = "unspecific_ruler_speaking_to_people" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -2333,6 +2406,7 @@ ca_costa_rica_events.232 = {
     title = ca_costa_rica_events.232.t
     desc = ca_costa_rica_events.232.d
     flavor = ca_costa_rica_events.232.f
+    event_image = { video = "europenorthamerica_springtime_of_nations" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica (si se proclamo la Republica)
@@ -2353,6 +2427,7 @@ ca_costa_rica_events.233 = {
     title = ca_costa_rica_events.233.t
     desc = ca_costa_rica_events.233.d
     flavor = ca_costa_rica_events.233.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2390,6 +2465,7 @@ ca_costa_rica_events.234 = {
     title = ca_costa_rica_events.234.t
     desc = ca_costa_rica_events.234.d
     flavor = ca_costa_rica_events.234.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -2429,6 +2505,7 @@ ca_costa_rica_events.24 = {
     title = ca_costa_rica_events.24.t
     desc = ca_costa_rica_events.24.d
     flavor = ca_costa_rica_events.24.f
+    event_image = { video = "southamerica_election" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_election.dds"
     duration = 3
     trigger = { always = no } # Lo dispara je_ca_cos_republica
@@ -2465,6 +2542,7 @@ ca_costa_rica_events.235 = {
     title = ca_costa_rica_events.235.t
     desc = ca_costa_rica_events.235.d
     flavor = ca_costa_rica_events.235.f
+    event_image = { video = "africa_public_protest" } # CAFM P14
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -2704,6 +2782,7 @@ ca_costa_rica_events.321 = {
 	title = ca_costa_rica_events.321.t
 	desc = ca_costa_rica_events.321.d
 	flavor = ca_costa_rica_events.321.f
+	event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
@@ -2737,6 +2816,7 @@ ca_costa_rica_events.322 = {
 	title = ca_costa_rica_events.322.t
 	desc = ca_costa_rica_events.322.d
 	flavor = ca_costa_rica_events.322.f
+	event_image = { video = "unspecific_military_parade" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2781,6 +2861,7 @@ ca_costa_rica_events.323 = {
 	title = ca_costa_rica_events.323.t
 	desc = ca_costa_rica_events.323.d
 	flavor = ca_costa_rica_events.323.f
+	event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
@@ -3008,6 +3089,7 @@ ca_costa_rica_events.351 = {
 	title = ca_costa_rica_events.351.t
 	desc = ca_costa_rica_events.351.d
 	flavor = ca_costa_rica_events.351.f
+	event_image = { video = "southamerica_election" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
 
@@ -3053,7 +3135,7 @@ ca_costa_rica_events.360 = {
 		video = "africa_diplomats_negotiating"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
 	duration = 3
 

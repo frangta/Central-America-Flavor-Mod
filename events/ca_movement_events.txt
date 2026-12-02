@@ -134,7 +134,7 @@ ca_movement_events.3 = {
 		default_option = yes
 		scope:ca_p11_movement ?= { add_modifier = { name = ca_modifier_pop_attraction_low months = 24 } }
 		if = {
-			limit = { exists = c:UCA this = c:UCA ca_frca_journal_active = yes }
+			limit = { exists = c:UCA c:UCA ?= this ca_frca_journal_active = yes }
 			ca_frca_bar_minor_up = yes
 		}
 		ai_chance = { base = 50 }
@@ -355,7 +355,7 @@ ca_movement_events.8 = {
 		scope:ca_p11_movement ?= { add_modifier = { name = ca_modifier_pop_attraction_low months = 24 } }
 		ig:ig_landowners ?= { add_modifier = { name = ca_p11_ig_coopted months = 24 } }
 		if = {
-			limit = { exists = c:UCA this = c:UCA ca_frca_journal_active = yes }
+			limit = { exists = c:UCA c:UCA ?= this ca_frca_journal_active = yes }
 			ca_frca_bar_minor_down = yes
 		}
 		ai_chance = { base = 40 }

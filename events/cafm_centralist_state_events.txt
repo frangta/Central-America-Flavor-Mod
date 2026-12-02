@@ -1,0 +1,59 @@
+﻿namespace = cafm_cen_state
+
+############################################################################
+# CAFM P26 - Los 3 botones centralistas por Estado del minimapa lanzan un evento al jugador.
+#  .1 intendente militar · .2 estado de sitio · .3 cooptar a un caudillo
+# El Estado viaja en scope:ca_cen_state_scope (ca_cen_state_event). Los efectos de las acciones
+# no cambian: el evento solo narra lo que acaba de pasar. Una opcion comun (cafm_cen_state.a).
+############################################################################
+
+cafm_cen_state.1 = {
+	type = country_event
+	placement = root
+	title = cafm_cen_state.1.t
+	desc = cafm_cen_state.1.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	option = {
+		name = cafm_cen_state.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_cen_state.2 = {
+	type = country_event
+	placement = root
+	title = cafm_cen_state.2.t
+	desc = cafm_cen_state.2.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	option = {
+		name = cafm_cen_state.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+cafm_cen_state.3 = {
+	type = country_event
+	placement = root
+	title = cafm_cen_state.3.t
+	desc = cafm_cen_state.3.d
+	event_image = { video = "southamerica_aristocrats" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	option = {
+		name = cafm_cen_state.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}

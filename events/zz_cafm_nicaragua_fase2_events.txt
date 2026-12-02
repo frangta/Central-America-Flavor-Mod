@@ -55,14 +55,14 @@ ca_nicaragua_events.27 = {
 	event_image = {
 		video = "unspecific_signed_contract"
 	}
-	icon = "gfx/interface/icons/event_icons/event_flag.dds"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
 		name = ca_nicaragua_events.27.a
 		default_option = yes
 		add_modifier = { name = nic_estado_soberano years = 20 }
-		add_authority = 100
+		add_modifier = { name = cafm_authority_gain months = 12 multiplier = 2 } # CAFM fix dic 2026: antes add_authority = 100
 		ai_chance = { base = 80 }
 	}
 	option = {
@@ -107,7 +107,7 @@ ca_nicaragua_events.28 = {
 			text = nic_division_up_8_tt
 			change_variable = { name = nic_division add = 8 }
 		}
-		add_authority = 50
+		add_modifier = { name = cafm_authority_gain months = 12 } # CAFM fix dic 2026: antes add_authority = 50
 		ai_chance = { base = 25 }
 	}
 }
@@ -341,7 +341,7 @@ ca_nicaragua_events.34 = {
 	event_image = {
 		video = "africa_diplomats_negotiating"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -477,7 +477,7 @@ ca_nicaragua_events.38 = {
 			text = nic_division_up_10_tt
 			change_variable = { name = nic_division add = 10 }
 		}
-		add_authority = 50
+		add_modifier = { name = cafm_authority_gain months = 12 } # CAFM fix dic 2026: antes add_authority = 50
 		ai_chance = { base = 30 }
 	}
 }
@@ -632,7 +632,7 @@ ca_nicaragua_events.43 = {
 	event_image = {
 		video = "unspecific_signed_contract"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -668,7 +668,7 @@ ca_nicaragua_events.44 = {
 	event_image = {
 		video = "africa_diplomats_negotiating"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -687,7 +687,7 @@ ca_nicaragua_events.44 = {
 			text = nic_transito_down_5_tt
 			change_variable = { name = nic_transito subtract = 5 }
 		}
-		add_authority = 50
+		add_modifier = { name = cafm_authority_gain months = 12 } # CAFM fix dic 2026: antes add_authority = 50
 		ai_chance = { base = 30 }
 	}
 }
@@ -766,7 +766,7 @@ ca_nicaragua_events.47 = {
 	event_image = {
 		video = "europenorthamerica_london_center"
 	}
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	option = {
@@ -851,7 +851,7 @@ ca_nicaragua_events.50 = {
 			text = nic_division_down_5_tt
 			change_variable = { name = nic_division subtract = 5 }
 		}
-		add_authority = -100
+		add_modifier = { name = cafm_authority_loss months = 12 multiplier = 2 } # CAFM fix dic 2026: antes add_authority = -100
 		ai_chance = { base = 30 }
 	}
 }

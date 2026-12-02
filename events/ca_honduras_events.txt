@@ -26,7 +26,7 @@ ca_honduras_events.1 = {
 	icon = "gfx/interface/icons/event_icons/event_fire.dds"
 	trigger = {
         exists = c:UCA
-        this = c:UCA 
+        c:UCA ?= this 
         game_date < 1836.2.1 # CAFM F4: la lanza .119
 	}
 	

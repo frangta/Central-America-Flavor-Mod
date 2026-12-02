@@ -1,8 +1,9 @@
-﻿namespace = ca_prospecting 
+namespace = ca_prospecting 
 
 ca_prospecting.1 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "europenorthamerica_gold_prospectors" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.1.t
 	desc = ca_prospecting.1.d
@@ -39,13 +40,15 @@ ca_prospecting.1 = {
 	
 	option = {
 		name = ca_prospecting.1.b
-		add_modifier = {
-			name = ca_add_power
-			months = 36
+		scope:target_state = { # CAFM P16: antes ca_add_power (+5000 de burocracia, influencia y autoridad)
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 1
+			}
 		}
-		change_variable = {
-			name = ca_survey_progress
-			subtract = 5
+		add_modifier = {
+			name = ca_state_mining_rights
+			months = 60
 		}
 		ig:ig_industrialists = {
 			add_modifier = {
@@ -65,7 +68,8 @@ ca_prospecting.1 = {
 
 ca_prospecting.2 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "middleeast_engineer_blueprint" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.2.t
 	desc = ca_prospecting.2.d
@@ -104,7 +108,7 @@ ca_prospecting.2 = {
 		scope:target_state = {
 			change_resource_potential = {
 				type = building_iron_mine
-				amount = 2
+				amount = 1 # CAFM P16: respetar los campos deja menos vetas
 			}
 		}
 		ig:ig_rural_folk = {
@@ -125,7 +129,8 @@ ca_prospecting.2 = {
 
 ca_prospecting.3 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_fire" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.3.t
 	desc = ca_prospecting.3.d
@@ -174,7 +179,8 @@ ca_prospecting.3 = {
 
 ca_prospecting.4 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "middleeast_engineer_blueprint" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.4.t
 	desc = ca_prospecting.4.d
@@ -220,7 +226,8 @@ ca_prospecting.4 = {
 
 ca_prospecting.5 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "europenorthamerica_gold_prospectors" }
+	cooldown = { years = 100 } # CAFM P16: una sola vez
 	placement = scope:target_state
 	title = ca_prospecting.5.t
 	desc = ca_prospecting.5.d
@@ -268,7 +275,7 @@ ca_prospecting.5 = {
 				amount = 2
 			}
 		}
-		add_treasury = 100000
+		add_treasury = { value = ca_money_large } # CAFM P16: antes 100000
 		ig:ig_landowners = {
 			add_modifier = {
 				name = ca_ig_approval_up
@@ -281,7 +288,8 @@ ca_prospecting.5 = {
 
 ca_prospecting.6 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "europenorthamerica_gold_prospectors" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.6.t
 	desc = ca_prospecting.6.d
@@ -322,7 +330,7 @@ ca_prospecting.6 = {
 	
 	option = {
 		name = ca_prospecting.6.b
-		add_treasury = 50000
+		add_treasury = { value = ca_money_medium } # CAFM P16: antes 50000
 		scope:target_state = {
 			add_radicals_in_state = { value = 0.10 } # CAFM fix: add_radicals es efecto de pais
 		}
@@ -338,7 +346,8 @@ ca_prospecting.6 = {
 
 ca_prospecting.7 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_gears_pistons" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.7.t
 	desc = ca_prospecting.7.d
@@ -397,7 +406,8 @@ ca_prospecting.7 = {
 
 ca_prospecting.8 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	cooldown = { years = 100 } # CAFM P16: una sola vez
 	placement = scope:target_state
 	title = ca_prospecting.8.t
 	desc = ca_prospecting.8.d
@@ -434,7 +444,7 @@ ca_prospecting.8 = {
 	
 	option = {
 		name = ca_prospecting.8.b
-		add_treasury = 150000
+		add_treasury = { value = ca_money_large } # CAFM P16: antes 150000
 		scope:target_state = {
 			add_modifier = {
 				name = ca_foreign_monopoly_modifier
@@ -453,7 +463,8 @@ ca_prospecting.8 = {
 
 ca_prospecting.9 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "asia_farmers_market" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.9.t
 	desc = ca_prospecting.9.d
@@ -508,7 +519,8 @@ ca_prospecting.9 = {
 
 ca_prospecting.10 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_politicians_arguing" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.10.t
 	desc = ca_prospecting.10.d
@@ -543,7 +555,8 @@ ca_prospecting.10 = {
 
 ca_prospecting.11 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "asia_farmers_market" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.11.t
 	desc = ca_prospecting.11.d
@@ -580,7 +593,7 @@ ca_prospecting.11 = {
 	
 	option = {
 		name = ca_prospecting.11.b
-		add_treasury = 50000
+		add_treasury = { value = ca_money_medium } # CAFM P16: antes 50000
 		ig:ig_landowners = {
 			add_modifier = {
 				name = ca_ig_approval_up
@@ -597,7 +610,8 @@ ca_prospecting.11 = {
 
 ca_prospecting.12 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "asia_farmers_market" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.12.t
 	desc = ca_prospecting.12.d
@@ -623,16 +637,16 @@ ca_prospecting.12 = {
 		name = ca_prospecting.12.a
 		default_option = yes
 		scope:target_state = {
-			add_resource_potential = building_silk_plantation
+			add_resource_potential = building_dye_plantation # CAFM P16: anil y cochinilla (antes seda)
 		}
 		ai_chance = { base = 10 } # F21
 	}
 	
 	option = {
 		name = ca_prospecting.12.b
-		add_treasury = -25000
+		add_treasury = { value = ca_money_medium multiply = -1 } # CAFM P16: antes -25000
 		scope:target_state = {
-			add_resource_potential = building_silk_plantation
+			add_resource_potential = building_dye_plantation # CAFM P16: anil y cochinilla (antes seda)
 		}
 		ig:ig_intelligentsia = {
 			add_modifier = {
@@ -650,7 +664,8 @@ ca_prospecting.12 = {
 
 ca_prospecting.13 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "asia_farmers_market" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.13.t
 	desc = ca_prospecting.13.d
@@ -676,7 +691,7 @@ ca_prospecting.13 = {
 		name = ca_prospecting.13.a
 		default_option = yes
 		scope:target_state = {
-			add_resource_potential = building_tea_plantation
+			add_resource_potential = building_coffee_plantation # CAFM P16: cafe (antes te)
 		}
 		ai_chance = { base = 10 } # F21
 	}
@@ -693,7 +708,8 @@ ca_prospecting.13 = {
 
 ca_prospecting.14 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "europenorthamerica_london_center" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.14.t
 	desc = ca_prospecting.14.d
@@ -752,7 +768,8 @@ ca_prospecting.14 = {
 
 ca_prospecting.15 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "southamerica_aristocrats" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.15.t
 	desc = ca_prospecting.15.d
@@ -778,14 +795,14 @@ ca_prospecting.15 = {
 		name = ca_prospecting.15.a
 		default_option = yes
 		scope:target_state = {
-			add_resource_potential = building_vineyard
+			add_resource_potential = building_tobacco_plantation # CAFM P16: tabaco (antes vinedos)
 		}
 		ai_chance = { base = 10 } # F21
 	}
 	
 	option = {
 		name = ca_prospecting.15.b
-		ig:ig_devout = {
+		ig:ig_landowners = { # CAFM P16
 			add_modifier = {
 				name = ca_ig_approval_up
 				months = 60
@@ -799,7 +816,8 @@ ca_prospecting.15 = {
 
 ca_prospecting.16 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "southamerica_aristocrats" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.16.t
 	desc = ca_prospecting.16.d
@@ -824,7 +842,7 @@ ca_prospecting.16 = {
 		name = ca_prospecting.16.a
 		default_option = yes
 		scope:target_state = {
-			add_resource_potential = building_opium_plantation
+			add_resource_potential = building_sugar_plantation # CAFM P16: cana de azucar (antes amapola)
 		}
 		ai_chance = { base = 10 } # F21
 	}
@@ -852,7 +870,8 @@ ca_prospecting.16 = {
 
 ca_prospecting.17 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "africa_construction_colony" }
+	cooldown = { years = 100 } # CAFM P16: una sola vez
 	placement = scope:target_state
 	title = ca_prospecting.17.t
 	desc = ca_prospecting.17.d
@@ -875,10 +894,10 @@ ca_prospecting.17 = {
 	
 	option = {
 		name = ca_prospecting.17.a
-		trigger = { gold_reserves >= 20000 } # CAFM fix: treasury no existe
-		add_treasury = -20000
+		trigger = { ca_mm_can_pay = { VALUE = ca_money_large } } # CAFM P16
+		add_treasury = { value = ca_money_large multiply = -1 }
 		scope:target_state = {
-			state_region = { add_arable_land = 10 } # CAFM fix: es efecto de state_region
+			state_region = { add_arable_land = 5 } # CAFM P16: antes 10 # CAFM fix: es efecto de state_region
 		}
 		ai_chance = { base = 10 } # F21
 	}
@@ -900,7 +919,8 @@ ca_prospecting.17 = {
 
 ca_prospecting.18 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "africa_public_protest" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.18.t
 	desc = ca_prospecting.18.d
@@ -952,7 +972,8 @@ ca_prospecting.18 = {
 
 ca_prospecting.19 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_devastation" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.19.t
 	desc = ca_prospecting.19.d
@@ -976,9 +997,7 @@ ca_prospecting.19 = {
 	option = {
 		name = ca_prospecting.19.a
 		default_option = yes
-		scope:target_state = {
-			add_devastation = 10
-		}
+		add_treasury = { value = ca_money_small multiply = -1 } # CAFM P16: el rescate cuesta dinero (antes devastacion 10)
 		change_variable = {
 			name = ca_survey_progress
 			subtract = 5
@@ -1009,7 +1028,8 @@ ca_prospecting.19 = {
 
 ca_prospecting.20 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_sick_in_hospital" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.20.t
 	desc = ca_prospecting.20.d
@@ -1052,7 +1072,7 @@ ca_prospecting.20 = {
 	
 	option = {
 		name = ca_prospecting.20.b
-		add_treasury = -30000
+		add_treasury = { value = ca_money_medium multiply = -1 } # CAFM P16: antes -30000
 		scope:target_state = {
 			add_modifier = {
 				name = ca_low_pollution_modifier
@@ -1065,7 +1085,8 @@ ca_prospecting.20 = {
 
 ca_prospecting.21 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "middleeast_jungle_expedition" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.21.t
 	desc = ca_prospecting.21.d
@@ -1087,14 +1108,9 @@ ca_prospecting.21 = {
 	
 	option = {
 		name = ca_prospecting.21.b
-		random_list = {
-			50 = {}
-			50 = {
-				random_scope_state = { # CAFM fix
-					limit = { state_is_in_ca_central_america = yes }
-					state_region = { add_arable_land = 1 } # CAFM fix: es efecto de state_region
-				}
-			}
+		random_list = { # CAFM P16: vuelven con sus mapas o se pierden con ellos
+			50 = { change_variable = { name = ca_survey_progress add = 10 } }
+			50 = { change_variable = { name = ca_survey_progress subtract = 15 } }
 		}
 		ai_chance = { base = 3 } # F21
 	}
@@ -1102,7 +1118,8 @@ ca_prospecting.21 = {
 
 ca_prospecting.22 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "southamerica_war_civilians" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.22.t
 	desc = ca_prospecting.22.d
@@ -1143,7 +1160,7 @@ ca_prospecting.22 = {
 	
 	option = {
 		name = ca_prospecting.22.b
-		add_treasury = -25000
+		add_treasury = { value = ca_money_medium multiply = -1 } # CAFM P16: antes -25000
 		change_variable = {
 			name = ca_survey_progress
 			subtract = 10
@@ -1157,7 +1174,8 @@ ca_prospecting.22 = {
 
 ca_prospecting.23 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "southamerica_war_civilians" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.23.t
 	desc = ca_prospecting.23.d
@@ -1180,16 +1198,22 @@ ca_prospecting.23 = {
 	option = {
 		name = ca_prospecting.23.a
 		default_option = yes
-		scope:target_state = {
-			add_devastation = 25
-			state_region = { add_arable_land = 2 } # CAFM fix: es efecto de state_region
+		scope:target_state = { # CAFM P16: antes devastacion 25 y +2 de tierra
+			add_devastation = 5
+			add_radicals_in_state = { value = 0.10 pop_type = peasants }
+		}
+		ig:ig_landowners = {
+			add_modifier = {
+				name = ca_ig_approval_up
+				months = 36
+			}
 		}
 		ai_chance = { base = 10 } # F21
 	}
 	
 	option = {
 		name = ca_prospecting.23.b
-		add_treasury = -15000
+		add_treasury = { value = ca_money_small multiply = -1 } # CAFM P16: antes -15000
 		scope:target_state = {
 			add_devastation = 5
 		}
@@ -1206,7 +1230,8 @@ ca_prospecting.23 = {
 
 ca_prospecting.24 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_sick_in_hospital" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.24.t
 	desc = ca_prospecting.24.d
@@ -1228,7 +1253,7 @@ ca_prospecting.24 = {
 	option = {
 		name = ca_prospecting.24.a
 		default_option = yes
-		add_treasury = -20000
+		add_treasury = { value = ca_money_medium multiply = -1 } # CAFM P16: antes -20000
 		change_variable = {
 			name = ca_survey_progress
 			subtract = 10
@@ -1264,7 +1289,8 @@ ca_prospecting.24 = {
 
 ca_prospecting.25 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.25.t
 	desc = ca_prospecting.25.d
@@ -1356,7 +1382,8 @@ ca_prospecting.25 = {
 
 ca_prospecting.26 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_politicians_arguing" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.26.t
 	desc = ca_prospecting.26.d
@@ -1369,7 +1396,7 @@ ca_prospecting.26 = {
 	option = {
 		name = ca_prospecting.26.a
 		default_option = yes
-		add_treasury = 75000
+		add_treasury = { value = ca_money_large } # CAFM P16: antes 75000
 		change_variable = {
 			name = ca_survey_progress
 			add = 15
@@ -1409,7 +1436,8 @@ ca_prospecting.26 = {
 
 ca_prospecting.27 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "africa_public_protest" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = scope:target_state
 	title = ca_prospecting.27.t
 	desc = ca_prospecting.27.d
@@ -1472,7 +1500,8 @@ ca_prospecting.27 = {
 
 ca_prospecting.28 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "africa_diplomats_negotiating" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.28.t
 	desc = ca_prospecting.28.d
@@ -1498,7 +1527,7 @@ ca_prospecting.28 = {
 	
 	option = {
 		name = ca_prospecting.28.b
-		add_treasury = -50000
+		add_treasury = { value = ca_money_medium multiply = -1 } # CAFM P16: antes -50000
 		add_modifier = {
 			name = ca_state_corruption_modifier
 			months = 60
@@ -1509,7 +1538,8 @@ ca_prospecting.28 = {
 
 ca_prospecting.29 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "middleeast_jungle_expedition" }
+	cooldown = { years = 100 } # CAFM P16: una sola vez
 	placement = scope:target_state
 	title = ca_prospecting.29.t
 	desc = ca_prospecting.29.d
@@ -1519,8 +1549,11 @@ ca_prospecting.29 = {
 		has_journal_entry = je_ca_national_geological_survey
 		any_scope_state = { # CAFM fix
 			state_is_in_ca_central_america = yes
-			any_scope_pop = { # CAFM fix
-				has_pop_culture = cu:ca_kiche # CAFM fix: cu:mayan no existe
+			OR = { # CAFM P16: Peten y Quirigua, Copan, Palenque, Yucatan (antes pops k'iche')
+				state_region = s:STATE_GUATEMALA
+				state_region = s:STATE_HONDURAS
+				state_region = s:STATE_CHIAPAS
+				state_region = s:STATE_YUCATAN
 			}
 		}
 	}
@@ -1529,8 +1562,11 @@ ca_prospecting.29 = {
 		random_scope_state = { # CAFM fix
 			limit = {
 				state_is_in_ca_central_america = yes
-				any_scope_pop = { # CAFM fix
-					has_pop_culture = cu:ca_kiche # CAFM fix: cu:mayan no existe
+				OR = { # CAFM P16: Peten y Quirigua, Copan, Palenque, Yucatan (antes pops k'iche')
+					state_region = s:STATE_GUATEMALA
+					state_region = s:STATE_HONDURAS
+					state_region = s:STATE_CHIAPAS
+					state_region = s:STATE_YUCATAN
 				}
 			}
 			save_scope_as = target_state
@@ -1555,7 +1591,7 @@ ca_prospecting.29 = {
 	
 	option = {
 		name = ca_prospecting.29.b
-		add_treasury = 30000
+		add_treasury = { value = ca_money_medium } # CAFM P16: antes 30000
 		change_variable = {
 			name = ca_survey_progress
 			add = 10
@@ -1568,7 +1604,8 @@ ca_prospecting.29 = {
 
 ca_prospecting.30 = {
 	type = country_event
-	event_image = { video = "europenorthamerica_gold_prospectors" } # CAFM fix: sin imagen el evento muestra el cuadro magenta
+	event_image = { video = "unspecific_military_parade" }
+	cooldown = { years = 10 } # CAFM P16: no se repite en 10 anos
 	placement = root
 	title = ca_prospecting.30.t
 	desc = ca_prospecting.30.d
@@ -1581,7 +1618,7 @@ ca_prospecting.30 = {
 	option = {
 		name = ca_prospecting.30.a
 		default_option = yes
-		add_treasury = -25000
+		add_treasury = { value = ca_money_medium multiply = -1 } # CAFM P16: antes -25000
 		ai_chance = { base = 10 } # F21
 	}
 	
@@ -1599,6 +1636,248 @@ ca_prospecting.30 = {
 			add_modifier = { name = ca_ig_strength_boost_modifier months = 60 } # CAFM fix: add_clout no existe
 		}
 		ai_chance = { base = 3 } # F21
+	}
+}
+
+# =====================================================================
+# CAFM P16 - Las minas de la epoca (vanilla no tiene plata: se usa la mina de oro)
+# =====================================================================
+
+# El Monte del Aguacate (Costa Rica): el oro que pago la independencia economica de San Jose
+ca_prospecting.31 = {
+	type = country_event
+	event_image = { video = "europenorthamerica_gold_prospectors" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	cooldown = { years = 100 } # CAFM P16: una sola vez
+	placement = scope:target_state
+	title = ca_prospecting.31.t
+	desc = ca_prospecting.31.d
+	flavor = ca_prospecting.31.f
+
+	trigger = {
+		has_journal_entry = je_ca_national_geological_survey
+		any_scope_state = {
+			state_region = s:STATE_COSTA_RICA
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_COSTA_RICA }
+			save_scope_as = target_state
+		}
+	}
+
+	option = {
+		name = ca_prospecting.31.a
+		default_option = yes
+		scope:target_state = {
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 3
+			}
+		}
+		ig:ig_landowners = {
+			add_modifier = {
+				name = ca_ig_approval_up
+				months = 60
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = ca_prospecting.31.b
+		add_treasury = { value = ca_money_large }
+		scope:target_state = {
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 2
+			}
+			add_modifier = {
+				name = ca_foreign_monopoly_modifier
+				months = 120
+			}
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# La plata de Tegucigalpa y Yuscaran (Honduras): las minas coloniales abandonadas
+ca_prospecting.32 = {
+	type = country_event
+	event_image = { video = "europenorthamerica_gold_prospectors" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	cooldown = { years = 100 } # CAFM P16: una sola vez
+	placement = scope:target_state
+	title = ca_prospecting.32.t
+	desc = ca_prospecting.32.d
+	flavor = ca_prospecting.32.f
+
+	trigger = {
+		has_journal_entry = je_ca_national_geological_survey
+		any_scope_state = {
+			state_region = s:STATE_HONDURAS
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_HONDURAS }
+			save_scope_as = target_state
+		}
+	}
+
+	option = {
+		name = ca_prospecting.32.a
+		trigger = { ca_mm_can_pay = { VALUE = ca_money_medium } }
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		scope:target_state = {
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 3
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = ca_prospecting.32.b
+		default_option = yes # la .a tiene trigger
+		add_treasury = { value = ca_money_medium }
+		scope:target_state = {
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 2
+			}
+			add_modifier = {
+				name = ca_foreign_monopoly_modifier
+				months = 120
+			}
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = {
+				name = ca_ig_approval_down
+				months = 36
+			}
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# El oro de Chontales (Nicaragua): la fiebre de los anos 1850
+ca_prospecting.33 = {
+	type = country_event
+	event_image = { video = "europenorthamerica_gold_prospectors" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	cooldown = { years = 100 } # CAFM P16: una sola vez
+	placement = scope:target_state
+	title = ca_prospecting.33.t
+	desc = ca_prospecting.33.d
+	flavor = ca_prospecting.33.f
+
+	trigger = {
+		has_journal_entry = je_ca_national_geological_survey
+		game_date >= 1850.1.1
+		any_scope_state = {
+			state_region = s:STATE_NICARAGUA
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_NICARAGUA }
+			save_scope_as = target_state
+		}
+	}
+
+	option = {
+		name = ca_prospecting.33.a
+		default_option = yes
+		scope:target_state = {
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 3
+			}
+			add_modifier = {
+				name = ca_gold_rush_modifier
+				months = 60
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = ca_prospecting.33.b
+		add_treasury = { value = ca_money_large }
+		scope:target_state = {
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 2
+			}
+			add_modifier = {
+				name = ca_foreign_monopoly_modifier
+				months = 120
+			}
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# Fin de la inspeccion: se publica el mapa geologico (lo lanza el diario al llegar a 100)
+ca_prospecting.100 = {
+	type = country_event
+	event_image = { video = "middleeast_engineer_blueprint" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	placement = root
+	title = ca_prospecting.100.t
+	desc = ca_prospecting.100.d
+	flavor = ca_prospecting.100.f
+
+	immediate = {
+		# Los estados que ya tenian oro descubren nuevas vetas
+		every_scope_state = {
+			limit = {
+				state_is_in_ca_central_america = yes
+				has_potential_resource = building_gold_mine
+			}
+			change_resource_potential = {
+				type = building_gold_mine
+				amount = 1
+			}
+		}
+	}
+
+	option = {
+		name = ca_prospecting.100.a
+		default_option = yes
+		add_modifier = {
+			name = ca_survey_published_modifier
+			years = 10
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = {
+				name = ca_ig_approval_up
+				months = 60
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = ca_prospecting.100.b
+		add_treasury = { value = ca_money_large }
+		add_modifier = {
+			name = ca_state_mining_rights
+			months = 120
+		}
+		ig:ig_industrialists = {
+			add_modifier = {
+				name = ca_ig_approval_down
+				months = 60
+			}
+		}
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -1865,7 +2144,7 @@ ca_prospecting.30 = {
 #    desc = ca_prospecting.7.d
 #    
 #    event_image = { video = "southamerica_aristocrats" }
-#    icon = "gfx/interface/icons/event_icons/event_handshake.dds"
+#    icon = "gfx/interface/icons/event_icons/event_scales.dds"
 #    trigger = {}
 #
 #    immediate = {
@@ -2024,7 +2303,7 @@ ca_prospecting.30 = {
 #    title = ca_prospecting.11.t
 #    
 #    event_image = { video = "middleeast_engineer_blueprint" }
-#    icon = "gfx/interface/icons/event_icons/event_documents.dds"
+#    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 #    trigger = {}
 #
 #    option = {
@@ -2119,7 +2398,7 @@ ca_prospecting.30 = {
 #    title = ca_prospecting.15.t
 #    
 #    event_image = { video = "southamerica_christianity" }
-#    icon = "gfx/interface/icons/event_icons/event_flag.dds"
+#    icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 #    trigger = {}
 #
 #    option = {
@@ -2187,7 +2466,7 @@ ca_prospecting.30 = {
 #    title = ca_prospecting.18.t
 #    
 #    event_image = { video = "africa_diplomats_negotiating" }
-#    icon = "gfx/interface/icons/event_icons/event_spy.dds"
+#    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 #    trigger = {}
 #
 #    option = {

@@ -527,3 +527,218 @@ cafm_cen.14 = {
 	}
 }
 
+
+############################################################################
+# CAFM fix dic 2026 - Resultados del boton "Reorganizar a los centralistas"
+# (lista al azar en zz_cafm_centralist_buttons.txt) y traslado de la capital.
+#  .20 fracaso: pierde poder centralista   .21 funciona al 25 %
+#  .22 funciona al 50 % + agitador        .23 funciona al 75 % + agitador + movimiento
+#  .24 funciona al 100 %                  .25 fracaso: sube el separatismo
+#  .26 la capital vuelve a Guatemala (lo lanza el boton de la capital)
+############################################################################
+
+cafm_cen.20 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.20.t
+	desc = cafm_cen.20.d
+	flavor = cafm_cen.20.f
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	option = {
+		name = cafm_cen.20.a
+		default_option = yes
+		set_variable = { name = ca_cen_reorg_power_malus value = 5 days = 365 }
+		custom_tooltip = cafm_cen_reorg_power_loss_tt
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_down months = 12 } }
+	}
+}
+
+cafm_cen.21 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.21.t
+	desc = cafm_cen.21.d
+	flavor = cafm_cen.21.f
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	option = {
+		name = cafm_cen.21.a
+		default_option = yes
+		ca_cen_army_add = { VALUE = 3 }
+		custom_tooltip = cafm_cen_reorg_army_3_tt
+	}
+}
+
+cafm_cen.22 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.22.t
+	desc = cafm_cen.22.d
+	flavor = cafm_cen.22.f
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	option = {
+		name = cafm_cen.22.a
+		default_option = yes
+		ca_cen_army_add = { VALUE = 5 }
+		custom_tooltip = cafm_cen_reorg_army_5_tt
+		create_character = {
+			is_agitator = yes
+			interest_group = ig_landowners
+			ideology = ideology_ca_unitarian
+		}
+	}
+}
+
+cafm_cen.23 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.23.t
+	desc = cafm_cen.23.d
+	flavor = cafm_cen.23.f
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	option = {
+		name = cafm_cen.23.a
+		default_option = yes
+		ca_cen_army_add = { VALUE = 8 }
+		custom_tooltip = cafm_cen_reorg_army_8_tt
+		create_character = {
+			is_agitator = yes
+			interest_group = ig_landowners
+			ideology = ideology_ca_unitarian
+		}
+		add_modifier = { name = ca_cen_reorg_movement months = 12 }
+	}
+}
+
+cafm_cen.24 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.24.t
+	desc = cafm_cen.24.d
+	flavor = cafm_cen.24.f
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	option = {
+		name = cafm_cen.24.a
+		default_option = yes
+		ca_cen_army_add = { VALUE = ca_cen_army_reorganize }
+		custom_tooltip = cafm_cen_reorg_army_10_tt
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 12 } }
+	}
+}
+
+cafm_cen.25 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.25.t
+	desc = cafm_cen.25.d
+	flavor = cafm_cen.25.f
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	option = {
+		name = cafm_cen.25.a
+		default_option = yes
+		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_down months = 12 } }
+		if = {
+			limit = { has_variable = ca_cen_sep_pressure }
+			change_variable = { name = ca_cen_sep_pressure add = 5 }
+			custom_tooltip = cafm_cen_reorg_sep_tt
+		}
+	}
+}
+
+cafm_cen.26 = {
+	type = country_event
+	placement = root
+	title = cafm_cen.26.t
+	desc = cafm_cen.26.d
+	flavor = cafm_cen.26.f
+	event_image = { video = "southamerica_aristocrats" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		c:UCA ?= this
+		ca_frca_route_centralist = yes
+		ca_cen_journal_active = yes
+	}
+
+	immediate = {
+		remove_variable = ca_cen_capital_pending
+	}
+
+	# a. Trasladar la capital a Guatemala
+	option = {
+		name = cafm_cen.26.a
+		default_option = yes
+		set_variable = frca_capital_guatemala
+		set_capital = STATE_GUATEMALA
+		ca_frca_loyalty_up = { TAG = gua }
+		ca_frca_loyalty_down = { TAG = els }
+		ca_cen_unity_add = { VALUE = ca_cen_unity_capital }
+	}
+	# b. Aplazarlo un ano (se devuelve el dinero)
+	option = {
+		name = cafm_cen.26.b
+		set_variable = { name = ca_cen_capital_cd days = 365 }
+		add_treasury = { value = ca_money_medium }
+	}
+}

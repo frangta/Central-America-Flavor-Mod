@@ -23,7 +23,7 @@ ca_coup_events.1 = {
 		NOT = { has_variable = recent_coup_or_revolution_var }
 		is_at_war = no
 		trigger_if = {
-			limit = { exists = c:UCA this = c:UCA }
+			limit = { exists = c:UCA c:UCA ?= this }
 			NOT = { ca_frca_ai_historic = yes }
 		}
 		OR = {
@@ -74,7 +74,7 @@ ca_coup_events.2 = {
 		NOT = { has_variable = recent_coup_or_revolution_var }
 		is_at_war = no
 		trigger_if = {
-			limit = { exists = c:UCA this = c:UCA }
+			limit = { exists = c:UCA c:UCA ?= this }
 			NOT = { ca_frca_ai_historic = yes }
 		}
 		ig:ig_intelligentsia ?= { is_in_government = no ig_approval < 0 }
@@ -338,7 +338,7 @@ ca_coup_events.8 = {
 				activate_law = law_type:law_autocracy
 			}
 			if = {
-				limit = { exists = c:UCA this = c:UCA ca_frca_journal_active = yes }
+				limit = { exists = c:UCA c:UCA ?= this ca_frca_journal_active = yes }
 				ca_frca_bar_moderate_down = yes
 			}
 		}
@@ -350,7 +350,7 @@ ca_coup_events.8 = {
 				if = { limit = { is_in_government = yes } remove_ruling_interest_group = yes }
 			}
 			if = {
-				limit = { exists = c:UCA this = c:UCA ca_frca_journal_active = yes }
+				limit = { exists = c:UCA c:UCA ?= this ca_frca_journal_active = yes }
 				ca_frca_bar_minor_up = yes
 			}
 		}

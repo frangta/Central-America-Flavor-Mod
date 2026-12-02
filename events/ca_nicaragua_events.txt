@@ -1,4 +1,4 @@
-﻿namespace = ca_nicaragua_events
+namespace = ca_nicaragua_events
 #scope_NIC
 #scope_RNI
 #scope_PN1
@@ -23,7 +23,7 @@ ca_nicaragua_events.1 = {
 	icon = "gfx/interface/icons/event_icons/event_fire.dds"
 	trigger = {
         exists = c:UCA
-        this = c:UCA 
+        c:UCA ?= this 
         game_date < 1836.2.1 # CAFM F4: la lanza .119
 	}
 	
@@ -895,7 +895,7 @@ ca_nicaragua_events.8 = {
 	desc = ca_nicaragua_events.8.d
 	flavor = ca_nicaragua_events.8.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_diplomacy.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
