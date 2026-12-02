@@ -1,0 +1,430 @@
+﻿############################################################################
+# CAFM P25 (Z2b) - Estrategias de IA: subditos, Mexico y politicas genericas
+############################################################################
+
+# ---------------------------------------------------------------------------
+# SUBDITOS (diplomaticas). Los subditos vanilla pesan como mucho ~100.
+# ---------------------------------------------------------------------------
+
+# Talamanca leal: coopera con su senor (UCA o Costa Rica).
+ai_strategy_ca_tal_loyal = {
+	icon = "gfx/interface/icons/ai_strategy_icons/subject_overlord_compliance.dds"
+	type = diplomatic
+
+	wargoal_weights = {
+		independence = 0.0
+	}
+
+	secret_goal_scores = {
+		comply = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = 10000 }
+		}
+		antagonize = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = -10000 }
+		}
+	}
+
+	become_subject_value = { value = 100 }
+
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = {
+				scope:country = { root.overlord ?= this }
+			}
+			add = {
+				value = 25
+				desc = "AI_STRATEGY_SUPPORT_CA_FOLLOW_OVERLORD"
+			}
+		}
+	}
+
+	possible = {
+		c:RDT ?= this
+		is_subject = yes
+		OR = {
+			overlord ?= { has_variable = ca_talamanca_path_integrate }
+			overlord ?= { has_variable = ca_talamanca_path_coexist }
+			NOT = {
+				overlord ?= { has_variable = ca_talamanca_path_conquer }
+			}
+		}
+	}
+
+	weight = {
+		value = 300
+	}
+}
+
+# Talamanca en resistencia: la UCA o Costa Rica eligio conquistarla.
+ai_strategy_ca_tal_resistance = {
+	icon = "gfx/interface/icons/ai_strategy_icons/subject_break_free.dds"
+	type = diplomatic
+
+	wargoal_weights = {
+		independence = 3.0
+	}
+
+	secret_goal_scores = {
+		antagonize = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = 10000 }
+		}
+		comply = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = -10000 }
+		}
+	}
+
+	become_subject_value = { value = -100 }
+
+	possible = {
+		c:RDT ?= this
+		is_subject = yes
+		overlord ?= { has_variable = ca_talamanca_path_conquer }
+	}
+
+	weight = {
+		value = 400
+	}
+}
+
+# Soconusco federal: lealtad >= 2 con la UCA.
+ai_strategy_ca_cip_federal = {
+	icon = "gfx/interface/icons/ai_strategy_icons/subject_overlord_compliance.dds"
+	type = diplomatic
+
+	wargoal_weights = {
+		independence = 0.0
+	}
+
+	secret_goal_scores = {
+		comply = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = 10000 }
+		}
+		antagonize = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = -10000 }
+		}
+	}
+
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = {
+				scope:country = { root.overlord ?= this }
+			}
+			add = {
+				value = 25
+				desc = "AI_STRATEGY_SUPPORT_CA_FOLLOW_OVERLORD"
+			}
+		}
+	}
+
+	possible = {
+		c:CIP ?= this
+		is_subject = yes
+		ca_ai_own_loyalty_ge = { VALUE = 2 }
+	}
+
+	weight = {
+		value = 300
+	}
+}
+
+# Soconusco mexicano: lealtad <= 1 o la Federacion en la fase IV. Mira hacia Mexico.
+ai_strategy_ca_cip_mexican = {
+	icon = "gfx/interface/icons/ai_strategy_icons/subject_break_free.dds"
+	type = diplomatic
+
+	wargoal_weights = {
+		independence = 2.0
+	}
+
+	secret_goal_scores = {
+		befriend = {
+			trigger = {
+				c:MEX ?= scope:target_country
+			}
+			score = { value = 10000 }
+		}
+		antagonize = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = 5000 }
+		}
+		comply = {
+			trigger = {
+				is_subject_of = scope:target_country
+			}
+			score = { value = -10000 }
+		}
+	}
+
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = {
+				scope:country = { c:MEX ?= this }
+			}
+			add = {
+				value = 25
+				desc = "AI_STRATEGY_SUPPORT_CA_FOLLOW_MEXICO"
+			}
+		}
+	}
+
+	possible = {
+		c:CIP ?= this
+		is_subject = yes
+		OR = {
+			ca_ai_own_loyalty_le = { VALUE = 1 }
+			ca_frca_phase_ge = { VALUE = 4 }
+		}
+	}
+
+	weight = {
+		value = 350
+	}
+}
+
+# Mosquitia britanica: si su senor es Gran Bretana, obedece y se enfrenta a Nicaragua.
+ai_strategy_ca_mkt_british = {
+	icon = "gfx/interface/icons/ai_strategy_icons/subject_overlord_compliance.dds"
+	type = diplomatic
+
+	wargoal_weights = {
+		independence = 0.0
+	}
+
+	secret_goal_scores = {
+		comply = {
+			trigger = {
+				is_subject_of = scope:target_country
+				c:GBR ?= scope:target_country
+			}
+			score = { value = 10000 }
+		}
+		antagonize = {
+			trigger = {
+				c:NIC ?= scope:target_country
+			}
+			score = { value = 3000 }
+		}
+	}
+
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = {
+				scope:country = { root.overlord ?= this }
+			}
+			add = {
+				value = 25
+				desc = "AI_STRATEGY_SUPPORT_CA_FOLLOW_OVERLORD"
+			}
+		}
+	}
+
+	possible = {
+		c:MKT ?= this
+		is_subject = yes
+		overlord ?= { c:GBR ?= this }
+	}
+
+	weight = {
+		value = 300
+	}
+}
+
+# ---------------------------------------------------------------------------
+# MEXICO: contener a la Federacion (solo cuando Chiapas esta en manos centroamericanas).
+# ---------------------------------------------------------------------------
+ai_strategy_ca_mex_contain_federation = {
+	icon = "gfx/interface/icons/ai_strategy_icons/territorial_expansion.dds"
+	type = diplomatic
+
+	strategic_region_stance_type_scores = {
+		stance_conquer_region = {
+			value = 40
+		}
+	}
+
+	strategic_region_scores = {
+		if = {
+			limit = {
+				scope:region = { is_in_geographic_region = geographic_region_ca_central_america }
+			}
+			add = 100
+		}
+	}
+
+	possible = {
+		c:MEX ?= this
+		is_subject = no
+		any_state = { ca_ai_chiapas_state_in_ca_hands = yes }
+	}
+
+	weight = {
+		value = 100
+	}
+}
+
+# ---------------------------------------------------------------------------
+# POLITICAS GENERICAS para todos los paises centroamericanos.
+# Pesan por debajo de las de cada pais (100-200) y por encima de las vanilla.
+# Valores de leyes: tabla A3 del 10 nov.
+# ---------------------------------------------------------------------------
+
+# Conservadora/carrerista: leyes lentas y hacia el orden.
+ai_strategy_ca_generic_carrerista = {
+	icon = "gfx/interface/icons/ai_strategy_icons/conservative_agenda.dds"
+	type = political
+
+	revolution_aversion = { value = 50 }
+
+	change_law_chance = { value = 3.5 }
+	min_law_chance_to_pass = { value = 20 }
+	max_progressiveness = { value = 25 }
+	max_regressiveness = { value = 100 }
+
+	pro_interest_groups = {
+		ig_devout
+		ig_landowners
+		ig_armed_forces
+	}
+
+	anti_interest_groups = {
+		ig_intelligentsia
+	}
+
+	pro_movements = {
+		movement_ca_reactionary
+		movement_ca_unitarian
+	}
+
+	anti_movements = {
+		movement_ca_liberal
+		movement_ca_federalist
+		movement_ca_secularist
+	}
+
+	institution_scores = {
+		institution_police = { value = 100 }
+		institution_home_affairs = { value = 100 }
+	}
+
+	possible = {
+		is_ca_culture_country = yes
+		OR = {
+			ig:ig_devout ?= { is_in_government = yes }
+			ig:ig_landowners ?= { is_in_government = yes }
+		}
+	}
+
+	weight = {
+		value = 50
+		if = {
+			limit = { ig:ig_devout ?= { is_in_government = yes } }
+			add = 10
+		}
+		if = {
+			limit = { ig:ig_landowners ?= { is_in_government = yes } }
+			add = 10
+		}
+		if = {
+			limit = { ig:ig_armed_forces ?= { is_in_government = yes } }
+			add = 5
+		}
+		if = {
+			limit = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+			subtract = 15
+		}
+		if = {
+			limit = { ig:ig_petty_bourgeoisie ?= { is_in_government = yes } }
+			subtract = 10
+		}
+	}
+}
+
+# Liberal/morazanista: leyes rapidas hacia el progreso y las escuelas.
+ai_strategy_ca_generic_morazanista = {
+	icon = "gfx/interface/icons/ai_strategy_icons/progressive_agenda.dds"
+	type = political
+
+	revolution_aversion = { value = 40 }
+
+	change_law_chance = { value = 10 }
+	min_law_chance_to_pass = { value = 10 }
+	max_progressiveness = { value = 100 }
+	max_regressiveness = { value = 0 }
+
+	pro_interest_groups = {
+		ig_intelligentsia
+		ig_petty_bourgeoisie
+	}
+
+	anti_interest_groups = {
+		ig_devout
+	}
+
+	pro_movements = {
+		movement_ca_liberal
+		movement_ca_federalist
+		movement_ca_secularist
+		movement_ca_constitutionalist
+	}
+
+	anti_movements = {
+		movement_ca_reactionary
+		movement_ca_unitarian
+	}
+
+	institution_scores = {
+		institution_schools = { value = 100 }
+	}
+
+	possible = {
+		is_ca_culture_country = yes
+		OR = {
+			ig:ig_intelligentsia ?= { is_in_government = yes }
+			ig:ig_petty_bourgeoisie ?= { is_in_government = yes }
+		}
+	}
+
+	weight = {
+		value = 50
+		if = {
+			limit = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+			add = 15
+		}
+		if = {
+			limit = { ig:ig_petty_bourgeoisie ?= { is_in_government = yes } }
+			add = 10
+		}
+		if = {
+			limit = { ig:ig_devout ?= { is_in_government = yes } }
+			subtract = 10
+		}
+		if = {
+			limit = { ig:ig_landowners ?= { is_in_government = yes } }
+			subtract = 10
+		}
+	}
+}

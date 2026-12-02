@@ -166,6 +166,8 @@ catalyst_ca_federal_aid_refused = {
 				factor = appeasement_federal_incompetence
 			}
 		}
+		# P23: el estado ignorado resiente a la capital
+		capital ?= { add_modifier = { name = ca_regional_resentment_modifier months = 24 } }
 	}
 }
 
@@ -333,6 +335,61 @@ catalyst_ca_federal_decree_imposed = {
 			change_appeasement = {
 				amount = -1
 				factor = appeasement_centralization_resisted
+			}
+		}
+		# P23: el estado que sufre la disciplina resiente a la capital
+		capital ?= { add_modifier = { name = ca_regional_resentment_modifier months = 24 } }
+	}
+}
+
+# 4b. P23: la UCA respeta la autonomia del estado (negociar, comisionados). root = estado, target = UCA
+catalyst_ca_autonomy_respected = {
+	category = cc_ca_federal_relations
+
+	political_lobby_creation = {
+		lobby_pro_federalist = {
+			value = 0.1
+			if = {
+				limit = { liberty_desire < 25 }
+				multiply = 3
+			}
+			else_if = {
+				limit = { liberty_desire < 50 }
+				multiply = 2
+			}
+		}
+	}
+
+	ai_country_goal_recalculation = {
+		type = more_friendly
+		chance = {
+			value = 0.15
+			if = {
+				limit = { "relations(scope:target_country)" >= relations_threshold:cordial }
+				multiply = 2.0
+			}
+		}
+	}
+
+	effect = {
+		every_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_pro_federalist
+				target = scope:target_country
+			}
+			change_appeasement = {
+				amount = 2
+				factor = appeasement_local_autonomy_respected
+			}
+		}
+		every_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_anti_federalist
+				target = scope:target_country
+			}
+			change_appeasement = {
+				amount = 1
+				factor = appeasement_local_autonomy_respected
 			}
 		}
 	}

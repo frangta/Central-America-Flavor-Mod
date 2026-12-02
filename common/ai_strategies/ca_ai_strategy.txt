@@ -6,6 +6,21 @@ ai_strategy_unify_central_america = {
 
     type = diplomatic
 
+    # CAFM P25 (Z2b): la unificacion empuja la postura de conquista en Centroamerica
+    strategic_region_stance_type_scores = {
+    	stance_conquer_region = {
+    		value = 50
+    	}
+    }
+    strategic_region_scores = {
+    	if = {
+    		limit = {
+    			scope:region = { is_in_geographic_region = geographic_region_ca_central_america }
+    		}
+    		add = 200
+    	}
+    }
+
     will_form_power_bloc = {
         always = yes
     }
@@ -321,6 +336,16 @@ ai_strategy_cos_agro_export_focus = {
 ai_strategy_cos_autocratic_autonomist = {
     icon = "gfx/interface/icons/ai_strategy_icons/conservative_agenda.dds"
     type = political
+
+    # CAFM P25 (Z2b): valores de leyes (agenda conservadora)
+    change_law_chance = { value = 5 }
+    min_law_chance_to_pass = { value = 20 }
+    max_progressiveness = { value = 50 }
+    max_regressiveness = { value = 50 }
+    institution_scores = {
+    	institution_schools = { value = 100 }
+    	institution_home_affairs = { value = 100 }
+    }
 
     # Baja aversión a la revolución (impone el orden a toda costa)
     revolution_aversion = { value = 25 }
@@ -864,6 +889,16 @@ ai_strategy_gua_unitary_stronghold = {
 	icon = "gfx/interface/icons/ai_strategy_icons/conservative_agenda.dds"
 	type = political
 
+	# CAFM P25 (Z2b): valores de leyes (agenda reaccionaria)
+	change_law_chance = { value = 3.5 }
+	min_law_chance_to_pass = { value = 20 }
+	max_progressiveness = { value = 25 }
+	max_regressiveness = { value = 100 }
+	institution_scores = {
+		institution_police = { value = 150 }
+		institution_home_affairs = { value = 100 }
+	}
+
 	# Muy intolerante a los cambios liberales
 	revolution_aversion = { value = 80 }
 
@@ -904,6 +939,13 @@ ai_strategy_gua_unitary_stronghold = {
 ai_strategy_gua_aggressive_hegemon = {
 	icon = "gfx/interface/icons/ai_strategy_icons/territorial_expansion.dds"
 	type = diplomatic
+
+	# CAFM P25 (Z2b): Guatemala conquista en la region
+	strategic_region_stance_type_scores = {
+		stance_conquer_region = {
+			value = 30
+		}
+	}
 
 	# Alta audacia, agresividad máxima contra liberales
 	diplomatic_play_neutrality = { value = -50 }
@@ -1013,6 +1055,15 @@ ai_strategy_gua_antagonize_uca = {
 ai_strategy_els_morazanist_crusade = {
     icon = "gfx/interface/icons/ai_strategy_icons/egalitarian_agenda.dds"
     type = political
+
+    # CAFM P25 (Z2b): valores de leyes (agenda progresista)
+    change_law_chance = { value = 15 }
+    min_law_chance_to_pass = { value = 10 }
+    max_progressiveness = { value = 100 }
+    max_regressiveness = { value = 0 }
+    institution_scores = {
+    	institution_schools = { value = 150 }
+    }
 
     # Están dispuestos a ir a la guerra civil para imponer el liberalismo
     revolution_aversion = { value = 15 }
@@ -1225,6 +1276,16 @@ ai_strategy_els_central_american_prussia = {
 ai_strategy_els_nonualco_rebellion = {
     icon = "gfx/interface/icons/ai_strategy_icons/egalitarian_agenda.dds"
     type = political
+
+    # CAFM P25 (Z2b): valores de leyes (agenda igualitaria)
+    change_law_chance = { value = 15 }
+    min_law_chance_to_pass = { value = 15 }
+    max_progressiveness = { value = 1000 }
+    max_regressiveness = { value = 0 }
+    institution_scores = {
+    	institution_social_security = { value = 150 }
+    	institution_health_system = { value = 100 }
+    }
 
     pro_interest_groups = {
         ig_rural_folk
@@ -1481,6 +1542,16 @@ ai_strategy_hon_indigenous_republic = {
     icon = "gfx/interface/icons/ai_strategy_icons/egalitarian_agenda.dds"
     type = political
 
+    # CAFM P25 (Z2b): valores de leyes (agenda igualitaria)
+    change_law_chance = { value = 10 }
+    min_law_chance_to_pass = { value = 15 }
+    max_progressiveness = { value = 100 }
+    max_regressiveness = { value = 0 }
+    institution_scores = {
+    	institution_schools = { value = 100 }
+    	institution_health_system = { value = 100 }
+    }
+
     # Pelearán hasta la muerte por sus tierras comunales
     revolution_aversion = { value = 10 }
 
@@ -1567,6 +1638,15 @@ ai_strategy_alt_desperate_survival = {
 ai_strategy_alt_moderate_liberalism = {
     icon = "gfx/interface/icons/ai_strategy_icons/egalitarian_agenda.dds"
     type = political
+
+    # CAFM P25 (Z2b): valores de leyes (agenda progresista, mas lenta)
+    change_law_chance = { value = 5 }
+    min_law_chance_to_pass = { value = 20 }
+    max_progressiveness = { value = 75 }
+    max_regressiveness = { value = 0 }
+    institution_scores = {
+    	institution_schools = { value = 100 }
+    }
 
     # Pánico a la revolución. Cederán antes que pelear internamente, 
     # no pueden permitirse una guerra civil con Guatemala al lado.
@@ -1687,6 +1767,16 @@ ai_strategy_uca_desperate_survival = {
     icon = "gfx/interface/icons/ai_strategy_icons/placate_population.dds"
     type = political
 
+    # CAFM P25 (Z2b): valores de leyes (agenda conservadora)
+    change_law_chance = { value = 2.5 }
+    min_law_chance_to_pass = { value = 20 }
+    max_progressiveness = { value = 50 }
+    max_regressiveness = { value = 25 }
+    institution_scores = {
+    	institution_home_affairs = { value = 100 }
+    	institution_police = { value = 100 }
+    }
+
     # Pánico total a la guerra civil. La UCA cederá ante cualquier movimiento 
     # radical con tal de no fragmentarse prematuramente.
     revolution_aversion = { value = 100 }
@@ -1729,6 +1819,13 @@ ai_strategy_uca_desperate_survival = {
 ai_strategy_uca_passive_defense = {
     icon = "gfx/interface/icons/ai_strategy_icons/armed_isolationism.dds"
     type = diplomatic
+
+    # CAFM P25 (Z2b): la UCA protege el istmo
+    strategic_region_stance_type_scores = {
+    	stance_protect_region = {
+    		value = 100
+    	}
+    }
 
     # Neutralidad absoluta en guerras externas (México, USA, Europa)
     diplomatic_play_neutrality = { value = 150 }
@@ -1801,6 +1898,44 @@ ai_strategy_uca_authority_management = {
 ai_strategy_uca_overlord_appeasement = {
     icon = "gfx/interface/icons/ai_strategy_icons/protect_region.dds" # CAFM P1: faltaba
     type = diplomatic
+
+    # CAFM P25 (Z2b): la UCA protege el istmo y valora mucho a sus subditos
+    strategic_region_stance_type_scores = {
+    	stance_protect_region = {
+    		value = 100
+    	}
+    }
+    subject_value = {
+    	value = 0
+    	if = {
+    		limit = {
+    			scope:target_country = { is_subject_of = root }
+    		}
+    		add = 500
+    	}
+    }
+    diplomatic_play_support = {
+    	value = 0
+    	if = {
+    		limit = {
+    			scope:country = { is_subject_of = root }
+    		}
+    		add = {
+    			value = 50
+    			desc = "AI_STRATEGY_SUPPORT_CA_OWN_STATE"
+    		}
+    	}
+    	if = {
+    		limit = {
+    			scope:country = { is_ca_culture_country = yes }
+    			scope:enemy_country = { is_ca_culture_country = no }
+    		}
+    		add = {
+    			value = 25
+    			desc = "AI_STRATEGY_SUPPORT_CA_OUTSIDE_INVADER"
+    		}
+    	}
+    }
 
     # Objetivos de la 1.13 hacia sus sujetos
     # Intentará que los estados "cumplan" bajándoles los impuestos federales

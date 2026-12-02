@@ -1,0 +1,166 @@
+﻿############################################################################
+# CAFM P25 (Z2b) - Objetivos regionales de la IA (1.15)
+# La region es sr:region_central_america (la geographic_region_ca_central_america).
+############################################################################
+
+# La UCA protege a sus Estados mientras dura la Federacion. Se cumple al llegar a 1845
+# con al menos 3 de los 5 estados nucleo todavia dentro de la Union.
+ai_regional_objective_ca_hold_federation = {
+	stances = { stance_protect_region }
+
+	possible = {
+		c:UCA ?= this
+		ca_frca_journal_active = yes
+		scope:target_region = { is_in_geographic_region = geographic_region_ca_central_america }
+	}
+
+	complete = {
+		game_date >= 1845.1.1
+		ca_core_states_independent_count <= 2
+	}
+
+	invalid = {
+		OR = {
+			NOT = { ca_frca_journal_active = yes }
+			ca_core_states_independent_count >= 3
+		}
+	}
+
+	country_target = {
+		scope:target_country = { ca_ai_is_member_now = yes }
+	}
+
+	weight = {
+		value = 100
+		if = {
+			limit = { ca_core_states_rebel_count >= 1 }
+			add = 50
+		}
+		if = {
+			limit = { ca_core_states_separated_count >= 1 }
+			add = 50
+		}
+	}
+}
+
+# Reunificar Centroamerica: solo con la Federacion terminada y desde 1850 o con un
+# gobernante unionista (ca_ai_unification_allowed). Se cumple con 3 de las 5 regiones nucleo.
+ai_regional_objective_ca_reunify = {
+	stances = { stance_conquer_region }
+
+	possible = {
+		is_subject = no
+		ca_ai_unification_allowed = yes
+		NOT = { exists = c:GCA }
+		scope:target_region = {
+			is_in_geographic_region = geographic_region_ca_central_america
+			any_scope_state = {
+				ca_ai_is_core_region_state = yes
+				NOT = { owner = root }
+			}
+		}
+	}
+
+	complete = {
+		ca_ai_core_states_held >= 3
+	}
+
+	invalid = {
+		OR = {
+			exists = c:GCA
+			is_subject = yes
+		}
+	}
+
+	state_target = {
+		scope:target_state = {
+			ca_ai_is_core_region_state = yes
+			NOT = { owner = root }
+		}
+	}
+
+	weight = {
+		value = 60
+		if = {
+			limit = { ca_ai_unionist_ruler = yes }
+			add = 40
+		}
+	}
+}
+
+# Guatemala quiere recuperar el Soconusco si Mexico lo tiene.
+ai_regional_objective_ca_reclaim_soconusco = {
+	stances = { stance_conquer_region }
+
+	possible = {
+		c:GUA ?= this
+		is_subject = no
+		exists = c:MEX
+		scope:target_region = {
+			any_scope_state = {
+				state_region = s:STATE_CHIAPAS
+				owner = { c:MEX ?= this }
+			}
+		}
+	}
+
+	complete = {
+		scope:target_region = {
+			any_scope_state = {
+				state_region = s:STATE_CHIAPAS
+				owner = root
+			}
+		}
+	}
+
+	invalid = {
+		OR = {
+			is_subject = yes
+			NOT = { exists = c:MEX }
+		}
+	}
+
+	state_target = {
+		scope:target_state = {
+			state_region = s:STATE_CHIAPAS
+			owner = { c:MEX ?= this }
+		}
+	}
+
+	weight = {
+		value = 80
+	}
+}
+
+# Mexico quiere contener a la Federacion y recoger el Soconusco si esta en manos centroamericanas.
+ai_regional_objective_ca_contain_federation = {
+	stances = { stance_conquer_region }
+
+	possible = {
+		c:MEX ?= this
+		is_subject = no
+		scope:target_region = {
+			any_scope_state = { ca_ai_chiapas_state_in_ca_hands = yes }
+		}
+	}
+
+	complete = {
+		scope:target_region = {
+			NOT = {
+				any_scope_state = { ca_ai_chiapas_state_in_ca_hands = yes }
+			}
+		}
+	}
+
+	invalid = {
+		is_subject = yes
+	}
+
+	state_target = {
+		scope:target_state = { ca_ai_chiapas_state_in_ca_hands = yes }
+	}
+
+	weight = {
+		value = 80
+	}
+}
