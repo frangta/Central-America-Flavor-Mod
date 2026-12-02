@@ -1,0 +1,33 @@
+﻿############################################################################
+# CAFM P27 - Ruta centralista de los Estados. Scope: pais del Estado.
+############################################################################
+
+# Ideologia centralista de los IG por la via del diario (respuesta 6): con
+# ca_centralist_influence >= 2 los terratenientes, la Iglesia y el ejercito del Estado la ganan;
+# la pierden si baja a 0. Se llama desde el pulso mensual de je_ca_state_role_in_federation.
+ca_stc_ig_update = {
+	if = {
+		limit = {
+			has_variable = ca_centralist_influence
+			var:ca_centralist_influence >= 2
+			NOT = { has_variable = ca_stc_ig_centralist }
+		}
+		set_variable = ca_stc_ig_centralist
+		ig:ig_landowners ?= { add_ideology = ideology_central_american_reactionary_2 }
+		ig:ig_devout ?= { add_ideology = ideology_central_american_reactionary_2 }
+		ig:ig_armed_forces ?= { add_ideology = ideology_central_american_reactionary_2 }
+	}
+	else_if = {
+		limit = {
+			has_variable = ca_stc_ig_centralist
+			OR = {
+				NOT = { has_variable = ca_centralist_influence }
+				var:ca_centralist_influence <= 0
+			}
+		}
+		remove_variable = ca_stc_ig_centralist
+		ig:ig_landowners ?= { remove_ideology = ideology_central_american_reactionary_2 }
+		ig:ig_devout ?= { remove_ideology = ideology_central_american_reactionary_2 }
+		ig:ig_armed_forces ?= { remove_ideology = ideology_central_american_reactionary_2 }
+	}
+}

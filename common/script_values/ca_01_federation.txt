@@ -154,7 +154,7 @@ ca_frca_monthly_change = {
 
 	# --- Lobby profederalista (peso de sus grupos >= 25 %) ---
 	if = {
-		limit = { ca_frca_pro_federal_lobby_clout >= ca_frca_monthly_lobby_clout }
+		limit = { ca_frca_pro_federal_lobby_states >= ca_frca_monthly_lobby_states }
 		add = { value = ca_frca_monthly_lobby desc = "CA_FRCA_LOBBY" }
 	}
 
@@ -199,7 +199,20 @@ ca_frca_monthly_change = {
 	}
 }
 
-# Peso (clout) de los grupos de interes del lobby profederalista. Scope: pais.
+# P23: el lobby profederalista vive en los subditos de la UCA (sus IG lo forman), no en la UCA.
+# Numero de subditos de la UCA donde ese lobby pesa >= ca_frca_monthly_lobby_clout. Scope: UCA.
+ca_frca_pro_federal_lobby_states = {
+	value = 0
+	every_country = {
+		limit = {
+			is_subject_of = c:UCA
+			ca_frca_pro_federal_lobby_clout >= ca_frca_monthly_lobby_clout
+		}
+		add = 1
+	}
+}
+
+# Peso (clout) de los grupos de interes del lobby profederalista. Scope: el pais subdito.
 ca_frca_pro_federal_lobby_clout = {
 	value = 0
 	every_interest_group = {

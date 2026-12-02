@@ -1,0 +1,23 @@
+﻿############################################################################
+# CAFM P27 - Cambia el mapa del diario entre "por lealtad" y "por bando".
+# Variable ca_jemap_mode en la UCA. Pestana Estados.
+############################################################################
+ca_button_map_mode = {
+	name = "ca_button_map_mode"
+	desc = "ca_button_map_mode_desc"
+	visible = {
+		is_ai = no
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = { always = yes }
+	effect = {
+		if = {
+			limit = { has_variable = ca_jemap_mode }
+			remove_variable = ca_jemap_mode
+		}
+		else = {
+			set_variable = ca_jemap_mode
+		}
+	}
+	ai_chance = { value = 0 }
+}

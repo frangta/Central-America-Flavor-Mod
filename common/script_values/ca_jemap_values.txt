@@ -14,3 +14,128 @@ ca_jemap_isthmus_unrest = {
 	}
 	max = 1
 }
+
+############################################################################
+# CAFM P25 (Z3) - Mapa del diario de la Federacion. Scope: estado.
+# Gris = fuera de la Federacion; rojo = el estado esta separado o rebelde. Mide la
+# lealtad de frca_loyalty_<estado> (0 separado, 1 rebelde, 2 vacilante, 3 leal).
+############################################################################
+ca_jemap_federation_disloyalty = {
+	value = 0
+	# P27: modo "por bando" (variable ca_jemap_mode en la UCA): la aguja de cada Estado,
+	# del centralismo (-50, gris) al separatismo (+50, rojo)
+	if = {
+		limit = {
+			exists = c:UCA
+			c:UCA ?= { has_variable = ca_jemap_mode }
+			owner ?= { has_journal_entry = je_ca_state_role_in_federation }
+		}
+		value = owner.ca_role_spectrum_value
+		divide = 100
+		add = 0.5
+		min = 0.05
+		max = 1
+	}
+	if = {
+		limit = {
+			exists = c:UCA
+			NOT = { c:UCA ?= { has_variable = ca_jemap_mode } }
+		}
+		if = {
+			limit = { state_region = s:STATE_GUATEMALA c:UCA = { has_variable = frca_loyalty_gua var:frca_loyalty_gua = 3 } }
+			value = 0.15
+		}
+		if = {
+			limit = { state_region = s:STATE_GUATEMALA c:UCA = { has_variable = frca_loyalty_gua var:frca_loyalty_gua = 2 } }
+			value = 0.45
+		}
+		if = {
+			limit = { state_region = s:STATE_GUATEMALA c:UCA = { has_variable = frca_loyalty_gua var:frca_loyalty_gua = 1 } }
+			value = 0.75
+		}
+		if = {
+			limit = { state_region = s:STATE_GUATEMALA c:UCA = { has_variable = frca_loyalty_gua var:frca_loyalty_gua = 0 } }
+			value = 1
+		}
+		if = {
+			limit = { state_region = s:STATE_SAN_SALVADOR c:UCA = { has_variable = frca_loyalty_els var:frca_loyalty_els = 3 } }
+			value = 0.15
+		}
+		if = {
+			limit = { state_region = s:STATE_SAN_SALVADOR c:UCA = { has_variable = frca_loyalty_els var:frca_loyalty_els = 2 } }
+			value = 0.45
+		}
+		if = {
+			limit = { state_region = s:STATE_SAN_SALVADOR c:UCA = { has_variable = frca_loyalty_els var:frca_loyalty_els = 1 } }
+			value = 0.75
+		}
+		if = {
+			limit = { state_region = s:STATE_SAN_SALVADOR c:UCA = { has_variable = frca_loyalty_els var:frca_loyalty_els = 0 } }
+			value = 1
+		}
+		if = {
+			limit = { state_region = s:STATE_HONDURAS c:UCA = { has_variable = frca_loyalty_hon var:frca_loyalty_hon = 3 } }
+			value = 0.15
+		}
+		if = {
+			limit = { state_region = s:STATE_HONDURAS c:UCA = { has_variable = frca_loyalty_hon var:frca_loyalty_hon = 2 } }
+			value = 0.45
+		}
+		if = {
+			limit = { state_region = s:STATE_HONDURAS c:UCA = { has_variable = frca_loyalty_hon var:frca_loyalty_hon = 1 } }
+			value = 0.75
+		}
+		if = {
+			limit = { state_region = s:STATE_HONDURAS c:UCA = { has_variable = frca_loyalty_hon var:frca_loyalty_hon = 0 } }
+			value = 1
+		}
+		if = {
+			limit = { state_region = s:STATE_NICARAGUA c:UCA = { has_variable = frca_loyalty_nic var:frca_loyalty_nic = 3 } }
+			value = 0.15
+		}
+		if = {
+			limit = { state_region = s:STATE_NICARAGUA c:UCA = { has_variable = frca_loyalty_nic var:frca_loyalty_nic = 2 } }
+			value = 0.45
+		}
+		if = {
+			limit = { state_region = s:STATE_NICARAGUA c:UCA = { has_variable = frca_loyalty_nic var:frca_loyalty_nic = 1 } }
+			value = 0.75
+		}
+		if = {
+			limit = { state_region = s:STATE_NICARAGUA c:UCA = { has_variable = frca_loyalty_nic var:frca_loyalty_nic = 0 } }
+			value = 1
+		}
+		if = {
+			limit = { state_region = s:STATE_COSTA_RICA c:UCA = { has_variable = frca_loyalty_cos var:frca_loyalty_cos = 3 } }
+			value = 0.15
+		}
+		if = {
+			limit = { state_region = s:STATE_COSTA_RICA c:UCA = { has_variable = frca_loyalty_cos var:frca_loyalty_cos = 2 } }
+			value = 0.45
+		}
+		if = {
+			limit = { state_region = s:STATE_COSTA_RICA c:UCA = { has_variable = frca_loyalty_cos var:frca_loyalty_cos = 1 } }
+			value = 0.75
+		}
+		if = {
+			limit = { state_region = s:STATE_COSTA_RICA c:UCA = { has_variable = frca_loyalty_cos var:frca_loyalty_cos = 0 } }
+			value = 1
+		}
+		if = {
+			limit = { state_region = s:STATE_CHIAPAS c:UCA = { has_variable = frca_loyalty_cip var:frca_loyalty_cip = 3 } }
+			value = 0.15
+		}
+		if = {
+			limit = { state_region = s:STATE_CHIAPAS c:UCA = { has_variable = frca_loyalty_cip var:frca_loyalty_cip = 2 } }
+			value = 0.45
+		}
+		if = {
+			limit = { state_region = s:STATE_CHIAPAS c:UCA = { has_variable = frca_loyalty_cip var:frca_loyalty_cip = 1 } }
+			value = 0.75
+		}
+		if = {
+			limit = { state_region = s:STATE_CHIAPAS c:UCA = { has_variable = frca_loyalty_cip var:frca_loyalty_cip = 0 } }
+			value = 1
+		}
+	}
+}

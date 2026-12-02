@@ -39,6 +39,7 @@ ca_frca_action_negotiate = {
 	ca_frca_loyalty_up = { TAG = $TAG$ }
 	ca_frca_bar_minor_down = yes
 	set_variable = { name = frca_negotiate_cd_$TAG$ days = 365 }
+	cafm_catalyst_state_$TAG$ = { TYPE = catalyst_ca_autonomy_respected } # P23
 }
 
 # Intendente militar (centralista): lealtad +1 inmediata; mas turmoil que la campana;
@@ -54,15 +55,19 @@ ca_frca_action_intendant = {
 		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
 	}
 	set_variable = { name = frca_intendant_cd_$TAG$ days = 180 }
+	cafm_catalyst_state_$TAG$ = { TYPE = catalyst_ca_federal_decree_imposed } # P23
 	ca_cen_unity_add = { VALUE = ca_cen_unity_intendant } # ruta centralista (18 nov 2026)
+	ca_cen_state_event = { TAG = $TAG$ ID = cafm_cen_state.1 } # P26
 }
 
 # Estado de sitio (centralista): la lealtad no baja durante 12 meses; barra -10; -legitimidad.
 ca_frca_action_siege = {
 	set_variable = { name = frca_loyalty_lock_$TAG$ days = 365 }
 	ca_cen_unity_add = { VALUE = ca_cen_unity_siege } # ruta centralista (18 nov 2026): en vez de la barra -10
+	ca_cen_state_event = { TAG = $TAG$ ID = cafm_cen_state.2 } # P26
 	add_modifier = { name = ca_state_of_siege months = 12 }
 	set_variable = { name = frca_siege_cd_$TAG$ days = 365 }
+	cafm_catalyst_state_$TAG$ = { TYPE = catalyst_ca_federal_decree_imposed } # P23
 }
 
 # Cooptar a un caudillo (centralista, fases II-IV): frente de caudillos -1; lealtad +1; dinero;
@@ -74,7 +79,9 @@ ca_frca_action_coopt = {
 	ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 	ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 	set_variable = { name = frca_coopt_cd_$TAG$ days = 365 }
+	cafm_catalyst_state_$TAG$ = { TYPE = catalyst_ca_federal_decree_imposed } # P23
 	ca_cen_unity_add = { VALUE = ca_cen_unity_coopt } # ruta centralista (18 nov 2026)
+	ca_cen_state_event = { TAG = $TAG$ ID = cafm_cen_state.3 } # P26
 }
 
 # IA en modo dinamico: usa la campana federal en el estado con la lealtad mas baja

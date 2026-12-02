@@ -1,0 +1,13 @@
+﻿############################################################################
+# CAFM P25 (Z2b) - Valores para la IA regional
+############################################################################
+
+# Scope: pais. Cuantas de las 5 regiones nucleo tiene (al menos un estado propio).
+ca_ai_core_states_held = {
+	value = 0
+	if = { limit = { any_scope_state = { state_region = s:STATE_GUATEMALA } } add = 1 }
+	if = { limit = { any_scope_state = { state_region = s:STATE_SAN_SALVADOR } } add = 1 }
+	if = { limit = { any_scope_state = { state_region = s:STATE_HONDURAS } } add = 1 }
+	if = { limit = { any_scope_state = { state_region = s:STATE_NICARAGUA } } add = 1 }
+	if = { limit = { any_scope_state = { state_region = s:STATE_COSTA_RICA } } add = 1 }
+}

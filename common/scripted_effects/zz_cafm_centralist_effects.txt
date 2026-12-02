@@ -40,6 +40,8 @@ ca_cen_ig_config_start = {
 		remove_ideology = ideology_central_american_reactionary_2
 		add_ideology = ideology_central_american_federal
 	}
+	# P23: la Iglesia es la aliada del regimen centralista: cuenta para el poder centralista
+	ig:ig_devout ?= { add_ideology = ideology_central_american_reactionary_2 }
 	set_variable = { name = ca_cen_sep_pressure value = 0 }
 }
 
@@ -60,6 +62,7 @@ ca_cen_army_convert = {
 ca_cen_dissolve_congress_core = {
 	set_variable = frca_congress_dissolved
 	set_variable = frca_decree_event_fired # .79 ya no sale
+	ca_catalyst_decree_all = yes # P23: lobbies de los estados
 	if = {
 		limit = { has_modifier = ca_federal_paralysis }
 		remove_modifier = ca_federal_paralysis

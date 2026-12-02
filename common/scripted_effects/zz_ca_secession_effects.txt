@@ -208,6 +208,11 @@ ca_role_add_journal = {
 			set_variable = { name = ca_centralist_influence value = 0 }
 		}
 		add_journal_entry = { type = je_ca_state_role_in_federation }
+		# P27: la IA elige su ruta (50 historica, 15 centralista, 15 separatista, 20 federal)
+		if = {
+			limit = { is_ai = yes NOT = { has_variable = ca_stc_route_rolled } }
+			trigger_event = { id = cafm_stc.20 days = 1 }
+		}
 	}
 }
 

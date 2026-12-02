@@ -134,6 +134,11 @@ ca_bloc_power_centralist = {
 		limit = { has_variable = ca_cen_propaganda_active }
 		add = ca_cen_propaganda_power
 	}
+	# CAFM fix dic 2026: la reorganizacion fallida (cafm_cen.20) resta poder un ano
+	if = {
+		limit = { has_variable = ca_cen_reorg_power_malus }
+		subtract = var:ca_cen_reorg_power_malus
+	}
 	if = {
 		limit = { has_variable = ca_bloc_malus_centralist }
 		subtract = ca_bloc_struggle_malus

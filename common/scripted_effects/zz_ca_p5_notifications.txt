@@ -12,7 +12,7 @@ ca_notif_loyalty_check = {
 				var:frca_loyalty_$TAG$ < var:ca_last_loyalty_$TAG$
 				var:frca_loyalty_$TAG$ = 1
 			}
-			post_notification = ca_notif_state_rebel
+			post_notification = ca_notif_state_rebel_$TAG$ # CAFM fix dic 2026: un aviso por Estado, con su nombre
 		}
 		else_if = {
 			limit = {
@@ -20,7 +20,7 @@ ca_notif_loyalty_check = {
 				var:frca_loyalty_$TAG$ < var:ca_last_loyalty_$TAG$
 				var:frca_loyalty_$TAG$ <= 0
 			}
-			post_notification = ca_notif_state_separated
+			post_notification = ca_notif_state_separated_$TAG$ # CAFM fix dic 2026
 		}
 		set_variable = { name = ca_last_loyalty_$TAG$ value = var:frca_loyalty_$TAG$ }
 	}

@@ -190,3 +190,88 @@ cafm_catalyst_unionist_congress_failed = {
 		cafm_catalyst_fire = { TYPE = catalyst_ca_unionist_congress_failed TARGET = scope:cafm_union_convener }
 	}
 }
+
+
+# =====================================================================
+# P23 (1 dic 2026): catalizadores desde los botones. Scope: UCA.
+# cafm_catalyst_state_<tag> = { TYPE = ... } dispara el catalizador en ese estado si es su subdito.
+# =====================================================================
+cafm_catalyst_state_gua = {
+	if = {
+		limit = {
+			exists = c:GUA
+			c:GUA = { is_subject_of = c:UCA }
+		}
+		c:GUA = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+cafm_catalyst_state_els = {
+	if = {
+		limit = {
+			exists = c:ELS
+			c:ELS = { is_subject_of = c:UCA }
+		}
+		c:ELS = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+cafm_catalyst_state_hon = {
+	if = {
+		limit = {
+			exists = c:HON
+			c:HON = { is_subject_of = c:UCA }
+		}
+		c:HON = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+cafm_catalyst_state_nic = {
+	if = {
+		limit = {
+			exists = c:NIC
+			c:NIC = { is_subject_of = c:UCA }
+		}
+		c:NIC = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+cafm_catalyst_state_cos = {
+	if = {
+		limit = {
+			exists = c:COS
+			c:COS = { is_subject_of = c:UCA }
+		}
+		c:COS = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+cafm_catalyst_state_alt = {
+	if = {
+		limit = {
+			exists = c:ALT
+			c:ALT = { is_subject_of = c:UCA }
+		}
+		c:ALT = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+cafm_catalyst_state_cip = {
+	if = {
+		limit = {
+			exists = c:CIP
+			c:CIP = { is_subject_of = c:UCA }
+		}
+		c:CIP = { cafm_catalyst_fire = { TYPE = $TYPE$ TARGET = c:UCA } }
+	}
+}
+
+# Disciplina impuesta a todos los subditos (Disolver el Congreso).
+ca_catalyst_decree_all = {
+	every_country = {
+		limit = { is_subject_of = c:UCA }
+		cafm_catalyst_fire = { TYPE = catalyst_ca_federal_decree_imposed TARGET = c:UCA }
+	}
+}
+
+# Autonomia respetada en todos los subditos (Comisionados de conciliacion).
+ca_catalyst_autonomy_all = {
+	every_country = {
+		limit = { is_subject_of = c:UCA }
+		cafm_catalyst_fire = { TYPE = catalyst_ca_autonomy_respected TARGET = c:UCA }
+	}
+}

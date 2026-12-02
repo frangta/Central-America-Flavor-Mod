@@ -1,0 +1,135 @@
+﻿############################################################################
+# CAFM P26 - Intervencion centralista, reanexion federal (panel) y eventos de los 3 botones por Estado
+# Scope: UCA.
+############################################################################
+
+# Guerra de reanexion de la ruta federal (la misma logica que los botones del diario federal).
+# Uso: ca_frca_reannex_state = { TAG = gua CTAG = GUA STATE = STATE_GUATEMALA }
+ca_frca_reannex_state = {
+	set_variable = { name = frca_reannex_cd_$TAG$ days = 365 }
+	if = {
+		limit = { c:$CTAG$ = { is_subject_of = c:UCA } }
+		create_diplomatic_play = {
+			name = ca_reannexation_play
+			type = dp_annex_subject
+			target_country = c:$CTAG$
+		}
+	}
+	else = {
+		s:$STATE$ ?= { add_claim = c:UCA }
+		create_diplomatic_play = {
+			name = ca_reannexation_play
+			type = dp_annex_war
+			target_country = c:$CTAG$
+			escalation = 50
+		}
+	}
+}
+
+# Intervencion centralista: cuesta dinero, suma unidad y empuja a los separatistas.
+# Uso: ca_cen_intervene = { TAG = gua CTAG = GUA STATE = STATE_GUATEMALA }
+ca_cen_intervene = {
+	set_variable = { name = frca_cen_reannex_cd_$TAG$ days = 365 }
+	add_treasury = { value = ca_money_medium multiply = -1 }
+	ca_cen_unity_add = { VALUE = ca_cen_unity_intervention }
+	if = {
+		limit = {
+			has_variable = ca_cen_sep_pressure
+			NOT = { has_variable = ca_separatists_emerged }
+		}
+		change_variable = { name = ca_cen_sep_pressure add = ca_cen_sep_intervention }
+	}
+	cafm_catalyst_state_$TAG$ = { TYPE = catalyst_ca_federal_decree_imposed }
+	if = {
+		limit = { c:$CTAG$ = { is_subject_of = c:UCA } }
+		create_diplomatic_play = {
+			name = ca_reannexation_play
+			type = dp_annex_subject
+			target_country = c:$CTAG$
+		}
+	}
+	else = {
+		s:$STATE$ ?= { add_claim = c:UCA }
+		create_diplomatic_play = {
+			name = ca_reannexation_play
+			type = dp_annex_war
+			target_country = c:$CTAG$
+			escalation = 75
+		}
+	}
+}
+
+# Los 3 botones centralistas por Estado (intendente, estado de sitio, cooptar) lanzan un evento
+# para el jugador. El Estado viaja en scope:ca_cen_state_scope (su pais, o la UCA si es una provincia).
+# Uso: ca_cen_state_event = { TAG = gua ID = cafm_cen_state.1 }
+ca_cen_state_event = {
+	if = {
+		limit = { is_ai = no }
+		ca_cen_state_scope_$TAG$ = yes
+		trigger_event = { id = $ID$ }
+	}
+}
+
+ca_cen_state_scope_gua = {
+	if = {
+		limit = { exists = c:GUA }
+		c:GUA = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}
+ca_cen_state_scope_els = {
+	if = {
+		limit = { exists = c:ELS }
+		c:ELS = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}
+ca_cen_state_scope_hon = {
+	if = {
+		limit = { exists = c:HON }
+		c:HON = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}
+ca_cen_state_scope_nic = {
+	if = {
+		limit = { exists = c:NIC }
+		c:NIC = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}
+ca_cen_state_scope_cos = {
+	if = {
+		limit = { exists = c:COS }
+		c:COS = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}
+ca_cen_state_scope_alt = {
+	if = {
+		limit = { exists = c:ALT }
+		c:ALT = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}
+ca_cen_state_scope_cip = {
+	if = {
+		limit = { exists = c:CIP }
+		c:CIP = { save_scope_as = ca_cen_state_scope }
+	}
+	else = {
+		save_scope_as = ca_cen_state_scope
+	}
+}

@@ -1,4 +1,4 @@
-﻿############################################################################
+############################################################################
 # CAFM - Ruta centralista de la UCA (18 nov 2026). Botones del diario
 # je_ca_centralist_republic. Sustituyen a los 8 botones centralistas de
 # ca_flavor_buttons.txt (que ya no estan en ningun diario).
@@ -26,8 +26,35 @@ ca_cen_button_reorganize = {
 	effect = {
 		set_variable = { name = ca_cen_reorganize_cd days = 180 }
 		add_treasury = { value = ca_money_small multiply = -1 }
-		ca_cen_army_add = { VALUE = ca_cen_army_reorganize }
-		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 12 } }
+		# CAFM fix dic 2026: el resultado sale de una lista al azar con 6 eventos
+		# (cafm_cen.20-.25). Pesos: 15/20/20/15/15/15 (+10 segun la situacion).
+		custom_tooltip = ca_cen_button_reorganize_result_tt
+		hidden_effect = {
+			random_list = {
+				15 = { # 1. fracaso: pierde poder centralista
+					modifier = { if = { limit = { ca_cen_morazan_leads_army = yes } add = 10 } }
+					trigger_event = { id = cafm_cen.20 popup = yes }
+				}
+				20 = { # 2. funciona al 25 %
+					trigger_event = { id = cafm_cen.21 popup = yes }
+				}
+				20 = { # 3. funciona al 50 % + agitador
+					trigger_event = { id = cafm_cen.22 popup = yes }
+				}
+				15 = { # 4. funciona al 75 % + agitador + movimiento
+					modifier = { if = { limit = { ig:ig_armed_forces ?= { is_powerful = yes } } add = 10 } }
+					trigger_event = { id = cafm_cen.23 popup = yes }
+				}
+				15 = { # 5. funciona al 100 %
+					modifier = { if = { limit = { ca_cen_unitarian_generals >= 1 } add = 10 } }
+					trigger_event = { id = cafm_cen.24 popup = yes }
+				}
+				15 = { # 6. fracaso: sube el separatismo
+					modifier = { if = { limit = { has_variable = ca_separatists_emerged } add = 10 } }
+					trigger_event = { id = cafm_cen.25 popup = yes }
+				}
+			}
+		}
 	}
 	ai_chance = { value = 0 }
 }
@@ -195,17 +222,27 @@ ca_cen_button_capital_guatemala = {
 		ca_frca_route_centralist = yes
 		NOT = { ca_frca_phase_ge = { VALUE = 4 } }
 		NOT = { has_variable = frca_capital_guatemala }
+		NOT = { has_variable = ca_cen_capital_pending }
 		ca_uca_button_tab = { TAB = gov }
 	}
+	# CAFM fix dic 2026: antes bastaba con tener Guatemala. Ahora exige el
+	# ejercito centralista, apartar a Morazan, Guatemala leal o vacilante y
+	# dinero; el traslado se decide en el evento cafm_cen.26.
 	possible = {
+		custom_tooltip = { text = ca_button_cooldown_tt NOT = { has_variable = ca_cen_capital_cd } }
 		exists = s:STATE_GUATEMALA.region_state:UCA
+		custom_tooltip = { text = ca_cen_army_won_tt has_variable = ca_cen_army_converted }
+		custom_tooltip = { text = ca_cen_morazan_removed_tt has_variable = frca_morazan_removed }
+		custom_tooltip = { text = ca_cen_capital_gua_loyal_tt ca_frca_loyalty_ge = { TAG = gua VALUE = 2 } }
+		ca_mm_can_pay = { VALUE = ca_money_medium }
 	}
 	effect = {
-		set_variable = frca_capital_guatemala
-		set_capital = STATE_GUATEMALA
-		ca_frca_loyalty_up = { TAG = gua }
-		ca_frca_loyalty_down = { TAG = els }
-		ca_cen_unity_add = { VALUE = ca_cen_unity_capital }
+		set_variable = ca_cen_capital_pending
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		custom_tooltip = ca_cen_button_capital_event_tt
+		hidden_effect = {
+			trigger_event = { id = cafm_cen.26 popup = yes }
+		}
 	}
 	ai_chance = { value = 0 }
 }
@@ -218,8 +255,10 @@ ca_cen_button_concordat = {
 		NOT = { has_variable = frca_concordat }
 		ca_uca_button_tab = { TAB = gov }
 	}
+	# CAFM fix dic 2026: antes sin requisitos. Con Morazan en el poder no hay concordato.
 	possible = {
-		always = yes
+		custom_tooltip = { text = ca_cen_morazan_removed_tt has_variable = frca_morazan_removed }
+		ig:ig_devout ?= { is_marginal = no }
 	}
 	effect = {
 		set_variable = frca_concordat
@@ -244,8 +283,9 @@ ca_cen_button_repeal_livingston = {
 		has_modifier = uca_new_penal_code
 		ca_uca_button_tab = { TAB = gov }
 	}
+	# CAFM fix dic 2026: antes sin requisitos. Derogarlos exige apartar antes a Morazan.
 	possible = {
-		always = yes
+		custom_tooltip = { text = ca_cen_morazan_removed_tt has_variable = frca_morazan_removed }
 	}
 	effect = {
 		set_variable = frca_livingston_repealed
@@ -376,6 +416,108 @@ ca_cen_button_standing_army = {
 			limit = { is_subject_of = c:UCA }
 			ca_state_loyalty_down = yes
 		}
+	}
+	ai_chance = { value = 0 }
+}
+
+# ===========================================================================
+# P26 - Las 6 intervenciones, version centralista (pestana Estados).
+# Sustituyen a los je_*_intervention_central_america_button federales en este diario.
+# Exigen el ejercito centralista y dinero; suman unidad y empujan a los separatistas.
+# ===========================================================================
+
+ca_cen_button_intervene_gua = {
+	name = "ca_cen_intervene_gua"
+	desc = "ca_cen_intervene_gua_desc"
+	visible = {
+		ca_cen_intervene_visible = { TAG = gua CTAG = GUA }
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = {
+		ca_cen_intervene_possible = { TAG = gua CTAG = GUA }
+	}
+	effect = {
+		ca_cen_intervene = { TAG = gua CTAG = GUA STATE = STATE_GUATEMALA }
+	}
+	ai_chance = { value = 0 }
+}
+
+ca_cen_button_intervene_els = {
+	name = "ca_cen_intervene_els"
+	desc = "ca_cen_intervene_els_desc"
+	visible = {
+		ca_cen_intervene_visible = { TAG = els CTAG = ELS }
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = {
+		ca_cen_intervene_possible = { TAG = els CTAG = ELS }
+	}
+	effect = {
+		ca_cen_intervene = { TAG = els CTAG = ELS STATE = STATE_SAN_SALVADOR }
+	}
+	ai_chance = { value = 0 }
+}
+
+ca_cen_button_intervene_hon = {
+	name = "ca_cen_intervene_hon"
+	desc = "ca_cen_intervene_hon_desc"
+	visible = {
+		ca_cen_intervene_visible = { TAG = hon CTAG = HON }
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = {
+		ca_cen_intervene_possible = { TAG = hon CTAG = HON }
+	}
+	effect = {
+		ca_cen_intervene = { TAG = hon CTAG = HON STATE = STATE_HONDURAS }
+	}
+	ai_chance = { value = 0 }
+}
+
+ca_cen_button_intervene_nic = {
+	name = "ca_cen_intervene_nic"
+	desc = "ca_cen_intervene_nic_desc"
+	visible = {
+		ca_cen_intervene_visible = { TAG = nic CTAG = NIC }
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = {
+		ca_cen_intervene_possible = { TAG = nic CTAG = NIC }
+	}
+	effect = {
+		ca_cen_intervene = { TAG = nic CTAG = NIC STATE = STATE_NICARAGUA }
+	}
+	ai_chance = { value = 0 }
+}
+
+ca_cen_button_intervene_cos = {
+	name = "ca_cen_intervene_cos"
+	desc = "ca_cen_intervene_cos_desc"
+	visible = {
+		ca_cen_intervene_visible = { TAG = cos CTAG = COS }
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = {
+		ca_cen_intervene_possible = { TAG = cos CTAG = COS }
+	}
+	effect = {
+		ca_cen_intervene = { TAG = cos CTAG = COS STATE = STATE_COSTA_RICA }
+	}
+	ai_chance = { value = 0 }
+}
+
+ca_cen_button_intervene_alt = {
+	name = "ca_cen_intervene_alt"
+	desc = "ca_cen_intervene_alt_desc"
+	visible = {
+		ca_cen_intervene_visible = { TAG = alt CTAG = ALT }
+		ca_uca_button_tab = { TAB = states }
+	}
+	possible = {
+		ca_cen_intervene_possible = { TAG = alt CTAG = ALT }
+	}
+	effect = {
+		ca_cen_intervene = { TAG = alt CTAG = ALT STATE = STATE_GUATEMALA }
 	}
 	ai_chance = { value = 0 }
 }
