@@ -1,7 +1,7 @@
 ﻿l_english:
  # CAFM: textos de los paquetes de arreglos (P1, P2...)
- CA_MM_COHESION_COUNTER:0 "Federal Cohesion: #bold [GetPlayer.MakeScope.Var('ca_federal_cohesion').GetValue|0]#! / 100   (#bold [GetPlayer.MakeScope.ScriptValue('ca_cohesion_monthly_change')|+1]#! per month)"
- CA_MM_COHESION_TT:0 "#bold Federal Cohesion#! measures how well the States work together on the federal path.\n\n#bold 75+#!: the army swears the Constitution.\n#bold 50-74#!: stable.\n#bold 25-49#!: fragile; a unionist group may split.\n#bold Below 25#!: crisis; the caudillos grow stronger.\n\nFederal actions on the map spend Cohesion. Monthly change: #bold [GetPlayer.MakeScope.ScriptValue('ca_cohesion_monthly_change')|+1]#!"
+ CA_MM_COHESION_COUNTER:0 "[Concept('concept_ca_federal_cohesion','Federal Cohesion')]: #bold [GetPlayer.MakeScope.Var('ca_federal_cohesion').GetValue|0]#! / 100   (#bold [GetPlayer.MakeScope.ScriptValue('ca_cohesion_monthly_change')|+1]#! per month)"
+ CA_MM_COHESION_TT:0 "#bold [Concept('concept_ca_federal_cohesion','Federal Cohesion')]#! measures how well the States work together on the federal path.\n\n#bold 75+#!: the army swears the Constitution.\n#bold 50-74#!: stable.\n#bold 25-49#!: fragile; a unionist group may split.\n#bold Below 25#!: crisis; the caudillos grow stronger.\n\nFederal actions on the map spend Cohesion. Monthly change: #bold [GetPlayer.MakeScope.ScriptValue('ca_cohesion_monthly_change')|+1]#!"
  CA_MM_PANEL_HINT_SHORT:0 "Click a State on the map to open its window."
  CA_MM_CLOSE_TT:0 "Close"
  ca_mm_member_tt:0 "The State is still a member of the Federation (loyalty 1 or more)"
@@ -10,9 +10,9 @@
  ca_mm_loyalty_locked_tt:0 "The State is not already under a #bold state of siege#!."
  STATE_VALUE_UNIFY_CENTRAL_AMERICA:0 "Part of the Central American homeland"
  # CAFM P2: cohesion federal (punto 10)
- ca_cohesion_enough_tt:0 "There is enough #bold Federal Cohesion#! (Federal campaign: 10 · Negotiate autonomy: 5)"
- ca_cohesion_spend_tt:0 "#bold Federal Cohesion#! decreases"
- ca_cohesion_start_tt:0 "#bold Federal Cohesion#! starts at #bold 40#! / 100. It measures how well the States work together and is spent on federal actions."
+ ca_cohesion_enough_tt:0 "There is enough #bold [Concept('concept_ca_federal_cohesion','Federal Cohesion')]#! (Federal campaign: 10 · Negotiate autonomy: 5)"
+ ca_cohesion_spend_tt:0 "#bold [Concept('concept_ca_federal_cohesion','Federal Cohesion')]#! decreases"
+ ca_cohesion_start_tt:0 "#bold [Concept('concept_ca_federal_cohesion','Federal Cohesion')]#! starts at #bold 40#! / 100. It measures how well the States work together and is spent on federal actions."
  ca_cohesion_army_oath:0 "The Army Swears by the Constitution"
  ca_cohesion_army_oath_desc:0 "With the States working together, the officers see the Federation as the nation they serve."
  ca_cohesion_prosperity:0 "A United Federation"
