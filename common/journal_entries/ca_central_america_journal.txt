@@ -1,4 +1,4 @@
-﻿############################################################################
+############################################################################
 # CAFM F3 - La caida de la Federacion (je_historic_central_america_falls_apart)
 # Diseno: CAFM_JE_CAIDA_FEDERACION.md (v3.4) y CAFM_EVENTOS_REDEFINIDOS.md
 #
@@ -27,6 +27,24 @@ je_historic_central_america_falls_apart = {
 
 	should_be_pinned_by_default_involved = yes
 	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	# P25 (Z3): mapa del diario: lealtad de los estados de la Federacion (gris = leal o fuera)
+	map_color = {
+		lerp = {
+			min_color = "grey"
+			max_color = "red"
+			factor = ca_jemap_federation_disloyalty
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = { ca_jemap_federation_disloyalty > 0 }
+			custom_tooltip_no_bullet = CA_JEMAP_FED_TT
+		}
+		else = {
+			custom_tooltip_no_bullet = CA_JEMAP_FED_OUT_TT
+		}
+	}
 
 	is_shown_in_lobby = {
 		c:UCA ?= THIS
@@ -84,6 +102,7 @@ je_historic_central_america_falls_apart = {
 	# Ruta centralista (18 nov 2026): sus botones pasan a je_ca_centralist_republic
 	# (zz_cafm_centralist_journal.txt); este diario ya no se abre en esa ruta.
 	scripted_button = ca_request_intervention_button # F7: peticiones de intervencion de los estados
+	scripted_button = ca_button_map_mode # P27: mapa por lealtad / por bando
 	# Entrega 2 UCA: botones nuevos de la ruta federal (zz_cafm_uca_buttons.txt)
 	scripted_button = ca_button_reform_1835
 	scripted_button = ca_button_federal_commissioners
@@ -628,20 +647,47 @@ je_ca_state_role_in_federation = {
 		container = "custom_widget_container_1"
 	}
 
-	# CAFM P12: el texto sale de la zona de la aguja del espectro federal.
+	# CAFM P24: zona de la aguja + lealtad del Estado (si hay dato). Textos en ca_p12_l_*.yml.
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = je_ca_state_role_in_federation_zone_centralist
-				trigger = { ca_role_zone_centralist = yes }
+				desc = je_ca_state_role_in_federation_status_centralist
+				trigger = {
+					ca_role_zone_centralist = yes
+					ca_role_own_loyalty >= 0
+				}
 			}
 			triggered_desc = {
-				desc = je_ca_state_role_in_federation_zone_separatist
-				trigger = { ca_role_zone_separatist = yes }
+				desc = je_ca_state_role_in_federation_status_centralist_nodata
+				trigger = {
+					ca_role_zone_centralist = yes
+				}
 			}
 			triggered_desc = {
-				desc = je_ca_state_role_in_federation_zone_federal
-				trigger = { always = yes }
+				desc = je_ca_state_role_in_federation_status_separatist
+				trigger = {
+					ca_role_zone_separatist = yes
+					ca_role_own_loyalty >= 0
+				}
+			}
+			triggered_desc = {
+				desc = je_ca_state_role_in_federation_status_separatist_nodata
+				trigger = {
+					ca_role_zone_separatist = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_ca_state_role_in_federation_status_federal
+				trigger = {
+					ca_role_zone_federal = yes
+					ca_role_own_loyalty >= 0
+				}
+			}
+			triggered_desc = {
+				desc = je_ca_state_role_in_federation_status_federal_nodata
+				trigger = {
+					always = yes
+				}
 			}
 		}
 	}
@@ -659,7 +705,11 @@ je_ca_state_role_in_federation = {
 
 	possible = {
 		exists = c:UCA
-		is_subject_of = c:UCA
+		# P27: el diario sigue tras independizarse
+		OR = {
+			is_subject_of = c:UCA
+			has_journal_entry = je_ca_state_role_in_federation
+		}
 	}
 
 	scripted_progress_bar = ca_federal_spectrum_bar
@@ -668,8 +718,20 @@ je_ca_state_role_in_federation = {
 		effect = {
 			ca_role_ai_monthly = yes # P1 punto 1
 			ca_role_spectrum_refresh = yes # P12: modificador de zona y golpe centralista
+			ca_stc_ig_update = yes # P27: ideologia centralista de los IG
 		}
 		events = {
+			cafm_stc.1 # P27: -50, el Estado mas fuerte es la capital
+			cafm_stc.2 # P27: -50, un departamento mas
+			cafm_stc.3 # P27: +50, separatismo
+			cafm_stc.5 # P27: -50 ya independiente
+			cafm_stc.6 # P27: +50 ya independiente
+			cafm_stc.10 # P27: eventos centralistas del Estado
+			cafm_stc.11
+			cafm_stc.12
+			cafm_stc.13
+			cafm_stc.14
+			cafm_stc.15
 			ca_central_america.18 # Separatismo en Costa Rica 
 			ca_central_america.19 # Separatismo en Nicaragua 
 			ca_central_america.20 # Separatismo en Guatemala 
@@ -697,10 +759,8 @@ je_ca_state_role_in_federation = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
 		trigger = {
-			OR = {
-				NOT = { exists = c:UCA }
-				NOT = { is_subject_of = c:UCA }
-			}
+			# P27: el diario sigue tras independizarse; solo se cierra si la UCA desaparece
+			NOT = { exists = c:UCA }
 		}
 		effect = {
 			ca_role_spectrum_clear = yes # P12
@@ -716,7 +776,7 @@ je_ca_state_role_in_federation = {
 # 100 -> Beats, 0 -> Falls (ca_fvs_resolve, grupo 9). Sin pulso de eventos.
 
 je_ca_federalists_vs_separatists_situation = {
-	icon = "gfx/interface/icons/event_icons/event_flags/event_uca_flag.dds"
+	icon = "gfx/interface/icons/event_icons/event_uca_flag.dds"
 	group = je_group_historical_content
 
 	activation_description = {
