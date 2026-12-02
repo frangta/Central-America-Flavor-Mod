@@ -1,4 +1,4 @@
-﻿# ============================================================================
+# ============================================================================
 # CAFM - F9/F26/P4 - Minimapa de lealtad en el diario de la Federacion
 # (gui/ca_frca_minimap.gui). Cada estado es un boton (pin). El color de cada estado
 # sigue su lealtad: Leal verde, Vacilante amarillo, Rebelde naranja, Separado gris.
@@ -23,7 +23,7 @@ types ca_frca_minimap_types {
 			position = { 10 8 }
 			size = { 510 24 }
 			datacontext = "[GetScriptedGui('ca_mm_cohesion_on')]"
-			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			tooltip = "CA_MM_COHESION_TT"
 
 			textbox = {
@@ -43,7 +43,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_1')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 326 6 }
@@ -55,7 +55,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_2')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 346 6 }
@@ -67,7 +67,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_3')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 366 6 }
@@ -79,7 +79,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_4')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 386 6 }
@@ -91,7 +91,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_5')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 406 6 }
@@ -103,7 +103,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_6')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 426 6 }
@@ -115,7 +115,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_7')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 446 6 }
@@ -127,7 +127,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_8')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 466 6 }
@@ -139,7 +139,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_9')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 486 6 }
@@ -151,7 +151,7 @@ types ca_frca_minimap_types {
 				size = { 20 12 }
 				texture = "gfx/interface/ca_minimap/ca_coh_seg_full.dds"
 				datacontext = "[GetScriptedGui('ca_mm_coh_seg_10')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 		}
 		textbox = {
@@ -161,7 +161,7 @@ types ca_frca_minimap_types {
 			using = fontsize_small
 			text = "CA_MM_PANEL_HINT_SHORT"
 			datacontext = "[GetScriptedGui('ca_mm_cohesion_on')]"
-			visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+			visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 		}
 
 		# --- Mapa (F26: estilo de mapa antiguo, 12 zonas, texturas a 2x) ---
@@ -180,322 +180,322 @@ types ca_frca_minimap_types {
 				size = { 146 137 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cip_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cip_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 15 21 }
 				size = { 146 137 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cip_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cip_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 15 21 }
 				size = { 146 137 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cip_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cip_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 15 21 }
 				size = { 146 137 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cip_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cip_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 86 95 }
 				size = { 73 82 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_alt_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_alt_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 86 95 }
 				size = { 73 82 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_alt_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_alt_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 86 95 }
 				size = { 73 82 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_alt_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_alt_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 86 95 }
 				size = { 73 82 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_alt_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_alt_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 112 94 }
 				size = { 129 96 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gua_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 112 94 }
 				size = { 129 96 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gua_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 112 94 }
 				size = { 129 96 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gua_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 112 94 }
 				size = { 129 96 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gua_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 116 28 }
 				size = { 91 80 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_pet_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 116 28 }
 				size = { 91 80 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_pet_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 116 28 }
 				size = { 91 80 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_pet_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 116 28 }
 				size = { 91 80 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_pet_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_gua_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 199 2 }
 				size = { 59 105 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_blz_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_blz_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 199 2 }
 				size = { 59 105 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_blz_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_blz_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 199 2 }
 				size = { 59 105 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_blz_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_blz_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 199 2 }
 				size = { 59 105 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_blz_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_blz_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 199 2 }
 				size = { 59 105 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_blz_foreign.dds"
 				datacontext = "[GetScriptedGui('ca_mm_blz_foreign')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 166 158 }
 				size = { 96 54 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_els_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_els_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 166 158 }
 				size = { 96 54 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_els_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_els_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 166 158 }
 				size = { 96 54 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_els_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_els_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 166 158 }
 				size = { 96 54 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_els_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_els_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 194 43 }
 				size = { 209 176 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_hon_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_hon_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 194 43 }
 				size = { 209 176 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_hon_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_hon_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 194 43 }
 				size = { 209 176 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_hon_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_hon_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 194 43 }
 				size = { 209 176 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_hon_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_hon_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 358 98 }
 				size = { 90 199 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_mos_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_mos_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 358 98 }
 				size = { 90 199 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_mos_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_mos_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 358 98 }
 				size = { 90 199 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_mos_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_mos_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 358 98 }
 				size = { 90 199 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_mos_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_mos_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 358 98 }
 				size = { 90 199 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_mos_foreign.dds"
 				datacontext = "[GetScriptedGui('ca_mm_mos_foreign')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 257 132 }
 				size = { 155 174 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_nic_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_nic_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 257 132 }
 				size = { 155 174 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_nic_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_nic_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 257 132 }
 				size = { 155 174 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_nic_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_nic_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 257 132 }
 				size = { 155 174 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_nic_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_nic_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 322 282 }
 				size = { 49 62 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gnc_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 322 282 }
 				size = { 49 62 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gnc_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 322 282 }
 				size = { 49 62 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gnc_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 322 282 }
 				size = { 49 62 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_gnc_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 341 288 }
 				size = { 107 121 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cos_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 341 288 }
 				size = { 107 121 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cos_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 341 288 }
 				size = { 107 121 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cos_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 341 288 }
 				size = { 107 121 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_cos_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			# 18 nov 2026: Talamanca (sigue a Costa Rica)
 			icon = {
@@ -503,56 +503,56 @@ types ca_frca_minimap_types {
 				size = { 41 38 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_tal_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 413 331 }
 				size = { 41 38 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_tal_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 413 331 }
 				size = { 41 38 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_tal_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 413 331 }
 				size = { 41 38 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_tal_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 435 344 }
 				size = { 40 36 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_boc_loyal.dds"
 				datacontext = "[GetScriptedGui('ca_mm_boc_loyal')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 435 344 }
 				size = { 40 36 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_boc_wavering.dds"
 				datacontext = "[GetScriptedGui('ca_mm_boc_wavering')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 435 344 }
 				size = { 40 36 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_boc_rebel.dds"
 				datacontext = "[GetScriptedGui('ca_mm_boc_rebel')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 435 344 }
 				size = { 40 36 }
 				texture = "gfx/interface/ca_minimap/ca_minimap_boc_separated.dds"
 				datacontext = "[GetScriptedGui('ca_mm_boc_separated')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 0 0 }
@@ -565,7 +565,7 @@ types ca_frca_minimap_types {
 				texture = "gfx/interface/ca_minimap/ca_minimap_frame.dds"
 			}
 			button = {
-				position = { 64 79 }
+				position = { 70 125 }
 				size = { 12 12 }
 				texture = "gfx/interface/ca_minimap/ca_dot_filled.dds"
 				onclick = "[GetVariableSystem.Set('ca_mm_sel','cip')]"
@@ -577,7 +577,7 @@ types ca_frca_minimap_types {
 				texture = "gfx/interface/ca_minimap/ca_dot_filled.dds"
 				onclick = "[GetVariableSystem.Set('ca_mm_sel','alt')]"
 				datacontext = "[GetScriptedGui('ca_mm_alt_present')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_MM_ALT_TT"
 			}
 			button = {
@@ -682,15 +682,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_GUA_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_gua_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_GUA_INFO"
 				}
 				button_standard = {
@@ -698,50 +738,70 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_gua_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_gua_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_INTERVENE"
+					datacontext = "[GetScriptedGui('ca_mm_gua_intervene')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_IMPOSE"
+					datacontext = "[GetScriptedGui('ca_mm_gua_impose')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_gua_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_gua_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_gua_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -754,15 +814,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_ELS_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_els_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_els_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_els_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_els_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_ELS_INFO"
 				}
 				button_standard = {
@@ -770,50 +870,70 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_els_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_els_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_INTERVENE"
+					datacontext = "[GetScriptedGui('ca_mm_els_intervene')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_IMPOSE"
+					datacontext = "[GetScriptedGui('ca_mm_els_impose')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_els_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_els_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_els_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -826,15 +946,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_HON_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_hon_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_hon_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_hon_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_hon_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_HON_INFO"
 				}
 				button_standard = {
@@ -842,50 +1002,70 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_hon_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_hon_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_INTERVENE"
+					datacontext = "[GetScriptedGui('ca_mm_hon_intervene')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_IMPOSE"
+					datacontext = "[GetScriptedGui('ca_mm_hon_impose')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_hon_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_hon_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_hon_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -898,15 +1078,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_NIC_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_nic_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_nic_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_nic_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_nic_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_NIC_INFO"
 				}
 				button_standard = {
@@ -914,50 +1134,70 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_nic_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_nic_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_INTERVENE"
+					datacontext = "[GetScriptedGui('ca_mm_nic_intervene')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_IMPOSE"
+					datacontext = "[GetScriptedGui('ca_mm_nic_impose')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_nic_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_nic_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_nic_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -970,15 +1210,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_COS_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_COS_INFO"
 				}
 				button_standard = {
@@ -986,50 +1266,70 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_cos_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_cos_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_INTERVENE"
+					datacontext = "[GetScriptedGui('ca_mm_cos_intervene')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_IMPOSE"
+					datacontext = "[GetScriptedGui('ca_mm_cos_impose')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_cos_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_cos_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_cos_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1042,15 +1342,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_ALT_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_alt_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_alt_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_alt_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_alt_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_ALT_INFO"
 				}
 				button_standard = {
@@ -1058,50 +1398,70 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_alt_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_alt_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_INTERVENE"
+					datacontext = "[GetScriptedGui('ca_mm_alt_intervene')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				button_standard = {
+					position = { 8 192 }
+					size = { 284 24 }
+					text = "CA_MM_ACTION_IMPOSE"
+					datacontext = "[GetScriptedGui('ca_mm_alt_impose')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_alt_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_alt_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_alt_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1114,15 +1474,55 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_CIP_NAME"
 				}
 				textbox = {
-					position = { 8 34 }
-					size = { 284 70 }
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_LOYAL"
+					datacontext = "[GetScriptedGui('ca_mm_cip_loyal')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_WAVERING"
+					datacontext = "[GetScriptedGui('ca_mm_cip_wavering')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_REBEL"
+					datacontext = "[GetScriptedGui('ca_mm_cip_rebel')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 0 26 }
+					size = { 300 18 }
+					align = hcenter|nobaseline
+					using = fontsize_small
+					color = { 0.94 0.88 0.74 1 }
+					text = "CA_MM_STATUS_SEPARATED"
+					datacontext = "[GetScriptedGui('ca_mm_cip_separated')]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				}
+				textbox = {
+					position = { 8 46 }
+					size = { 284 60 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_CIP_INFO"
 				}
 				button_standard = {
@@ -1130,50 +1530,50 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACTION_CAMPAIGN"
 					datacontext = "[GetScriptedGui('ca_mm_cip_campaign')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_NEGOTIATE"
 					datacontext = "[GetScriptedGui('ca_mm_cip_negotiate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 108 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_INTENDANT"
 					datacontext = "[GetScriptedGui('ca_mm_cip_intendant')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 136 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_SIEGE"
 					datacontext = "[GetScriptedGui('ca_mm_cip_siege')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 164 }
 					size = { 284 24 }
 					text = "CA_MM_ACTION_COOPT"
 					datacontext = "[GetScriptedGui('ca_mm_cip_coopt')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1186,7 +1586,7 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_BOC_NAME"
 				}
 				textbox = {
@@ -1194,7 +1594,7 @@ types ca_frca_minimap_types {
 					size = { 284 70 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_BOC_INFO"
 				}
 				button_standard = {
@@ -1202,60 +1602,60 @@ types ca_frca_minimap_types {
 					size = { 284 21 }
 					text = "CA_MM_ACT_BOC_GARRISON"
 					datacontext = "[GetScriptedGui('ca_mm_boc_garrison')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 122 }
 					size = { 284 21 }
 					text = "CA_MM_ACT_BOC_COLONISTS"
 					datacontext = "[GetScriptedGui('ca_mm_boc_colonists')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 144 }
 					size = { 284 21 }
 					text = "CA_MM_ACT_BOC_NATIVE_PACT"
 					datacontext = "[GetScriptedGui('ca_mm_boc_native_pact')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 166 }
 					size = { 284 21 }
 					text = "CA_MM_ACT_BOC_PROTEST"
 					datacontext = "[GetScriptedGui('ca_mm_boc_protest')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 188 }
 					size = { 284 21 }
 					text = "CA_MM_ACT_BOC_BORDER"
 					datacontext = "[GetScriptedGui('ca_mm_boc_border')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 210 }
 					size = { 284 21 }
 					text = "CA_MM_ACT_BOC_DISTRICT"
 					datacontext = "[GetScriptedGui('ca_mm_boc_district')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1268,7 +1668,7 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_MOS_NAME"
 				}
 				textbox = {
@@ -1276,7 +1676,7 @@ types ca_frca_minimap_types {
 					size = { 284 74 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_MOS_INFO"
 				}
 				button_standard = {
@@ -1284,40 +1684,40 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACT_MOS_COMMISSIONER"
 					datacontext = "[GetScriptedGui('ca_mm_mos_commissioner')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 130 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_MOS_COLONY"
 					datacontext = "[GetScriptedGui('ca_mm_mos_colony')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 156 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_MOS_KING"
 					datacontext = "[GetScriptedGui('ca_mm_mos_king')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 182 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_MOS_PROTEST"
 					datacontext = "[GetScriptedGui('ca_mm_mos_protest')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1330,7 +1730,7 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_PET_NAME"
 				}
 				textbox = {
@@ -1338,7 +1738,7 @@ types ca_frca_minimap_types {
 					size = { 284 74 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_PET_INFO"
 				}
 				button_standard = {
@@ -1346,30 +1746,30 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACT_PET_MISSIONS"
 					datacontext = "[GetScriptedGui('ca_mm_pet_missions')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 130 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_PET_MILITARY_COLONY"
 					datacontext = "[GetScriptedGui('ca_mm_pet_military_colony')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 156 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_PET_TREATY"
 					datacontext = "[GetScriptedGui('ca_mm_pet_treaty')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1382,7 +1782,7 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_GNC_NAME"
 				}
 				textbox = {
@@ -1390,7 +1790,7 @@ types ca_frca_minimap_types {
 					size = { 284 74 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_GNC_INFO"
 				}
 				button_standard = {
@@ -1398,30 +1798,30 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACT_GNC_GARRISON"
 					datacontext = "[GetScriptedGui('ca_mm_gnc_garrison')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 130 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_GNC_PLEBISCITE"
 					datacontext = "[GetScriptedGui('ca_mm_gnc_plebiscite')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 156 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_GNC_NEGOTIATE_NIC"
 					datacontext = "[GetScriptedGui('ca_mm_gnc_negotiate_nic')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			widget = {
@@ -1434,7 +1834,7 @@ types ca_frca_minimap_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					default_format = "#bold"
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_TAL_NAME"
 				}
 				textbox = {
@@ -1442,7 +1842,7 @@ types ca_frca_minimap_types {
 					size = { 284 74 }
 					multiline = yes
 					using = fontsize_small
-					color = { 0.24 0.15 0.07 1 }
+					color = { 0.94 0.88 0.74 1 }
 					text = "CA_MM_TAL_INFO"
 				}
 				button_standard = {
@@ -1450,30 +1850,30 @@ types ca_frca_minimap_types {
 					size = { 284 24 }
 					text = "CA_MM_ACT_TAL_INTEGRATE"
 					datacontext = "[GetScriptedGui('ca_mm_tal_integrate')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 130 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_TAL_COEXIST"
 					datacontext = "[GetScriptedGui('ca_mm_tal_coexist')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				button_standard = {
 					position = { 8 156 }
 					size = { 284 24 }
 					text = "CA_MM_ACT_TAL_CONQUER"
 					datacontext = "[GetScriptedGui('ca_mm_tal_conquer')]"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+					tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 			}
 			# P7: cerrar la ventana

@@ -40,21 +40,21 @@ types ca_pacificacion_types {
 				size = { 315 420 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_zone_low.dds"
 				datacontext = "[GetScriptedGui('ca_pn_zone_low')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 0 0 }
 				size = { 315 420 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_zone_mid.dds"
 				datacontext = "[GetScriptedGui('ca_pn_zone_mid')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			icon = {
 				position = { 0 0 }
 				size = { 315 420 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_zone_high.dds"
 				datacontext = "[GetScriptedGui('ca_pn_zone_high')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 
 			icon = {
@@ -62,7 +62,7 @@ types ca_pacificacion_types {
 				size = { 24 24 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_politics.dds"
 				datacontext = "[GetScriptedGui('ca_pn_beat_1')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_PN_BEAT_1_TT"
 			}
 			icon = {
@@ -70,7 +70,7 @@ types ca_pacificacion_types {
 				size = { 24 24 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_politics.dds"
 				datacontext = "[GetScriptedGui('ca_pn_beat_3')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_PN_BEAT_3_TT"
 			}
 			icon = {
@@ -78,7 +78,7 @@ types ca_pacificacion_types {
 				size = { 24 24 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_battle.dds"
 				datacontext = "[GetScriptedGui('ca_pn_beat_4')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_PN_BEAT_4_TT"
 			}
 			icon = {
@@ -86,7 +86,7 @@ types ca_pacificacion_types {
 				size = { 24 24 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_battle.dds"
 				datacontext = "[GetScriptedGui('ca_pn_beat_5')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_PN_BEAT_5_TT"
 			}
 			icon = {
@@ -94,7 +94,7 @@ types ca_pacificacion_types {
 				size = { 24 24 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_battle.dds"
 				datacontext = "[GetScriptedGui('ca_pn_beat_6')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_PN_BEAT_6_TT"
 			}
 			icon = {
@@ -102,7 +102,7 @@ types ca_pacificacion_types {
 				size = { 24 24 }
 				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_battle.dds"
 				datacontext = "[GetScriptedGui('ca_pn_beat_7')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				tooltip = "CA_PN_BEAT_7_TT"
 			}
 		}
@@ -124,13 +124,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_1')]"
 				tooltip = "CA_PN_BEAT_1_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -149,13 +149,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_2')]"
 				tooltip = "CA_PN_BEAT_2_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -174,13 +174,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_3')]"
 				tooltip = "CA_PN_BEAT_3_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -199,13 +199,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_4')]"
 				tooltip = "CA_PN_BEAT_4_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -224,13 +224,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_5')]"
 				tooltip = "CA_PN_BEAT_5_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -249,13 +249,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_6')]"
 				tooltip = "CA_PN_BEAT_6_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -274,13 +274,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_7')]"
 				tooltip = "CA_PN_BEAT_7_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -299,13 +299,13 @@ types ca_pacificacion_types {
 				datacontext = "[GetScriptedGui('ca_pn_beat_8')]"
 				tooltip = "CA_PN_BEAT_8_TT"
 				icon = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_check.dds"
 				}
 				icon = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					position = { 0 7 }
 					size = { 20 20 }
 					texture = "gfx/interface/ca_pacificacion/ca_pn_pending.dds"
@@ -324,7 +324,7 @@ types ca_pacificacion_types {
 				size = { 186 44 }
 				datacontext = "[GetScriptedGui('ca_pn_expedition_on')]"
 				textbox = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					size = { 186 44 }
 					multiline = yes
 					align = left|nobaseline
@@ -332,7 +332,7 @@ types ca_pacificacion_types {
 					text = "CA_PN_EXPEDITION_ON"
 				}
 				textbox = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 					size = { 186 44 }
 					multiline = yes
 					align = left|nobaseline

@@ -33,7 +33,7 @@ types ca_subject_role_types {
 				}
 				widget = {
 					size = { 168 26 }
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					background = {
 						using = entry_bg_simple_solid
 					}
@@ -43,14 +43,14 @@ types ca_subject_role_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					text = "ca_role_zone_cen_on"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				textbox = {
 					size = { 168 26 }
 					align = hcenter|nobaseline
 					using = fontsize_small
 					text = "ca_role_zone_cen_off"
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 				}
 			}
 			# federal
@@ -64,7 +64,7 @@ types ca_subject_role_types {
 				}
 				widget = {
 					size = { 168 26 }
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					background = {
 						using = entry_bg_simple_solid
 					}
@@ -74,14 +74,14 @@ types ca_subject_role_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					text = "ca_role_zone_fed_on"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				textbox = {
 					size = { 168 26 }
 					align = hcenter|nobaseline
 					using = fontsize_small
 					text = "ca_role_zone_fed_off"
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 				}
 			}
 			# separatist
@@ -95,7 +95,7 @@ types ca_subject_role_types {
 				}
 				widget = {
 					size = { 168 26 }
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 					background = {
 						using = entry_bg_simple_solid
 					}
@@ -105,14 +105,14 @@ types ca_subject_role_types {
 					align = hcenter|nobaseline
 					using = fontsize_small
 					text = "ca_role_zone_sep_on"
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 				}
 				textbox = {
 					size = { 168 26 }
 					align = hcenter|nobaseline
 					using = fontsize_small
 					text = "ca_role_zone_sep_off"
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
 				}
 			}
 		}
@@ -146,40 +146,40 @@ types ca_subject_role_types {
 				size = { 255 28 }
 				text = "ca_role_btn_federation"
 				datacontext = "[GetScriptedGui('ca_role_support_federation')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			button_standard = {
 				position = { 267 0 }
 				size = { 255 28 }
 				text = "ca_role_btn_confederation"
 				datacontext = "[GetScriptedGui('ca_role_support_confederation')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			button_standard = {
 				position = { 8 32 }
 				size = { 255 28 }
 				text = "ca_role_btn_sabotage"
 				datacontext = "[GetScriptedGui('ca_role_sabotage_federation')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 			button_standard = {
 				position = { 267 32 }
 				size = { 255 28 }
 				text = "ca_role_btn_centralists"
 				datacontext = "[GetScriptedGui('ca_role_support_centralists')]"
-				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "[ScriptedGui.BuildTooltip(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			}
 		}
 	}
