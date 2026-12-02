@@ -1,7 +1,7 @@
 ﻿############################################################################
 # CAFM - F9 - Minimapa de lealtad (common/scripted_guis/ca_frca_minimap_sgui.txt)
 # Lo usa gui/ca_frca_minimap.gui (widget del diario de la Federacion).
-# ca_minimap_selected (en la UCA): 1 GUA 2 ELS 3 HON 4 NIC 5 COS 6 ALT 7 CIP 8 Bocas
+# P27: la seleccion del panel es local (GetVariableSystem 'ca_mm_sel' en el .gui); ca_minimap_selected ya no existe.
 ############################################################################
 ca_mm_gua_loyal = {
 	scope = country
@@ -31,28 +31,6 @@ ca_mm_gua_separated = {
 			NOT = { has_variable = frca_loyalty_gua }
 			var:frca_loyalty_gua <= 0
 		}
-	}
-}
-ca_mm_select_gua = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 1
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 1 }
-		}
-	}
-}
-ca_mm_panel_gua = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 1
 	}
 }
 ca_mm_els_loyal = {
@@ -85,28 +63,6 @@ ca_mm_els_separated = {
 		}
 	}
 }
-ca_mm_select_els = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 2
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 2 }
-		}
-	}
-}
-ca_mm_panel_els = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 2
-	}
-}
 ca_mm_hon_loyal = {
 	scope = country
 	is_shown = {
@@ -135,28 +91,6 @@ ca_mm_hon_separated = {
 			NOT = { has_variable = frca_loyalty_hon }
 			var:frca_loyalty_hon <= 0
 		}
-	}
-}
-ca_mm_select_hon = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 3
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 3 }
-		}
-	}
-}
-ca_mm_panel_hon = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 3
 	}
 }
 ca_mm_nic_loyal = {
@@ -189,28 +123,6 @@ ca_mm_nic_separated = {
 		}
 	}
 }
-ca_mm_select_nic = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 4
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 4 }
-		}
-	}
-}
-ca_mm_panel_nic = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 4
-	}
-}
 ca_mm_cos_loyal = {
 	scope = country
 	is_shown = {
@@ -239,28 +151,6 @@ ca_mm_cos_separated = {
 			NOT = { has_variable = frca_loyalty_cos }
 			var:frca_loyalty_cos <= 0
 		}
-	}
-}
-ca_mm_select_cos = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 5
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 5 }
-		}
-	}
-}
-ca_mm_panel_cos = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 5
 	}
 }
 ca_mm_alt_loyal = {
@@ -342,28 +232,6 @@ ca_mm_alt_separated = {
 		}
 	}
 }
-ca_mm_select_alt = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 6
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 6 }
-		}
-	}
-}
-ca_mm_panel_alt = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 6
-	}
-}
 ca_mm_cip_loyal = {
 	scope = country
 	is_shown = {
@@ -394,28 +262,6 @@ ca_mm_cip_separated = {
 		}
 	}
 }
-ca_mm_select_cip = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 7
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 7 }
-		}
-	}
-}
-ca_mm_panel_cip = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 7
-	}
-}
 ca_mm_boc_loyal = {
 	scope = country
 	is_shown = {
@@ -438,28 +284,6 @@ ca_mm_boc_separated = {
 	scope = country
 	is_shown = {
 		NOT = { exists = s:STATE_PANAMA.region_state:UCA }
-	}
-}
-ca_mm_select_boc = {
-	scope = country
-	effect = {
-		if = {
-			limit = {
-				has_variable = ca_minimap_selected
-				var:ca_minimap_selected = 8
-			}
-			remove_variable = ca_minimap_selected
-		}
-		else = {
-			set_variable = { name = ca_minimap_selected value = 8 }
-		}
-	}
-}
-ca_mm_panel_boc = {
-	scope = country
-	is_shown = {
-		has_variable = ca_minimap_selected
-		var:ca_minimap_selected = 8
 	}
 }
 ca_mm_gua_campaign = {

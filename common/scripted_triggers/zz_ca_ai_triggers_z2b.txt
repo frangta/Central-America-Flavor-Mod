@@ -1,0 +1,21 @@
+﻿############################################################################
+# CAFM P25 (Z2b) - Triggers para los objetivos regionales de la IA
+############################################################################
+
+# Scope: estado. Es un estado de Chiapas (incluye el Soconusco) en manos de un pais
+# centroamericano (CIP, la UCA, Los Altos, Guatemala...).
+ca_ai_chiapas_state_in_ca_hands = {
+	state_region = s:STATE_CHIAPAS
+	owner = { is_ca_culture_country = yes }
+}
+
+# Scope: estado. Es un estado de una de las 5 regiones nucleo de la Federacion.
+ca_ai_is_core_region_state = {
+	OR = {
+		state_region = s:STATE_GUATEMALA
+		state_region = s:STATE_SAN_SALVADOR
+		state_region = s:STATE_HONDURAS
+		state_region = s:STATE_NICARAGUA
+		state_region = s:STATE_COSTA_RICA
+	}
+}

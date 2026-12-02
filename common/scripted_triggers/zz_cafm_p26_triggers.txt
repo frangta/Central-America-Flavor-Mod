@@ -1,0 +1,45 @@
+﻿############################################################################
+# CAFM P26 - Intervenciones por Estado (versiones centralista y federal)
+# Scope: UCA. Uso: ca_cen_intervene_visible = { TAG = gua CTAG = GUA }
+############################################################################
+
+# Ruta centralista: el Estado ya no es un subdito leal de la UCA (o su lealtad es 0).
+ca_cen_intervene_visible = {
+	ca_frca_route_centralist = yes
+	ca_frca_phase_ge = { VALUE = 2 }
+	exists = c:$CTAG$
+	OR = {
+		c:$CTAG$ = { NOT = { is_subject_of = c:UCA } }
+		ca_frca_loyalty_le = { TAG = $TAG$ VALUE = 0 }
+	}
+}
+# Ruta centralista: hace falta el ejercito centralista y dinero; una vez al ano por Estado.
+ca_cen_intervene_possible = {
+	is_at_war = no
+	is_active_in_diplomatic_play = no
+	custom_tooltip = {
+		text = ca_mm_cooldown_tt
+		NOT = { has_variable = frca_cen_reannex_cd_$TAG$ }
+	}
+	custom_tooltip = { text = ca_cen_army_won_tt ca_cen_army_won = yes }
+	ca_mm_can_pay = { VALUE = ca_money_medium }
+}
+
+# Ruta federal (para el panel del minimapa; el diario federal conserva sus botones).
+ca_frca_reannex_visible = {
+	ca_frca_route_federal = yes
+	ca_frca_phase_ge = { VALUE = 2 }
+	exists = c:$CTAG$
+	OR = {
+		c:$CTAG$ = { NOT = { is_subject_of = c:UCA } }
+		ca_frca_loyalty_le = { TAG = $TAG$ VALUE = 0 }
+	}
+}
+ca_frca_reannex_possible = {
+	is_at_war = no
+	is_active_in_diplomatic_play = no
+	custom_tooltip = {
+		text = ca_mm_cooldown_tt
+		NOT = { has_variable = frca_reannex_cd_$TAG$ }
+	}
+}

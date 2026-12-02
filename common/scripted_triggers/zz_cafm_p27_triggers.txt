@@ -1,0 +1,21 @@
+﻿############################################################################
+# CAFM P27 - Ruta centralista de los Estados. Scope: pais del Estado.
+############################################################################
+
+# El Estado es el mas fuerte de la region: ningun otro pais de cultura centroamericana
+# (salvo la UCA) tiene mas PIB ni mas ejercito (respuesta del autor: "ambos").
+ca_stc_strongest = {
+	NOT = {
+		any_country = {
+			limit = {
+				is_ca_culture_country = yes
+				NOT = { this = root }
+				NOT = { c:UCA ?= this }
+			}
+			OR = {
+				gdp > root.gdp
+				army_power_projection > root.army_power_projection
+			}
+		}
+	}
+}
