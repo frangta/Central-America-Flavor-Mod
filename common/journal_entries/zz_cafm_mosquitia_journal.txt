@@ -166,3 +166,102 @@ je_ca_mkt_reino = {
 	transferable = no
 	can_revolution_inherit = no
 }
+
+# CAFM 6 dic: la Reserva Mosquita (1860-1894). La abre ca_mkt_reserva_create (Tratado de Managua).
+je_ca_mkt_reserva = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_historical_content
+
+	activation_description = {
+		always = yes
+	}
+
+	current_value = {
+		value = root.var:mkt_reserva
+	}
+	goal_add_value = {
+		add = 100
+	}
+	progressbar = yes
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ca_mkt_reserva_status_strong
+				trigger = { var:mkt_reserva >= 60 }
+			}
+			triggered_desc = {
+				desc = je_ca_mkt_reserva_status_weak
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { c:GBR ?= { relations:root >= relations_threshold:friendly } }
+				ca_mkt_reserva_add = { VALUE = 1 }
+			}
+			if = {
+				limit = { game_date >= 1880.1.1 }
+				ca_mkt_reserva_add = { VALUE = -1 }
+			}
+			if = {
+				limit = {
+					has_global_variable = cafm_hc_jose_santos_zelaya
+					c:NIC ?= { ruler ?= { this = global_var:cafm_hc_jose_santos_zelaya } }
+				}
+				ca_mkt_reserva_add = { VALUE = -2 }
+			}
+		}
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			is_subject = no
+			NOT = { has_variable = mkt_reserva }
+		}
+		effect = { }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_ca_mkt_reserva_conclusion_free
+		color = "gold_positive"
+		trigger = {
+			var:mkt_reserva >= 100
+			NOT = { has_global_variable = ca_world_historic }
+		}
+		effect = {
+			remove_variable = mkt_reserva
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			add_modifier = { name = mkt_reino_reconocido years = 20 }
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_ca_mkt_reserva_conclusion_lost
+		color = "blue_negative"
+		trigger = {
+			var:mkt_reserva <= 0
+			NOT = { has_global_variable = ca_world_historic }
+		}
+		effect = {
+			remove_variable = mkt_reserva
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1023 popup = yes } }
+		}
+	}
+
+	weight = 200
+	transferable = no
+	can_revolution_inherit = no
+}

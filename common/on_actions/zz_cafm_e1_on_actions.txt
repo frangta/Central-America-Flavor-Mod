@@ -1,0 +1,23 @@
+﻿# CAFM 3 dic (e1) - Guatemala independiente reclama Los Altos.
+# La variable global ca_gua_claims_los_altos la ponen .4 c (la UCA deja que Guatemala lo resuelva), .40 (intervencion fallida en Los Altos)
+# y el castigo por rechazar una intervencion. Cuando Guatemala existe como pais independiente, pone un reclamo sobre la region de la capital
+# de Los Altos, una sola vez.
+
+on_monthly_pulse_country = {
+	on_actions = { cafm_gua_altos_claim_monthly }
+}
+
+cafm_gua_altos_claim_monthly = {
+	trigger = {
+		c:GUA ?= this
+		is_subject = no
+		has_global_variable = ca_gua_claims_los_altos
+		NOT = { has_variable = ca_gua_claim_alt_done }
+		exists = c:ALT
+	}
+	effect = {
+		set_variable = ca_gua_claim_alt_done
+		c:ALT = { capital = { save_scope_as = ca_alt_capital } }
+		scope:ca_alt_capital.state_region ?= { add_claim = root }
+	}
+}

@@ -1,0 +1,20 @@
+﻿# CAFM 3 dic (b3) - Bocas del Toro sin UCA: la crisis de Bocas la recibe Costa Rica si es ella quien tiene el territorio.
+# Los eventos .6, .9, .10 y .12 se comprueban solos (variables de "ya salio" y dueno de la provincia). Para la UCA siguen saliendo
+# desde los diarios; esta lista solo cubre a Costa Rica (independiente o subdita).
+
+on_monthly_pulse_country = {
+	on_actions = { cafm_bocas_monthly }
+}
+
+cafm_bocas_monthly = {
+	trigger = {
+		exists = c:COS
+		c:COS ?= this
+	}
+	events = {
+		ca_central_america.6
+		ca_central_america.9
+		ca_central_america.10
+		ca_central_america.12
+	}
+}

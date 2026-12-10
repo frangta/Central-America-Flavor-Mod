@@ -452,14 +452,17 @@ je_historic_central_america_falls_apart = {
 			hidden_effect = {
 				ig:ig_landowners ?= {
 					remove_ideology = ideology_central_american_reactionary
+					remove_ideology = ideology_central_american_reactionary_2 # CAFM fix 2 dic: el bando centralista es la _2
 					add_ideology = ideology_caudillismo
 				}
 				ig:ig_armed_forces ?= {
 					remove_ideology = ideology_central_american_reactionary
+					remove_ideology = ideology_central_american_reactionary_2
 				}
 				ig:ig_devout ?= {
 					add_ideology = ideology_paternalistic
 					remove_ideology = ideology_central_american_reactionary
+					remove_ideology = ideology_central_american_reactionary_2
 				}
 				remove_variable = is_frca_var
 			}
@@ -901,7 +904,7 @@ je_ca_agro_export_boom = {
 	should_be_pinned_by_default_involved = yes
 	should_be_pinned_by_default_uninvolved_or_context = yes
 
-	# F13 (A2): lo anade el pulso anual tras el cafe o desde 1870 (o ca_costa_rica_events.21 a).
+	# F13 (A2): lo anade el pulso anual tras el cafe o desde 1870 (o ca_costa_rica_events.402 a).
 	possible = {
 		ca_is_ca_national_country = yes
 		NOT = { country_rank = rank_value:great_power }
@@ -1221,4 +1224,423 @@ je_ca_enlightenment = {
 		}
 	}
 
+}
+
+# =====================================================================
+# CAFM 6 dic: diarios regionales 1850-1936 (uno por bloque)
+# =====================================================================
+# Bloque A: La Guerra Nacional (1855-1857). Lo abre ca_gn_open cuando Walker toma el poder.
+je_ca_guerra_nacional = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_foreign_affairs
+
+	activation_description = {
+		always = yes
+	}
+	should_be_pinned_by_default_involved = yes
+
+	current_value = {
+		value = root.var:ca_gn_progress
+	}
+	goal_add_value = {
+		add = 100
+	}
+	progressbar = yes
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ca_guerra_nacional_status_war
+				trigger = { exists = c:NIC has_war_with = c:NIC }
+			}
+			triggered_desc = {
+				desc = je_ca_guerra_nacional_status_peace
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					exists = c:NIC
+					has_war_with = c:NIC
+					ca_walker_controls_nicaragua = yes
+				}
+				ca_gn_progress_add = { VALUE = 2 }
+			}
+		}
+		events = {
+			ca_central_america.163 # La Guerra Nacional (1856-1857)
+		}
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			is_subject = yes
+		}
+		effect = { }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_ca_guerra_nacional_conclusion_win
+		color = "gold_positive"
+		trigger = {
+			has_variable = ca_gn_walker_gone
+		}
+		effect = {
+			if = {
+				limit = { has_variable = ca_gn_coalition }
+				add_modifier = { name = ca_fed_national_pride years = 10 }
+			}
+			if = {
+				limit = { has_journal_entry = je_ca_patria_grande }
+				ca_unity_change = { VALUE = 15 }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_ca_guerra_nacional_conclusion_lost
+		color = "blue_negative"
+		trigger = {
+			game_date >= 1858.1.1
+			ca_walker_controls_nicaragua = yes
+		}
+		effect = {
+			set_global_variable = ca_walker_consolidated
+			add_modifier = { name = ca_state_of_siege years = 5 }
+		}
+	}
+
+	weight = 300
+	transferable = no
+	can_revolution_inherit = no
+}
+
+# Bloque B: La Reforma liberal (1860-1890). Lo abre ca_rl_open (fechas historicas o gobierno liberal).
+je_ca_reforma_liberal = {
+	icon = "gfx/interface/icons/event_icons/event_constitutional.dds"
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ca_reforma_liberal_status_close
+				trigger = {
+					calc_true_if = {
+						amount >= 2
+						ca_rl_goal_secular = yes
+						ca_rl_goal_land = yes
+						ca_rl_goal_railway = yes
+						ca_rl_goal_coffee = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_ca_reforma_liberal_status_start
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			97 = 0
+			3 = ca_central_america.1011
+		}
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			is_subject = yes
+		}
+		effect = { }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_ca_reforma_liberal_conclusion_done
+		color = "gold_positive"
+		trigger = {
+			custom_tooltip = {
+				text = je_ca_reforma_liberal_goals_tt
+				calc_true_if = {
+					amount >= 3
+					ca_rl_goal_secular = yes
+					ca_rl_goal_land = yes
+					ca_rl_goal_railway = yes
+					ca_rl_goal_coffee = yes
+				}
+			}
+		}
+		effect = {
+			set_variable = ca_rl_done
+			add_modifier = { name = ca_new_constitution_mod years = 10 }
+			if = {
+				limit = { NOT = { has_modifier = ca_coffee_republic_modifier } }
+				add_modifier = { name = ca_coffee_republic_modifier years = 20 }
+			}
+			if = {
+				limit = { has_variable = ca_rl_meta_propia }
+				custom_tooltip = je_ca_reforma_liberal_own_goal_tt
+				add_modifier = { name = ca_foreign_capital_injection years = 10 }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_ca_reforma_liberal_conclusion_timeout
+		color = "blue_negative"
+		flags = { timeout }
+		effect = {
+			add_radicals = { value = small_radicals strata = middle }
+		}
+	}
+
+	timeout = 7300
+	weight = 200
+	transferable = no
+	can_revolution_inherit = no
+}
+
+# Bloque C: La cuestion del canal (Nicaragua, 1885-1903). Lo abre ca_canal_open.
+je_ca_cuestion_canal = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	group = je_group_foreign_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	current_value = {
+		value = root.var:ca_canal_nic
+	}
+	goal_add_value = {
+		add = 100
+	}
+	progressbar = yes
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ca_cuestion_canal_status_nicaragua
+				trigger = { var:ca_canal_nic >= 60 }
+			}
+			triggered_desc = {
+				desc = je_ca_cuestion_canal_status_panama
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { is_at_war = no }
+				ca_canal_add = { VALUE = 1 }
+			}
+			else = {
+				ca_canal_add = { VALUE = -1 }
+			}
+			if = {
+				limit = { legitimacy >= 50 }
+				ca_canal_add = { VALUE = 1 }
+			}
+			if = {
+				limit = { has_modifier = nic_ruta_del_transito }
+				ca_canal_add = { VALUE = 1 }
+			}
+			if = {
+				limit = { game_date >= 1898.1.1 }
+				ca_canal_add = { VALUE = -1 }
+			}
+			if = {
+				limit = {
+					exists = c:PNM
+					c:PNM = { is_subject = no }
+				}
+				ca_canal_add = { VALUE = -2 }
+			}
+			if = {
+				limit = { has_global_variable = ca_world_historic }
+				ca_canal_add = { VALUE = -2 }
+			}
+		}
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			is_subject = yes
+		}
+		effect = { }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_ca_cuestion_canal_conclusion_nicaragua
+		color = "gold_positive"
+		trigger = {
+			var:ca_canal_nic >= 100
+			NOT = { has_global_variable = ca_world_historic }
+		}
+		effect = {
+			trigger_event = { id = ca_nicaragua_events.1025 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_ca_cuestion_canal_conclusion_panama
+		color = "blue_negative"
+		trigger = {
+			OR = {
+				game_date >= 1903.11.3
+				var:ca_canal_nic <= 0
+			}
+		}
+		effect = {
+			set_global_variable = ca_canal_panama
+			trigger_event = { id = ca_nicaragua_events.1024 popup = yes }
+		}
+	}
+
+	weight = 200
+	transferable = no
+	can_revolution_inherit = no
+}
+
+# Bloque D: La intervencion (1909-1934). Lo abre ca_int_open el 1 dic 1909 en todos los paises.
+je_ca_intervencion = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_foreign_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	current_value = {
+		value = root.var:ca_us_pressure
+	}
+	goal_add_value = {
+		add = 100
+	}
+	progressbar = yes
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ca_intervencion_status_sandino
+				trigger = {
+					has_modifier = ca_us_occupation
+					exists = c:PN5
+					c:PN5 = { has_variable = ca_edsn }
+				}
+			}
+			triggered_desc = {
+				desc = je_ca_intervencion_status_occupied
+				trigger = { has_modifier = ca_us_occupation }
+			}
+			triggered_desc = {
+				desc = je_ca_intervencion_status_free
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { NOT = { has_modifier = ca_us_occupation } }
+				if = {
+					limit = { has_modifier = ca_banana_concession_mod }
+					ca_us_pressure_add = { VALUE = 1 }
+				}
+				if = {
+					limit = { has_modifier = ca_foreign_monopoly_modifier }
+					ca_us_pressure_add = { VALUE = 1 }
+				}
+				if = {
+					limit = { is_at_war = yes }
+					ca_us_pressure_add = { VALUE = 1 }
+				}
+				if = {
+					limit = { legitimacy < 40 }
+					ca_us_pressure_add = { VALUE = 1 }
+				}
+				if = {
+					limit = { c:USA ?= { relations:root >= relations_threshold:friendly } }
+					ca_us_pressure_add = { VALUE = -1 }
+				}
+				if = {
+					limit = { game_date >= 1929.1.1 }
+					ca_us_pressure_add = { VALUE = -2 }
+				}
+				if = {
+					limit = {
+						var:ca_us_pressure >= 100
+						NOT = { has_global_variable = ca_world_historic }
+					}
+					trigger_event = { id = ca_central_america.1031 popup = yes }
+				}
+			}
+			# Sandino: su barra (0-100) la mueven las batallas; llena, los marines se van
+			if = {
+				limit = {
+					has_variable = ca_sandino
+					has_modifier = ca_us_occupation
+					var:ca_sandino >= 100
+					exists = c:PN5
+				}
+				trigger_event = { id = ca_nicaragua_events.1039 popup = yes }
+			}
+		}
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			is_subject = yes
+		}
+		effect = { }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_ca_intervencion_conclusion_good_neighbor
+		color = "gold_positive"
+		trigger = {
+			game_date >= 1934.1.1
+			NOT = { has_modifier = ca_us_occupation }
+		}
+		effect = {
+			add_modifier = { name = ca_civilian_supremacy years = 5 }
+		}
+	}
+
+	weight = 200
+	transferable = no
+	can_revolution_inherit = no
 }

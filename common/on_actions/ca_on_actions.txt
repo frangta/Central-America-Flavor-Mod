@@ -96,7 +96,8 @@ ca_yearly_pulse_country = {
 }
 
 # CAFM fix: eventos de ambientacion. Como mucho UNO por año y pais (antes salian todos a la vez).
-# "100 = 0" es el peso de "no pasa nada": con 11 eventos x 10 hay ~52 % de que salga uno cada año.
+# "150 = 0" es el peso de "no pasa nada": con 31 eventos x 5 hay ~51 % de que salga uno cada año
+# (calculo con todos los eventos validos).
 ca_yearly_flavor_country = {
 	# CAFM F17: grupo 16 (.88-.98) y 20 dinamicos (.130-.149); 5 anos de espera por evento y pais
 	random_events = {
@@ -132,6 +133,7 @@ ca_yearly_flavor_country = {
 		5 = ca_central_america.147
 		5 = ca_central_america.148
 		5 = ca_central_america.149
+		5 = ca_central_america.1041 # CAFM 6 dic: temporal en la costa del Caribe
 	}
 	events = {
 		ca_central_america.168
@@ -326,5 +328,1303 @@ ca_cholera_monthly_country = {
 ca_ideology_yearly_country = {
 	effect = {
 		ca_ideology_yearly = yes
+	}
+}
+
+# CAFM 3 dic: terremotos. Cuando el juego arranca un `earthquake` (condicion de cosecha de vanilla)
+# en un estado centroamericano, sale .93 con ese estado. Root = pais; scope:state = estado mas afectado.
+on_harvest_condition_started_in_country = {
+	on_actions = { ca_quake_started_country }
+}
+ca_quake_started_country = {
+	trigger = {
+		ca_g16_eligible = yes
+		NOT = { has_variable = ca_g16_93_cd }	# si el terremoto lo arranco .93, ya tiene la espera puesta
+		scope:state = {
+			state_is_in_ca_central_america = yes
+			state_region = { has_harvest_condition = earthquake }
+		}
+	}
+	effect = {
+		scope:state = { save_scope_as = ca_quake_state }
+		trigger_event = { id = ca_central_america.93 popup = yes }
+	}
+}
+
+# CAFM 3 dic: terremotos historicos (en los dos mundos: la naturaleza no depende de la politica).
+# Cartago, 2 sep 1841; San Salvador, 16 abr 1854. El pulso global del dia 1 deja la variable
+# y avisa al dueno del estado con los dias que faltan; .93 arranca el terremoto ese dia.
+on_monthly_pulse = {
+	on_actions = { ca_historic_quakes_monthly }
+}
+ca_historic_quakes_monthly = {
+	effect = {
+		if = {
+			limit = {
+				game_date >= 1841.9.1
+				NOT = { has_global_variable = ca_quake_1841_done }
+			}
+			set_global_variable = ca_quake_1841_done
+			set_global_variable = { name = ca_quake_1841_pending days = 60 }
+			random_country = {
+				limit = { any_scope_state = { state_region = s:STATE_COSTA_RICA } }
+				trigger_event = { id = ca_central_america.93 days = 1 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1854.4.1
+				NOT = { has_global_variable = ca_quake_1854_done }
+			}
+			set_global_variable = ca_quake_1854_done
+			set_global_variable = { name = ca_quake_1854_pending days = 60 }
+			random_country = {
+				limit = { any_scope_state = { state_region = s:STATE_SAN_SALVADOR } }
+				trigger_event = { id = ca_central_america.93 days = 15 popup = yes }
+			}
+		}
+	}
+}
+
+# CAFM 6 dic: el cafe sufre con las condiciones de cosecha malas en un estado cafetalero
+# (CAFM_VANILLA_COSECHAS_INTERACCIONES_ORDENES.md, §1). Root = pais; scope:state = estado.
+on_harvest_condition_started_in_country = {
+	on_actions = { ca_coffee_harvest_hit }
+}
+ca_coffee_harvest_hit = {
+	trigger = {
+		has_journal_entry = je_ca_coffee_boom
+		scope:state ?= {
+			has_building = building_coffee_plantation
+			state_region = {
+				OR = {
+					has_harvest_condition = drought
+					has_harvest_condition = frost
+					has_harvest_condition = hailstorm
+					has_harvest_condition = torrential_rains
+				}
+			}
+		}
+	}
+	effect = {
+		ca_coffee_bar_change = { VALUE = -5 }
+	}
+}
+
+# CAFM 6 dic: fechas historicas 1850-1936 (bloques A-D, Panama, Mosquitia y Belice).
+# Un solo pulso mensual global. Cada entrada sale una vez (variable global ca_era_*):
+# en el mundo historico, en su fecha; en el dinamico, cuando se dan sus condiciones y antes de su limite.
+# Diseno: claude/CAFM_BLOQUES_A_D_1850_1936.md
+on_monthly_pulse = {
+	on_actions = { ca_era_dates_monthly }
+}
+ca_era_dates_monthly = {
+	effect = {
+		# Costa Rica (k2): la IA tambien tiene el diario de la Republica (1842-1850)
+		if = {
+			limit = {
+				game_date >= 1842.9.27
+				game_date < 1850.6.1
+				NOT = { has_global_variable = ca_era_cos_republica_ai }
+				exists = c:COS
+				c:COS = {
+					is_ai = yes
+					NOT = { has_journal_entry = je_ca_cos_republica }
+					NOT = { has_variable = ca_cos_madre_activa }
+					NOT = { has_journal_entry = je_ca_cos_nueva_liga }
+					NOT = { has_journal_entry = je_ca_cos_caida_morazan }
+				}
+			}
+			set_global_variable = ca_era_cos_republica_ai
+			c:COS = {
+				add_journal_entry = { type = je_ca_cos_republica }
+			}
+		}
+		# Colonias: Santo Tomas (belga, 1843)
+		if = {
+			limit = {
+				game_date >= 1843.5.4
+				game_date < 1847.1.1
+				NOT = { has_global_variable = ca_era_gua_1061 }
+				p:x2D4EB6.state.owner ?= { ca_is_ca_national_country = yes }
+			}
+			set_global_variable = ca_era_gua_1061
+			p:x2D4EB6.state.owner ?= { trigger_event = { id = ca_guatemala_events.1061 popup = yes } }
+		}
+		# Colonias: Carlstadt (prusiana, 1846)
+		if = {
+			limit = {
+				game_date >= 1846.9.1
+				game_date < 1850.1.1
+				NOT = { has_global_variable = ca_era_mkt_1061 }
+				exists = c:MKT
+			}
+			set_global_variable = ca_era_mkt_1061
+			c:MKT ?= { trigger_event = { id = ca_mosquitia_events.1061 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1851.11.6
+				game_date < 1853.1.1
+				NOT = { has_global_variable = ca_era_gua_1001 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1001
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1001 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1852.10.7
+				game_date < 1860.1.1
+				NOT = { has_global_variable = ca_era_gua_1002 }
+				has_global_variable = cafm_hc_carrera
+				c:GUA ?= { ruler ?= { this = global_var:cafm_hc_carrera } }
+			}
+			set_global_variable = ca_era_gua_1002
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1002 popup = yes } }
+		}
+		# Colonias: los chinos del Ferrocarril de Panama (1854)
+		if = {
+			limit = {
+				game_date >= 1854.3.30
+				game_date < 1856.1.1
+				NOT = { has_global_variable = ca_era_pnm_1061 }
+				exists = p:xD0EF40.state.owner
+			}
+			set_global_variable = ca_era_pnm_1061
+			p:xD0EF40.state.owner ?= { trigger_event = { id = ca_panama_events.1061 popup = yes } }
+		}
+		# Bloque A: la guerra civil de 1854 (historico; dinamico si Leon esta descontento)
+		if = {
+			limit = {
+				game_date >= 1854.5.5
+				game_date < 1856.1.1
+				NOT = { has_global_variable = ca_era_nic_1001 }
+				exists = c:NIC
+				c:NIC = { is_at_war = no }
+				p:x1070C0.state ?= { owner = c:NIC }
+				OR = {
+					has_global_variable = ca_world_historic
+					c:NIC = { OR = { has_modifier = nic_guerra_de_bandos ig:ig_intelligentsia ?= { ig_approval < -5 } } }
+				}
+			}
+			set_global_variable = ca_era_nic_1001
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1001 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1854.6.1
+				game_date < 1860.1.1
+				NOT = { has_global_variable = ca_era_gua_1062 }
+				any_country = { has_variable = ca_colonia_santo_tomas }
+				OR = {
+					has_global_variable = ca_world_historic
+					any_country = { has_variable = ca_colonia_santo_tomas legitimacy < 40 }
+				}
+			}
+			set_global_variable = ca_era_gua_1062
+			every_country = {
+				limit = { has_variable = ca_colonia_santo_tomas }
+				trigger_event = { id = ca_guatemala_events.1062 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1854.10.21
+				game_date < 1856.1.1
+				NOT = { has_global_variable = ca_era_gua_1003 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1003
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1003 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1855.1.1
+				game_date < 1856.1.1
+				NOT = { has_global_variable = ca_era_nic_1002 }
+				exists = c:PN1
+				c:PN1 = { has_war_with = c:NIC }
+			}
+			set_global_variable = ca_era_nic_1002
+			c:PN1 ?= { trigger_event = { id = ca_nicaragua_events.1002 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1855.6.16
+				game_date < 1856.6.1
+				NOT = { has_global_variable = ca_era_nic_1003 }
+				has_global_variable = ca_walker_contracted
+				exists = c:PN1
+				c:PN1 = { has_war_with = c:NIC }
+			}
+			set_global_variable = ca_era_nic_1003
+			c:PN1 ?= { trigger_event = { id = ca_nicaragua_events.1003 popup = yes } }
+		}
+		# Leon vencido antes de tomar Granada: Walker sale del pais
+		if = {
+			limit = {
+				game_date >= 1855.6.16
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_nic_1011 }
+				has_global_variable = ca_walker_landed
+				NOT = { exists = c:PN1 }
+				NOT = { has_global_variable = ca_walker_in_nicaragua }
+			}
+			set_global_variable = ca_era_nic_1011
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1011 popup = yes } }
+		}
+		# Cae Granada: el 13 oct 1855 (historico) o tras 3 batallas ganadas por Leon con Walker (dinamico)
+		if = {
+			limit = {
+				game_date >= 1855.10.13
+				game_date < 1857.6.1
+				NOT = { has_global_variable = ca_era_nic_1004 }
+				has_global_variable = ca_walker_landed
+				exists = c:PN1
+				exists = c:NIC
+				c:PN1 = { has_war_with = c:NIC }
+				OR = {
+					has_global_variable = ca_world_historic
+					c:PN1 = { has_variable = ca_pn1_victorias var:ca_pn1_victorias >= 3 }
+				}
+			}
+			set_global_variable = ca_era_nic_1004
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1004 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1855.11.8
+				game_date < 1856.6.1
+				NOT = { has_global_variable = ca_era_nic_1005 }
+				has_global_variable = ca_walker_in_nicaragua
+			}
+			set_global_variable = ca_era_nic_1005
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1005 popup = yes } }
+		}
+		# Si Walker deja de gobernar por otra via (guerra perdida, muerte), la Guerra Nacional se da por ganada
+		if = {
+			limit = {
+				game_date >= 1856.1.1
+				NOT = { has_global_variable = ca_era_walker_fallen_check }
+				has_global_variable = ca_walker_in_power
+				NOT = { ca_walker_controls_nicaragua = yes }
+			}
+			set_global_variable = ca_era_walker_fallen_check
+			set_global_variable = ca_walker_fallen
+			every_country = {
+				limit = { has_journal_entry = je_ca_guerra_nacional }
+				set_variable = ca_gn_walker_gone
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1856.3.1
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_cos_1001 }
+				ca_walker_controls_nicaragua = yes
+			}
+			set_global_variable = ca_era_cos_1001
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1001 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.3.20
+				game_date < 1857.1.1
+				NOT = { has_global_variable = ca_era_cos_1002 }
+				exists = c:NIC
+				c:COS ?= { has_war_with = c:NIC }
+			}
+			set_global_variable = ca_era_cos_1002
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1002 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.4.11
+				game_date < 1857.1.1
+				NOT = { has_global_variable = ca_era_cos_1003 }
+				exists = c:NIC
+				c:COS ?= { has_war_with = c:NIC }
+			}
+			set_global_variable = ca_era_cos_1003
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1003 popup = yes } }
+		}
+		# El colera de 1856 (en los dos mundos si el ejercito volvio de Nicaragua)
+		if = {
+			limit = {
+				game_date >= 1856.5.1
+				game_date < 1857.5.1
+				NOT = { has_global_variable = ca_era_cos_1004 }
+				exists = c:NIC
+				c:COS ?= { has_war_with = c:NIC }
+			}
+			set_global_variable = ca_era_cos_1004
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1004 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.7.12
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_nic_1006 }
+				has_global_variable = ca_walker_in_nicaragua
+				NOT = { has_global_variable = ca_walker_fallen }
+				NOT = { has_global_variable = cafm_dead_walker }
+			}
+			set_global_variable = ca_era_nic_1006
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1006 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.7.18
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_els_1001 }
+				ca_walker_controls_nicaragua = yes
+			}
+			set_global_variable = ca_era_els_1001
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1001 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.9.1
+				game_date < 1857.5.1
+				NOT = { has_global_variable = ca_era_nic_1009_dyn }
+				ca_walker_controls_nicaragua = yes
+				any_country = { has_variable = ca_gn_progress var:ca_gn_progress >= 100 }
+			}
+			set_global_variable = ca_era_nic_1009_dyn
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1009 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.9.12
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_reg_1001 }
+				ca_walker_controls_nicaragua = yes
+			}
+			set_global_variable = ca_era_reg_1001
+			every_country = {
+				limit = { has_journal_entry = je_ca_guerra_nacional NOT = { c:ELS ?= this } }
+				trigger_event = { id = ca_central_america.1001 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1856.9.22
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_nic_1007 }
+				ca_walker_rules_nicaragua = yes
+			}
+			set_global_variable = ca_era_nic_1007
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1007 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.11.24
+				game_date < 1858.1.1
+				NOT = { has_global_variable = ca_era_nic_1008 }
+				ca_walker_controls_nicaragua = yes
+				c:NIC = { is_at_war = yes }
+			}
+			set_global_variable = ca_era_nic_1008
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1008 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1856.12.22
+				game_date < 1857.5.1
+				NOT = { has_global_variable = ca_era_cos_1005 }
+				exists = c:NIC
+				c:COS ?= { has_war_with = c:NIC }
+			}
+			set_global_variable = ca_era_cos_1005
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1005 popup = yes } }
+		}
+		# La rendicion de Walker: 1 may 1857 (historico) o cuando la coalicion llena la barra (los dos mundos)
+		if = {
+			limit = {
+				game_date >= 1857.5.1
+				NOT = { has_global_variable = ca_era_nic_1009 }
+				ca_walker_controls_nicaragua = yes
+				OR = {
+					has_global_variable = ca_world_historic
+					any_country = { has_variable = ca_gn_progress var:ca_gn_progress >= 100 }
+				}
+			}
+			set_global_variable = ca_era_nic_1009
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1009 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1858.4.15
+				game_date < 1865.1.1
+				NOT = { has_global_variable = ca_era_cos_1006 }
+				exists = c:NIC
+				exists = c:COS
+				has_global_variable = ca_walker_in_power
+				NOT = { ca_walker_controls_nicaragua = yes }
+			}
+			set_global_variable = ca_era_cos_1006
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1006 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1858.8.19
+				game_date < 1860.1.1
+				NOT = { has_global_variable = ca_era_nic_1012 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_nic_1012
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1012 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1859.4.30
+				game_date < 1870.1.1
+				NOT = { has_global_variable = ca_era_gua_1004 }
+				exists = c:GUA
+			}
+			set_global_variable = ca_era_gua_1004
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1004 popup = yes } }
+		}
+		# El golpe contra Mora: historico el 14 ago 1859; dinamico si los cafetaleros estan descontentos
+		if = {
+			limit = {
+				game_date >= 1859.8.14
+				game_date < 1870.1.1
+				NOT = { has_global_variable = ca_era_cos_1007 }
+				has_global_variable = cafm_hc_juan_rafael_mora
+				NOT = { has_global_variable = cafm_dead_juan_rafael_mora }
+				OR = {
+					has_global_variable = ca_world_historic
+					c:COS ?= {
+						ruler ?= { this = global_var:cafm_hc_juan_rafael_mora }
+						OR = { legitimacy < 40 ig:ig_landowners ?= { ig_approval < 0 } }
+					}
+				}
+			}
+			set_global_variable = ca_era_cos_1007
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1007 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1860.1.28
+				game_date < 1870.1.1
+				NOT = { has_global_variable = ca_era_nic_1010 }
+				exists = c:MKT
+				c:MKT = { is_subject = no }
+				exists = c:NIC
+			}
+			set_global_variable = ca_era_nic_1010
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1010 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1860.4.18
+				game_date < 1865.1.1
+				NOT = { has_global_variable = ca_era_hon_1002 }
+				exists = c:GBR
+			}
+			set_global_variable = ca_era_hon_1002
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1002 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1860.9.12
+				game_date < 1865.1.1
+				NOT = { has_global_variable = ca_era_hon_1001 }
+				has_global_variable = cafm_hc_walker
+				NOT = { has_global_variable = cafm_dead_walker }
+				has_global_variable = ca_walker_fallen
+			}
+			set_global_variable = ca_era_hon_1001
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1001 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1860.9.17
+				game_date < 1866.1.1
+				NOT = { has_global_variable = ca_era_cos_1008 }
+				has_global_variable = ca_mora_overthrown
+				NOT = { has_global_variable = cafm_dead_juan_rafael_mora }
+			}
+			set_global_variable = ca_era_cos_1008
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1008 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1862.5.12
+				game_date < 1870.1.1
+				NOT = { has_global_variable = ca_era_gua_1051 }
+				exists = c:GUA
+				exists = c:GBR
+			}
+			set_global_variable = ca_era_gua_1051
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1051 popup = yes } }
+		}
+		# Linconia: al dueno de Chiriqui
+		if = {
+			limit = {
+				game_date >= 1862.9.15
+				game_date < 1863.6.1
+				NOT = { has_global_variable = ca_era_pnm_1001 }
+				exists = c:USA
+			}
+			set_global_variable = ca_era_pnm_1001
+			p:x357099.state.owner ?= { trigger_event = { id = ca_panama_events.1001 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1863.8.5
+				game_date < 1875.1.1
+				NOT = { has_global_variable = ca_era_gua_1052 }
+				has_global_variable = ca_gua_wyke_signed
+				exists = c:GUA
+			}
+			set_global_variable = ca_era_gua_1052
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1052 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1863.10.26
+				game_date < 1864.6.1
+				NOT = { has_global_variable = ca_era_els_1011 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_els_1011
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1011 popup = yes } }
+		}
+		# Bloque B: muere Carrera (en los dos mundos si sigue en Guatemala)
+		if = {
+			limit = {
+				game_date >= 1865.4.14
+				game_date < 1875.1.1
+				NOT = { has_global_variable = ca_era_gua_1011 }
+				has_global_variable = cafm_hc_carrera
+				NOT = { has_global_variable = cafm_dead_carrera }
+				c:GUA ?= { any_scope_character = { this = global_var:cafm_hc_carrera } }
+			}
+			set_global_variable = ca_era_gua_1011
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1011 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1870.4.27
+				game_date < 1871.1.1
+				NOT = { has_global_variable = ca_era_cos_1011 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_cos_1011
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1011 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1871.6.30
+				game_date < 1872.1.1
+				NOT = { has_global_variable = ca_era_gua_1012 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1012
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1012 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1871.8.1
+				game_date < 1885.1.1
+				NOT = { has_global_variable = ca_era_cos_1012 }
+				c:COS ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_cos_1012
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1012 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1871.9.4
+				game_date < 1890.1.1
+				NOT = { has_global_variable = ca_era_gua_1013 }
+				c:GUA ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_gua_1013
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1013 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1876.5.1
+				game_date < 1877.1.1
+				NOT = { has_global_variable = ca_era_els_1012 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_els_1012
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1012 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1876.8.27
+				game_date < 1877.6.1
+				NOT = { has_global_variable = ca_era_hon_1011 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_hon_1011
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1011 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1877.4.3
+				game_date < 1890.1.1
+				NOT = { has_global_variable = ca_era_gua_1014 }
+				c:GUA ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_gua_1014
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1014 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1880.6.1
+				game_date < 1895.1.1
+				NOT = { has_global_variable = ca_era_hon_1012 }
+				c:HON ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_hon_1012
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1012 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1880.10.1
+				game_date < 1895.1.1
+				NOT = { has_global_variable = ca_era_hon_1013 }
+				c:HON ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_hon_1013
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1013 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1881.1.1
+				game_date < 1890.1.1
+				NOT = { has_global_variable = ca_era_mkt_1002 }
+				c:MKT ?= { has_journal_entry = je_ca_mkt_reserva }
+			}
+			set_global_variable = ca_era_mkt_1002
+			c:MKT ?= { trigger_event = { id = ca_mosquitia_events.1002 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1881.2.15
+				game_date < 1895.1.1
+				NOT = { has_global_variable = ca_era_els_1013 }
+				c:ELS ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_els_1013
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1013 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1881.7.2
+				game_date < 1890.1.1
+				NOT = { has_global_variable = ca_era_mkt_1003 }
+				c:MKT ?= { has_journal_entry = je_ca_mkt_reserva }
+			}
+			set_global_variable = ca_era_mkt_1003
+			c:MKT ?= { trigger_event = { id = ca_mosquitia_events.1003 popup = yes } }
+		}
+		# Bloque C: la cuestion del canal (Nicaragua)
+		if = {
+			limit = {
+				game_date >= 1885.1.1
+				game_date < 1900.1.1
+				NOT = { has_global_variable = ca_era_canal_open }
+				exists = c:NIC
+				c:NIC = { is_subject = no }
+				NOT = { has_global_variable = ca_canal_nicaragua }
+			}
+			set_global_variable = ca_era_canal_open
+			c:NIC ?= { ca_canal_open = yes }
+		}
+		if = {
+			limit = {
+				game_date >= 1885.4.2
+				game_date < 1886.1.1
+				NOT = { has_global_variable = ca_era_gua_1015 }
+				has_global_variable = cafm_hc_justo_rufino_barrios
+				NOT = { has_global_variable = cafm_dead_justo_rufino_barrios }
+				OR = {
+					has_global_variable = ca_world_historic
+					c:GUA ?= {
+						ruler ?= { this = global_var:cafm_hc_justo_rufino_barrios }
+						has_variable = ca_union_campaign_fired
+						is_at_war = yes
+					}
+				}
+			}
+			set_global_variable = ca_era_gua_1015
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1015 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1888.10.20
+				game_date < 1891.1.1
+				NOT = { has_global_variable = ca_era_cos_1061 }
+				c:COS ?= { has_variable = ca_cos_railway_contract }
+			}
+			set_global_variable = ca_era_cos_1061
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1061 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1890.1.1
+				game_date < 1905.1.1
+				NOT = { has_global_variable = ca_era_gua_1026 }
+				c:GUA ?= { has_journal_entry = je_ca_reforma_liberal }
+			}
+			set_global_variable = ca_era_gua_1026
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1026 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1890.11.11
+				game_date < 1892.1.1
+				NOT = { has_global_variable = ca_era_mkt_1004 }
+				has_global_variable = ca_world_historic
+				exists = c:MKT
+			}
+			set_global_variable = ca_era_mkt_1004
+			c:MKT ?= { trigger_event = { id = ca_mosquitia_events.1004 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1890.12.7
+				game_date < 1900.1.1
+				NOT = { has_global_variable = ca_era_cos_1013 }
+				c:COS ?= { has_variable = ca_cos_railway_contract }
+			}
+			set_global_variable = ca_era_cos_1013
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1013 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1892.3.15
+				game_date < 1893.1.1
+				NOT = { has_global_variable = ca_era_gua_1021 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1021
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1021 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1893.7.25
+				game_date < 1894.1.1
+				NOT = { has_global_variable = ca_era_nic_1021 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_nic_1021
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1021 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1894.2.12
+				game_date < 1895.1.1
+				NOT = { has_global_variable = ca_era_nic_1022 }
+				has_global_variable = ca_world_historic
+				c:MKT ?= { is_subject_of = c:NIC }
+			}
+			set_global_variable = ca_era_nic_1022
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1022 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1894.2.22
+				game_date < 1895.1.1
+				NOT = { has_global_variable = ca_era_hon_1021 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_hon_1021
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1021 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1894.11.20
+				game_date < 1896.1.1
+				NOT = { has_global_variable = ca_era_nic_1023 }
+				has_global_variable = ca_world_historic
+				c:MKT ?= { is_subject_of = c:NIC }
+			}
+			set_global_variable = ca_era_nic_1023
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1023 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1898.2.8
+				game_date < 1899.1.1
+				NOT = { has_global_variable = ca_era_gua_1022 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1022
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1022 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1898.11.13
+				game_date < 1899.6.1
+				NOT = { has_global_variable = ca_era_els_1021 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_els_1021
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1021 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1899.3.30
+				game_date < 1910.1.1
+				NOT = { has_global_variable = ca_era_cos_1021 }
+				c:COS ?= { OR = { has_modifier = ca_banana_concession_mod has_variable = ca_cos_railway_contract } }
+			}
+			set_global_variable = ca_era_cos_1021
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1021 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1899.6.1
+				game_date < 1915.1.1
+				NOT = { has_global_variable = ca_era_hon_1022 }
+				exists = c:HON
+			}
+			set_global_variable = ca_era_hon_1022
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1022 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1899.10.28
+				game_date < 1905.1.1
+				NOT = { has_global_variable = ca_era_gua_1024 }
+				has_global_variable = cafm_hc_estrada_cabrera
+				c:GUA ?= { ruler ?= { this = global_var:cafm_hc_estrada_cabrera } }
+			}
+			set_global_variable = ca_era_gua_1024
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1024 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1902.10.24
+				game_date < 1903.6.1
+				NOT = { has_global_variable = ca_era_gua_1023 }
+				exists = c:GUA
+			}
+			set_global_variable = ca_era_gua_1023
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1023 popup = yes } }
+		}
+		# Panama se separa (historico; dinamico si el canal fue a Panama)
+		if = {
+			limit = {
+				game_date >= 1903.11.3
+				game_date < 1915.1.1
+				NOT = { has_global_variable = ca_era_pnm_1041 }
+				NOT = { exists = c:PNM }
+				NOT = { has_global_variable = ca_canal_nicaragua }
+				p:xD0EF40.state.owner ?= { NOT = { ca_is_ca_national_country = yes } }
+				OR = {
+					has_global_variable = ca_world_historic
+					has_global_variable = ca_canal_panama
+				}
+			}
+			set_global_variable = ca_era_pnm_1041
+			p:xD0EF40.state.owner ?= { trigger_event = { id = ca_panama_events.1041 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1903.11.18
+				game_date < 1915.1.1
+				NOT = { has_global_variable = ca_era_pnm_1042 }
+				exists = c:PNM
+				p:xD0EF40.state ?= { owner = c:PNM }
+				NOT = { has_global_variable = ca_canal_nicaragua }
+			}
+			set_global_variable = ca_era_pnm_1042
+			c:PNM ?= { trigger_event = { id = ca_panama_events.1042 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1906.1.1
+				game_date < 1914.1.1
+				NOT = { has_global_variable = ca_era_pnm_1044 }
+				exists = c:PNM
+				has_global_variable = ca_pnm_canal_zone_signed
+			}
+			set_global_variable = ca_era_pnm_1044
+			c:PNM ?= { trigger_event = { id = ca_panama_events.1044 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1907.3.18
+				game_date < 1907.12.1
+				NOT = { has_global_variable = ca_era_hon_1023 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_hon_1023
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1023 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1907.12.20
+				game_date < 1910.1.1
+				NOT = { has_global_variable = ca_era_reg_1021 }
+			}
+			set_global_variable = ca_era_reg_1021
+			every_country = {
+				limit = { ca_era_ca_country = yes }
+				trigger_event = { id = ca_central_america.1021 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1909.12.1
+				game_date < 1912.1.1
+				NOT = { has_global_variable = ca_era_nic_1026 }
+				has_global_variable = cafm_hc_jose_santos_zelaya
+				c:NIC ?= { ruler ?= { this = global_var:cafm_hc_jose_santos_zelaya } }
+				OR = {
+					has_global_variable = ca_world_historic
+					c:NIC ?= { has_variable = ca_us_pressure var:ca_us_pressure >= 70 }
+				}
+			}
+			set_global_variable = ca_era_nic_1026
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1026 popup = yes } }
+		}
+		# Bloque D: La intervencion (en los dos mundos)
+		if = {
+			limit = {
+				game_date >= 1909.12.1
+				NOT = { has_global_variable = ca_era_int_open }
+			}
+			set_global_variable = ca_era_int_open
+			every_country = {
+				limit = { ca_era_ca_country = yes }
+				ca_int_open = yes
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1910.5.4
+				game_date < 1910.12.1
+				NOT = { has_global_variable = ca_era_cos_1022 }
+				exists = c:COS
+			}
+			set_global_variable = ca_era_cos_1022
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1022 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1911.1.1
+				game_date < 1920.1.1
+				NOT = { has_global_variable = ca_era_hon_1024 }
+				exists = c:HON
+			}
+			set_global_variable = ca_era_hon_1024
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1024 popup = yes } }
+		}
+		# Companias del mod (IRCA, cafe de la Verapaz, Cuyamel)
+		if = {
+			limit = {
+				game_date >= 1912.6.1
+				game_date < 1925.1.1
+				NOT = { has_global_variable = ca_era_gua_1025 }
+				exists = c:GUA
+			}
+			set_global_variable = ca_era_gua_1025
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1025 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1912.8.4
+				game_date < 1913.1.1
+				NOT = { has_global_variable = ca_era_nic_1031 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_nic_1031
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1031 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1914.8.5
+				game_date < 1925.1.1
+				NOT = { has_global_variable = ca_era_nic_1032 }
+				c:NIC ?= { has_modifier = ca_us_occupation }
+			}
+			set_global_variable = ca_era_nic_1032
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1032 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1914.8.15
+				game_date < 1920.1.1
+				NOT = { has_global_variable = ca_era_pnm_1043 }
+				exists = c:PNM
+				NOT = { has_global_variable = ca_canal_nicaragua }
+			}
+			set_global_variable = ca_era_pnm_1043
+			c:PNM ?= { trigger_event = { id = ca_panama_events.1043 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1917.1.27
+				game_date < 1917.6.1
+				NOT = { has_global_variable = ca_era_cos_1031 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_cos_1031
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1031 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1917.12.25
+				game_date < 1918.6.1
+				NOT = { has_global_variable = ca_era_gua_1031 }
+				exists = c:GUA
+			}
+			set_global_variable = ca_era_gua_1031
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1031 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1919.8.12
+				game_date < 1925.1.1
+				NOT = { has_global_variable = ca_era_cos_1032 }
+				has_global_variable = cafm_hc_tinoco
+				OR = {
+					has_global_variable = ca_world_historic
+					c:COS ?= { ruler ?= { this = global_var:cafm_hc_tinoco } }
+				}
+			}
+			set_global_variable = ca_era_cos_1032
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1032 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1920.4.15
+				game_date < 1925.1.1
+				NOT = { has_global_variable = ca_era_gua_1032 }
+				has_global_variable = cafm_hc_estrada_cabrera
+				OR = {
+					has_global_variable = ca_world_historic
+					c:GUA ?= {
+						ruler ?= { this = global_var:cafm_hc_estrada_cabrera }
+						legitimacy < 30
+					}
+				}
+			}
+			set_global_variable = ca_era_gua_1032
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1032 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1921.1.19
+				game_date < 1922.1.1
+				NOT = { has_global_variable = ca_era_reg_1032 }
+			}
+			set_global_variable = ca_era_reg_1032
+			every_country = {
+				limit = {
+					ca_era_ca_country = yes
+					OR = { c:GUA ?= this c:ELS ?= this c:HON ?= this c:COS ?= this }
+				}
+				trigger_event = { id = ca_central_america.1032 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1922.2.7
+				game_date < 1925.1.1
+				NOT = { has_global_variable = ca_era_reg_1033 }
+				OR = {
+					has_global_variable = ca_world_historic
+					any_country = { has_variable = ca_union_1921_member legitimacy < 30 }
+				}
+			}
+			set_global_variable = ca_era_reg_1033
+			every_country = {
+				limit = { has_variable = ca_union_1921_member }
+				trigger_event = { id = ca_central_america.1033 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1925.2.21
+				game_date < 1926.1.1
+				NOT = { has_global_variable = ca_era_pnm_1045 }
+				has_global_variable = ca_world_historic
+				exists = c:PNM
+				p:xBB820B.state ?= { owner = c:PNM }
+			}
+			set_global_variable = ca_era_pnm_1045
+			c:PNM ?= { trigger_event = { id = ca_panama_events.1045 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1926.5.2
+				game_date < 1927.6.1
+				NOT = { has_global_variable = ca_era_nic_1033 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_nic_1033
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1033 popup = yes } }
+		}
+		# Sandino: con la ocupacion en los dos mundos
+		if = {
+			limit = {
+				game_date >= 1927.7.16
+				game_date < 1933.1.1
+				NOT = { has_global_variable = ca_era_nic_1034 }
+				c:NIC ?= { has_modifier = ca_us_occupation is_at_war = no }
+				p:x95FC5A.state ?= { owner = c:NIC }
+			}
+			set_global_variable = ca_era_nic_1034
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1034 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1929.10.24
+				game_date < 1930.6.1
+				NOT = { has_global_variable = ca_era_reg_1034 }
+			}
+			set_global_variable = ca_era_reg_1034
+			every_country = {
+				limit = { ca_era_ca_country = yes }
+				trigger_event = { id = ca_central_america.1034 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1931.2.14
+				game_date < 1932.1.1
+				NOT = { has_global_variable = ca_era_gua_1033 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1033
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1033 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1931.3.1
+				game_date < 1931.6.1
+				NOT = { has_global_variable = ca_era_els_1031 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_els_1031
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1031 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1931.3.31
+				game_date < 1931.9.1
+				NOT = { has_global_variable = ca_era_nic_1035 }
+				exists = c:NIC
+			}
+			set_global_variable = ca_era_nic_1035
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1035 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1931.12.2
+				game_date < 1932.6.1
+				NOT = { has_global_variable = ca_era_els_1032 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_els_1032
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1032 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1932.1.22
+				game_date < 1932.6.1
+				NOT = { has_global_variable = ca_era_els_1033 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_els_1033
+			c:ELS ?= { trigger_event = { id = ca_el_salvador_events.1033 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1933.1.2
+				game_date < 1934.1.1
+				NOT = { has_global_variable = ca_era_nic_1036 }
+				has_global_variable = ca_world_historic
+				c:NIC ?= { has_modifier = ca_us_occupation }
+			}
+			set_global_variable = ca_era_nic_1036
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1036 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1933.2.1
+				game_date < 1933.6.1
+				NOT = { has_global_variable = ca_era_hon_1031 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_hon_1031
+			c:HON ?= { trigger_event = { id = ca_honduras_events.1031 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1933.2.2
+				game_date < 1936.1.1
+				NOT = { has_global_variable = ca_era_nic_1037 }
+				exists = c:PN5
+				c:PN5 = { has_variable = ca_edsn }
+				c:NIC ?= { NOT = { has_modifier = ca_us_occupation } }
+			}
+			set_global_variable = ca_era_nic_1037
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1037 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1934.2.21
+				game_date < 1936.1.1
+				NOT = { has_global_variable = ca_era_nic_1038 }
+				has_global_variable = cafm_hc_sandino
+				has_global_variable = cafm_hc_somoza
+				c:NIC ?= { any_scope_character = { this = global_var:cafm_hc_sandino } any_scope_character = { this = global_var:cafm_hc_somoza } }
+				OR = {
+					has_global_variable = ca_world_historic
+					c:NIC ?= { NOT = { ruler ?= { this = global_var:cafm_hc_sandino } } }
+				}
+			}
+			set_global_variable = ca_era_nic_1038
+			c:NIC ?= { trigger_event = { id = ca_nicaragua_events.1038 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1934.5.8
+				game_date < 1935.6.1
+				NOT = { has_global_variable = ca_era_gua_1034 }
+				has_global_variable = ca_world_historic
+			}
+			set_global_variable = ca_era_gua_1034
+			c:GUA ?= { trigger_event = { id = ca_guatemala_events.1034 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1934.8.9
+				game_date < 1935.6.1
+				NOT = { has_global_variable = ca_era_cos_1033 }
+				c:COS ?= { has_modifier = ca_banana_concession_mod }
+			}
+			set_global_variable = ca_era_cos_1033
+			c:COS ?= { trigger_event = { id = ca_costa_rica_events.1033 popup = yes } }
+		}
+		# La Reforma liberal en el mundo dinamico: se abre cuando gobierna un liberal (1860-1900)
+		if = {
+			limit = {
+				game_date >= 1860.1.1
+				game_date < 1900.1.1
+				NOT = { has_global_variable = ca_world_historic }
+			}
+			every_country = {
+				limit = {
+					ca_era_ca_country = yes
+					NOT = { has_variable = ca_rl_opened }
+					ca_rl_liberal_ruler = yes
+				}
+				ca_rl_open = yes
+			}
+		}
 	}
 }

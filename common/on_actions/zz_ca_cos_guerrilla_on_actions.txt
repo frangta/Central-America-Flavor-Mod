@@ -5,19 +5,115 @@ on_battle_won = {
 	}
 }
 
-# Root = pais que gana la batalla; scope:enemy_country = el que la pierde
+# Root = pais que gana la batalla; scope:enemy_country = el que la pierde.
+# CAFM 5 dic: cuenta toda batalla entre Costa Rica y los ligueros (tambien tras la
+# Ofensiva final, que vale el doble) y lleva los contadores del minimapa.
 ca_cos_guerrilla_battle_score = {
 	trigger = {
-		has_variable = ca_cos_guerrilla
-		scope:enemy_country ?= { has_variable = ca_cos_guerrilla }
+		OR = {
+			AND = {
+				c:COS ?= this
+				has_journal_entry = je_ca_pacificacion_norte
+				scope:enemy_country ?= { has_variable = ca_pc2_ligueros }
+			}
+			AND = {
+				has_variable = ca_pc2_ligueros
+				scope:enemy_country ?= {
+					c:COS ?= this
+					has_journal_entry = je_ca_pacificacion_norte
+				}
+			}
+		}
 	}
 	effect = {
 		if = {
 			limit = { c:COS ?= this }
-			ca_cos_pn_progress_add = { VALUE = 5 }
+			if = {
+				limit = { has_variable = ca_cos_pn_ofensiva_final }
+				ca_cos_pn_progress_add = { VALUE = 10 }
+			}
+			else = {
+				ca_cos_pn_progress_add = { VALUE = 5 }
+			}
+			if = {
+				limit = { NOT = { has_variable = ca_cos_pn_batallas_ganadas } }
+				set_variable = { name = ca_cos_pn_batallas_ganadas value = 0 }
+			}
+			change_variable = { name = ca_cos_pn_batallas_ganadas add = 1 }
 		}
 		else = {
-			c:COS ?= { ca_cos_pn_progress_add = { VALUE = -5 } }
+			c:COS ?= {
+				if = {
+					limit = { has_variable = ca_cos_pn_ofensiva_final }
+					ca_cos_pn_progress_add = { VALUE = -10 }
+				}
+				else = {
+					ca_cos_pn_progress_add = { VALUE = -5 }
+				}
+				if = {
+					limit = { NOT = { has_variable = ca_cos_pn_batallas_perdidas } }
+					set_variable = { name = ca_cos_pn_batallas_perdidas value = 0 }
+				}
+				change_variable = { name = ca_cos_pn_batallas_perdidas add = 1 }
+			}
+		}
+	}
+}
+
+# CAFM 6 dic: batallas que mueven el contenido 1850-1936
+# (Walker con Leon, la Guerra Nacional y Sandino). Root = ganador; scope:enemy_country = perdedor.
+on_battle_won = {
+	on_actions = {
+		ca_era_battle_score
+	}
+}
+ca_era_battle_score = {
+	effect = {
+		# 1. Leon con Walker gana a Granada: cuenta para que caiga Granada (ca_nicaragua_events.1004)
+		if = {
+			limit = {
+				has_variable = ca_pn1_democratas
+				has_global_variable = ca_walker_landed
+				scope:enemy_country ?= { c:NIC ?= this }
+			}
+			change_variable = { name = ca_pn1_victorias add = 1 }
+		}
+		# 2. La Guerra Nacional
+		if = {
+			limit = {
+				has_journal_entry = je_ca_guerra_nacional
+				scope:enemy_country ?= { c:NIC ?= this }
+				ca_walker_controls_nicaragua = yes
+			}
+			ca_gn_progress_add = { VALUE = 5 }
+		}
+		else_if = {
+			limit = {
+				c:NIC ?= this
+				ca_walker_controls_nicaragua = yes
+				scope:enemy_country ?= { has_journal_entry = je_ca_guerra_nacional }
+			}
+			scope:enemy_country = { ca_gn_progress_add = { VALUE = -5 } }
+		}
+		# 3. Sandino: la barra la lleva Nicaragua
+		if = {
+			limit = {
+				has_variable = ca_edsn
+				scope:enemy_country ?= { c:NIC ?= this }
+			}
+			c:NIC ?= {
+				change_variable = { name = ca_sandino add = 5 }
+				clamp_variable = { name = ca_sandino max = 100 min = 0 }
+			}
+		}
+		else_if = {
+			limit = {
+				c:NIC ?= this
+				has_variable = ca_sandino
+				scope:enemy_country ?= { has_variable = ca_edsn }
+			}
+			change_variable = { name = ca_sandino add = -5 }
+			clamp_variable = { name = ca_sandino max = 100 min = 0 }
 		}
 	}
 }

@@ -128,7 +128,7 @@ je_ca_historic_situation_in_costarica = {
 		effect = {
 			custom_tooltip = je_ca_cos_mother_complete_outcome_tt # CAFM P19
 			ca_cos_close_mother_effect = yes
-			trigger_event = { id = ca_costa_rica_events.300 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.500 popup = yes }
 		}
 	}
 
@@ -154,23 +154,51 @@ je_ca_historic_situation_in_costarica = {
 		effect = {
 			custom_tooltip = je_ca_cos_mother_fail_outcome_tt # CAFM P19
 			ca_cos_close_mother_effect = yes
-			# Fracaso gradual: la barra decide cuan grave es la caida
+			# CAFM 6 dic (k6 a): si Morazan vence en El Jocote, siempre gobierna (.502).
+			# Con la soberania en 25 o menos, al caer el Aguila renace la Liga (.507 -> .501).
 			if = {
-				limit = {
-					scope:journal_entry = {
-						scripted_bar_progress = { name = ca_cos_soberania_bar value <= 25 }
+				limit = { has_variable = ca_cos_morazan_victorioso }
+				if = {
+					limit = {
+						scope:journal_entry = {
+							scripted_bar_progress = { name = ca_cos_soberania_bar value <= 25 }
+						}
 					}
+					set_variable = ca_cos_liga_tras_morazan
 				}
-				# Fracaso grave: la Liga renace
-				trigger_event = { id = ca_costa_rica_events.310 popup = yes }
+				trigger_event = { id = ca_costa_rica_events.502 popup = yes }
 			}
 			else = {
-				# Fracaso leve: Morazan gobierna Costa Rica
-				trigger_event = { id = ca_costa_rica_events.320 popup = yes }
+				# La soberania llego a 0: la Liga renace
+				trigger_event = { id = ca_costa_rica_events.501 popup = yes }
 			}
 		}
 	}
 
+	# CAFM 6 dic (k3): la era de Carrillo termina el 1 ene 1843 aunque el diario se abriera tarde
+	# (antes solo el plazo de 2 555 dias, que desde 1838 llegaba a 1845)
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		trigger = {
+			custom_tooltip = {
+				text = je_ca_historic_situation_in_costarica_goal_fin_era
+				game_date >= 1843.1.1
+			}
+		}
+		effect = {
+			custom_tooltip = je_ca_cos_mother_timeout_outcome_tt
+			ca_cos_close_mother_effect = yes
+			if = {
+				limit = {
+					game_date < 1850.6.1
+					NOT = { has_journal_entry = je_ca_cos_republica }
+				}
+				add_journal_entry = { type = je_ca_cos_republica }
+			}
+		}
+	}
 	outcome = {
 		header = JOURNAL_ENTRY_TIMEOUT
 		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
@@ -280,7 +308,11 @@ je_ca_pacificacion_norte = {
 		color = "gold_positive"
 		trigger = {
 			OR = {
-				scope:journal_entry = { is_goal_complete = yes }
+				# CAFM 5 dic: con la guerra abierta, la barra en 100 lanza .115 (piden la paz) en vez de cerrar
+				AND = {
+					scope:journal_entry = { is_goal_complete = yes }
+					NOT = { ca_cos_pn_ligueros_en_guerra = yes }
+				}
 				# CAFM P15: los Ligueros de Quijano fueron derrotados (Costa Rica los anexiono)
 				AND = {
 					has_variable = ca_cos_pn_ligueros_alzados
@@ -296,7 +328,7 @@ je_ca_pacificacion_norte = {
 			set_variable = ca_cos_cap_a_exito
 			ca_cos_change_soberania_effect = { VALUE = 20 }
 			# Fase 3 en orden historico: ciudad heroica (3 sep) -> Informe Jimenez (10 sep) -> Maniobra maestra
-			trigger_event = { id = ca_costa_rica_events.10 days = 20 }
+			trigger_event = { id = ca_costa_rica_events.111 days = 20 }
 		}
 	}
 
@@ -307,7 +339,12 @@ je_ca_pacificacion_norte = {
 		color = "blue_negative"
 		trigger = {
 			OR = {
-				game_date >= 1837.1.1
+				# CAFM 5 dic: el 1 ene 1837 no falla si la guerra sigue abierta; tope el 1 jul 1837
+				AND = {
+					game_date >= 1837.1.1
+					NOT = { ca_cos_pn_ligueros_en_guerra = yes }
+				}
+				game_date >= 1837.7.1
 				has_variable = ca_cos_pn_derrota # CAFM P15: la guerra contra los ligueros se perdio
 			}
 		}
@@ -316,7 +353,7 @@ je_ca_pacificacion_norte = {
 			remove_variable = ca_crisis_guanacaste_active
 			set_variable = ca_cos_guanacaste_perdido
 			ca_cos_change_soberania_effect = { VALUE = -30 }
-			trigger_event = { id = ca_costa_rica_events.99 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.119 popup = yes }
 		}
 	}
 
@@ -577,8 +614,9 @@ je_ca_cos_regreso_aguila = {
 		color = "gold_positive"
 		trigger = {
 			OR = {
-				has_variable = ca_morazan_stayed_in_peru  # 203.b: Morazan se queda en Peru
-				has_variable = ca_cos_morazan_derrotado   # 340.a: Carrillo resiste
+				has_variable = ca_morazan_stayed_in_peru  # .406.b: Morazan se queda en el Peru
+				has_variable = ca_cos_morazan_derrotado   # .408.b: Villasenor resiste
+				has_variable = ca_cos_aguila_superado     # CAFM 6 dic (k7): Morazan murio o no esta en el exilio
 			}
 		}
 		effect = {
@@ -648,6 +686,12 @@ je_ca_cos_caida_morazan = {
 			ca_cos_caida_beats_effect = yes
 		}
 	}
+	# CAFM 6 dic (k5): las consecuencias tambien corren aqui (antes solo en el diario madre)
+	on_monthly_pulse = {
+		effect = {
+			ca_cos_consequences_monthly = yes
+		}
+	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
@@ -680,7 +724,7 @@ je_ca_cos_caida_morazan = {
 			custom_tooltip = je_ca_cos_caida_timeout_outcome_tt # CAFM P19
 			if = {
 				limit = { NOT = { has_variable = ca_cos_revuelta_fired } }
-				trigger_event = { id = ca_costa_rica_events.350 popup = yes }
+				trigger_event = { id = ca_costa_rica_events.506 popup = yes }
 			}
 		}
 	}
@@ -709,6 +753,13 @@ je_ca_cos_nueva_liga = {
 	}
 
 	scripted_progress_bar = ca_cos_reunificacion_bar
+
+	# CAFM 6 dic (k5): las consecuencias tambien corren aqui (antes solo en el diario madre)
+	on_monthly_pulse = {
+		effect = {
+			ca_cos_consequences_monthly = yes
+		}
+	}
 
 	#CAFM FIX
 
@@ -759,11 +810,11 @@ je_ca_cos_nueva_liga = {
 					}
 				}
 				# Quedan ciudades: se reunen por pacto
-				trigger_event = { id = ca_costa_rica_events.360 popup = yes }
+				trigger_event = { id = ca_costa_rica_events.600 popup = yes }
 			}
 			else = {
 				# Todas fueron reconquistadas
-				trigger_event = { id = ca_costa_rica_events.361 popup = yes }
+				trigger_event = { id = ca_costa_rica_events.601 popup = yes }
 			}
 		}
 	}
@@ -775,7 +826,7 @@ je_ca_cos_nueva_liga = {
 		flags = { timeout }
 		effect = {
 			custom_tooltip = je_ca_cos_liga_timeout_outcome_tt # CAFM P19
-			trigger_event = { id = ca_costa_rica_events.362 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.602 popup = yes }
 		}
 	}
 
@@ -825,22 +876,22 @@ je_ca_cos_nueva_liga = {
 #			ca_costa_rica_events.2		# Las cicatrices de la Ley de la Ambulancia
 #			ca_costa_rica_events.3		# La dimision de Carrillo (>= 1836.3.2)
 #			# FASE 2 - La Pacificacion del Norte (jun - ago 1836)
-#			ca_costa_rica_events.4		# El motin de la Villa (>= 1836.6.1) -> abre je_ca_pacificacion_norte
-#			ca_costa_rica_events.6		# El saqueo de Bagaces (>= 1836.7.7)
-#			ca_costa_rica_events.7		# El desembarco en El Bolson (>= 1836.8.1)
+#			ca_costa_rica_events.102		# El motin de la Villa (>= 1836.6.1) -> abre je_ca_pacificacion_norte
+#			ca_costa_rica_events.105		# El saqueo de Bagaces (>= 1836.7.7)
+#			ca_costa_rica_events.107		# El desembarco en El Bolson (>= 1836.8.1)
 #			# BOCAS DEL TORO (1836 - 1837)
-#			ca_costa_rica_events.12		# Subditos de la Corona en el Caribe (1836.2 - 1836.4)
+#			ca_costa_rica_events.200		# Subditos de la Corona en el Caribe (1836.2 - 1836.4)
 #			# FASE 4 - Elecciones y golpe (1837 - 1838)
-#			ca_costa_rica_events.19		# Los electores de 1837
-#			ca_costa_rica_events.20		# El golpe josefino (1838.5)
+#			ca_costa_rica_events.300		# Los electores de 1837
+#			ca_costa_rica_events.306		# El golpe josefino (1838.5)
 #			# FASE 5 - Morazan en el exilio (1840 - 1841)
-#			ca_costa_rica_events.201	# El manifiesto de David
-#			ca_costa_rica_events.202	# Sombras y mercenarios en Lima
-#			ca_costa_rica_events.203	# La encrucijada andina
+#			ca_costa_rica_events.403	# El manifiesto de David
+#			ca_costa_rica_events.405	# Sombras y mercenarios en Lima
+#			ca_costa_rica_events.406	# La encrucijada andina
 #			# FASE 6 - La Republica (1844 - 1849)
-#			ca_costa_rica_events.22		# Primer sufragio directo (1844)
-#			ca_costa_rica_events.23		# Elecciones de 1847
-#			ca_costa_rica_events.24		# Elecciones extraordinarias (1849)
+#			ca_costa_rica_events.703		# Primer sufragio directo (1844)
+#			ca_costa_rica_events.708		# Elecciones de 1847
+#			ca_costa_rica_events.713		# Elecciones extraordinarias (1849)
 #		}
 #	}
 #
@@ -897,7 +948,7 @@ je_ca_cos_nueva_liga = {
 ## =========================================================================
 ## COSTA RICA - CRISIS: LA PACIFICACION DEL NORTE (junio - diciembre 1836)
 ##
-## La abre el evento ca_costa_rica_events.4 (El motin de la Villa).
+## La abre el evento ca_costa_rica_events.102 (El motin de la Villa).
 ## Los eventos 5, 6, 7 y 81 suman progreso con:
 ##   je:je_ca_pacificacion_norte ?= { add_progress = { value = X name = ca_pacificacion_norte_bar } }
 ## Resolucion:
@@ -924,7 +975,7 @@ je_ca_cos_nueva_liga = {
 #
 #	on_complete = {
 #		remove_variable = ca_crisis_guanacaste_active
-#		trigger_event = { id = ca_costa_rica_events.9 days = 2 }
+#		trigger_event = { id = ca_costa_rica_events.112 days = 2 }
 #		je:je_ca_historic_situation_in_costarica ?= {
 #			add_progress = { value = 15 name = ca_cos_consolidation_bar }
 #		}
@@ -936,7 +987,7 @@ je_ca_cos_nueva_liga = {
 #
 #	on_fail = {
 #		remove_variable = ca_crisis_guanacaste_active
-#		trigger_event = { id = ca_costa_rica_events.99 popup = yes }
+#		trigger_event = { id = ca_costa_rica_events.119 popup = yes }
 #		je:je_ca_historic_situation_in_costarica ?= {
 #			add_progress = { value = -20 name = ca_cos_consolidation_bar }
 #		}
@@ -975,6 +1026,12 @@ je_ca_cos_republica = {
 	on_weekly_pulse = {
 		effect = {
 			ca_cos_republica_beats_effect = yes
+		}
+	}
+	# CAFM 6 dic (k5): las consecuencias tambien corren aqui (antes solo en el diario madre)
+	on_monthly_pulse = {
+		effect = {
+			ca_cos_consequences_monthly = yes
 		}
 	}
 

@@ -18,6 +18,11 @@ cafm_cast_monthly_pulse_country = {
 			}
 			cafm_cast_uca_historical_deaths = yes
 		}
+		# CAFM fix 2 dic: la restauración de Los Altos (1848) nunca se llamaba; funciona con jugador o IA
+		if = {
+			limit = { c:GUA ?= this }
+			cafm_altos_1848_pulse = yes
+		}
 		# CAFM Z7: sucesión histórica de los estados (solo IA, mundo histórico)
 		cafm_cast_historic_succession = yes
 	}
