@@ -22,7 +22,7 @@ ca_button_nic_mediar = {
 
 	effect = {
 		set_variable = { name = nic_mediar_cd days = 365 }
-		add_treasury = -12000
+		add_treasury = { value = ca_money_k multiply = -12 }
 		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		custom_tooltip = {
@@ -83,7 +83,7 @@ ca_button_nic_pagar_al_mariscal = {
 
 	effect = {
 		set_variable = { name = nic_fonseca_cd days = 730 }
-		add_treasury = -20000
+		add_treasury = { value = ca_money_k multiply = -20 }
 		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		custom_tooltip = {
 			text = nic_fonseca_down_15_tt
@@ -112,7 +112,7 @@ ca_button_nic_cortejar_companias = {
 
 	effect = {
 		set_variable = { name = nic_transito_cd days = 365 }
-		add_treasury = -8000
+		add_treasury = { value = ca_money_k multiply = -8 }
 		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		custom_tooltip = {
 			text = nic_transito_up_10_tt
@@ -141,7 +141,7 @@ ca_button_hon_ordenar_hacienda = {
 
 	effect = {
 		set_variable = { name = hon_hacienda_cd days = 365 }
-		add_treasury = -15000
+		add_treasury = { value = ca_money_k multiply = -15 }
 		add_modifier = { name = hon_constitucion_vigente months = 60 }
 		custom_tooltip = {
 			text = hon_republica_up_8_tt
@@ -201,7 +201,7 @@ ca_button_hon_guarnecer_trujillo = {
 	effect = {
 		set_variable = { name = hon_trujillo_cd days = 730 }
 		set_variable = hon_guarnicion_trujillo
-		add_treasury = -20000
+		add_treasury = { value = ca_money_k multiply = -20 }
 		custom_tooltip = {
 			text = hon_costa_down_10_tt
 			change_variable = { name = hon_costa subtract = 10 }
@@ -258,7 +258,7 @@ ca_button_mkt_pedir_subvencion = {
 	effect = {
 		set_variable = { name = mkt_subvencion_cd days = 730 }
 		set_variable = mkt_subvencion
-		add_treasury = 15000
+		add_treasury = { value = ca_money_k multiply = 15 }
 		custom_tooltip = {
 			text = mkt_protectorado_up_10_tt
 			change_variable = { name = mkt_protectorado add = 10 }
@@ -344,7 +344,7 @@ ca_button_mkt_conceder_cortes = {
 
 	effect = {
 		set_variable = { name = mkt_cortes_cd days = 365 }
-		add_treasury = 10000
+		add_treasury = { value = ca_money_k multiply = 10 }
 		add_modifier = { name = mkt_licencias_de_caoba months = 60 }
 		custom_tooltip = {
 			text = mkt_reino_up_8_tt

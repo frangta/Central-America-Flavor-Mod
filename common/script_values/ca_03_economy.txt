@@ -34,6 +34,20 @@ ca_money_large = {
 	min = 200
 }
 
+# Unidad para los montos que antes eran fijos (3 dic): 1 = 1 000 libras de una
+# economia de referencia (~6 M de PIB). Asi ca_money_k x 5 = ca_money_medium y
+# el orden entre opciones se conserva, pero escala con el PIB de quien paga.
+# Uso:  add_treasury = { value = ca_money_k multiply = -10 }   # antes -10000
+ca_money_k = {
+	value = gdp
+	multiply = 0.000016
+	min = 16
+}
+
+ca_money_k10 = {
+	value = ca_money_k
+	multiply = 10
+}
 
 # --- Costos de botones y eventos (diario §7, grupo 16) ---
 

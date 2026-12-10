@@ -77,6 +77,9 @@ ca_cos_pn_create_partido = {
 # -------------------------------------------------------------------------
 ca_cos_pn_ligueros_rise = {
 	set_variable = ca_cos_pn_ligueros_alzados
+	# CAFM 5 dic: contadores de batallas del minimapa
+	set_variable = { name = ca_cos_pn_batallas_ganadas value = 0 }
+	set_variable = { name = ca_cos_pn_batallas_perdidas value = 0 }
 	# a) Si el Partido no existia (alternativa), se crea ahora con la villa
 	if = {
 		limit = {
@@ -122,7 +125,7 @@ ca_cos_pn_ligueros_rise = {
 				combat_unit = {
 					type = unit_type:combat_unit_type_irregular_infantry
 					state_region = s:STATE_COSTA_RICA
-					count = 3
+					count = 1 # CAFM 5 dic: unos pocos cientos de hombres (antes 3)
 				}
 			}
 			if = {
@@ -139,7 +142,7 @@ ca_cos_pn_ligueros_rise = {
 					combat_unit = {
 						type = unit_type:combat_unit_type_irregular_infantry
 						state_region = s:STATE_COSTA_RICA
-						count = 3
+						count = 1 # CAFM 5 dic: unos pocos cientos de hombres (antes 3)
 					}
 				}
 			}
@@ -162,16 +165,12 @@ ca_cos_pn_ligueros_rise = {
 		}
 		# d) La guerra: Costa Rica quiere anexionar a los ligueros
 		set_variable = ca_cos_guerrilla
-		# CAFM P17: la jugada se crea desde el pais objetivo y el atacante va en initiator
-		# (target_country no es un campo de create_diplomatic_play; ver effects.log)
-		c:PC2 = {
-			create_diplomatic_play = {
-				name = ca_cos_guerra_de_la_liga
-				initiator = root
-				type = dp_annex_war
-				war = yes
-				escalation = 100
-			}
+		# CAFM fix 2 dic: forma de vanilla (el scope es el atacante; initiator y war no se aceptan)
+		create_diplomatic_play = {
+			name = ca_cos_guerra_de_la_liga
+			type = dp_annex_war
+			target_country = c:PC2
+			escalation = 100
 		}
 		# Si el juego no deja empezar la guerra (Costa Rica es subdita de la UCA),
 		# se recurre a la guerra civil
@@ -183,6 +182,43 @@ ca_cos_pn_ligueros_rise = {
 			}
 			annex_as_civil_war = c:PC2
 			set_variable = ca_cos_pn_guerra_civil
+		}
+	}
+}
+
+# -------------------------------------------------------------------------
+# CAFM 5 dic: la expedicion de Villasenor (botón, .101.a/.b y .103.a).
+# Crea la "Columna de Villasenor" (1 batallon: unos 800 hombres) con Villasenor
+# al mando. Scope: Costa Rica. El costo y el progreso los pone quien la llama.
+# -------------------------------------------------------------------------
+ca_cos_pn_send_expedition = {
+	set_variable = ca_cos_expedicion_en_campo
+	add_modifier = { name = ca_cos_expedicion_villasenor months = 6 }
+	cafm_spawn_or_transfer = { KEY = villasenor TEMPLATE = cafm_vicente_villasenor RULER = no }
+	random_scope_state = {
+		limit = { state_region = s:STATE_COSTA_RICA }
+		save_scope_as = ca_cos_pn_home_state
+	}
+	if = {
+		limit = { exists = scope:ca_cos_pn_home_state }
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_central_america
+			name = "Columna de Villasenor"
+			combat_unit = {
+				type = unit_type:combat_unit_type_irregular_infantry
+				state_region = s:STATE_COSTA_RICA
+				count = 1
+			}
+			save_scope_as = ca_cos_pn_columna
+		}
+		if = {
+			limit = {
+				exists = scope:ca_cos_pn_columna
+				has_global_variable = cafm_hc_villasenor
+				global_var:cafm_hc_villasenor = { has_role = character_role_general }
+			}
+			global_var:cafm_hc_villasenor = { transfer_to_formation = scope:ca_cos_pn_columna }
 		}
 	}
 }
@@ -200,6 +236,17 @@ ca_cos_pn_end_guerrilla = {
 # Revision semanal (pulso del diario). Scope: Costa Rica.
 # -------------------------------------------------------------------------
 ca_cos_pn_weekly_check = {
+	# CAFM 5 dic: barra en 100 con la guerra abierta -> los ligueros piden la paz (.115)
+	if = {
+		limit = {
+			ca_cos_pn_ligueros_en_guerra = yes
+			has_variable = ca_pacificacion_progress
+			var:ca_pacificacion_progress >= 100
+			NOT = { has_variable = ca_cos_pn_paz_pedida }
+		}
+		set_variable = ca_cos_pn_paz_pedida
+		trigger_event = { id = ca_costa_rica_events.115 popup = yes }
+	}
 	# La guerra ya empezo (la jugada diplomatica puede tardar en escalar)
 	if = {
 		limit = {

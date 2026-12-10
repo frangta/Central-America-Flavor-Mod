@@ -259,6 +259,43 @@ cafm_cast_set_ruler_gua = {
 		limit = { game_date < 1851.11.6 }
 		cafm_spawn_or_transfer = { KEY = mariano_paredes_gua TEMPLATE = cafm_mariano_paredes RULER = yes }
 	}
+# CAFM 6 dic: 1851-1935 (solo gobernantes clave; en los huecos el juego elige)
+	else_if = {
+		limit = { game_date < 1865.4.14 }
+		cafm_spawn_or_transfer = { KEY = carrera TEMPLATE = gua_rafael_carrera_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1871.6.30 }
+		cafm_spawn_or_transfer = { KEY = cerna TEMPLATE = gua_vicente_cerna_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1873.6.4 }
+		cafm_spawn_or_transfer = { KEY = garcia_granados TEMPLATE = gua_miguel_garcia_granados_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1885.4.2 }
+		cafm_spawn_or_transfer = { KEY = justo_rufino_barrios TEMPLATE = gua_barrios_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1892.3.15 }
+		cafm_spawn_or_transfer = { KEY = barillas TEMPLATE = gua_manuel_lisandro_barillas_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1898.2.8 }
+		cafm_spawn_or_transfer = { KEY = reina_barrios TEMPLATE = cafm_jose_maria_reina_barrios RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1920.4.15 }
+		cafm_spawn_or_transfer = { KEY = estrada_cabrera TEMPLATE = cafm_manuel_estrada_cabrera RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1931.2.14 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1944.7.1 }
+		cafm_spawn_or_transfer = { KEY = ubico TEMPLATE = cafm_jorge_ubico RULER = yes }
+	}
 }
 
 # --- El Salvador ---
@@ -330,6 +367,67 @@ cafm_cast_set_ruler_els = {
 		limit = { game_date < 1851.1.12 }
 		cafm_spawn_or_transfer = { KEY = vasconcelos TEMPLATE = els_doroteo_vasconcelos_character_template RULER = yes }
 	}
+# CAFM 6 dic: 1851-1935
+	else_if = {
+		limit = { game_date < 1852.2.1 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1854.2.1 }
+		cafm_spawn_or_transfer = { KEY = duenas TEMPLATE = els_francisco_duenas_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1856.2.12 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1858.2.1 }
+		cafm_spawn_or_transfer = { KEY = rafael_campo TEMPLATE = cafm_rafael_campo RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1861.2.7 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1863.10.26 }
+		cafm_spawn_or_transfer = { KEY = gerardo_barrios TEMPLATE = els_gerardo_barrios_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1871.4.15 }
+		cafm_spawn_or_transfer = { KEY = duenas TEMPLATE = els_francisco_duenas_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1876.5.1 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1885.6.21 }
+		cafm_spawn_or_transfer = { KEY = zaldivar TEMPLATE = cafm_rafael_zaldivar RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1898.11.14 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1903.3.1 }
+		cafm_spawn_or_transfer = { KEY = regalado TEMPLATE = cafm_tomas_regalado RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1931.3.1 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1931.12.2 }
+		cafm_spawn_or_transfer = { KEY = arturo_araujo TEMPLATE = cafm_arturo_araujo RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1931.12.4 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1944.5.9 }
+		cafm_spawn_or_transfer = { KEY = hernandez_martinez TEMPLATE = cafm_maximiliano_hernandez_martinez RULER = yes }
+	}
 }
 
 # --- Honduras ---
@@ -376,6 +474,47 @@ cafm_cast_set_ruler_hon = {
 	else_if = {
 		limit = { game_date < 1852.2.1 }
 		cafm_spawn_or_transfer = { KEY = lindo TEMPLATE = juan_lindo_character_template RULER = yes }
+	}
+# CAFM 6 dic: 1852-1935
+	else_if = {
+		limit = { game_date < 1855.6.6 }
+		cafm_spawn_or_transfer = { KEY = cabanas TEMPLATE = hon_cabanas_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1856.2.17 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1862.1.11 }
+		cafm_spawn_or_transfer = { KEY = guardiola TEMPLATE = hon_jose_santos_guardiola_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1876.8.27 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1883.10.19 }
+		cafm_spawn_or_transfer = { KEY = marco_aurelio_soto TEMPLATE = hon_marco_aurelio_soto_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1891.11.30 }
+		cafm_spawn_or_transfer = { KEY = bogran TEMPLATE = hon_bogran_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1894.2.22 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1899.2.1 }
+		cafm_spawn_or_transfer = { KEY = policarpo_bonilla TEMPLATE = cafm_policarpo_bonilla RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1933.2.1 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1949.1.1 }
+		cafm_spawn_or_transfer = { KEY = carias TEMPLATE = cafm_tiburcio_carias RULER = yes }
 	}
 }
 
@@ -434,6 +573,67 @@ cafm_cast_set_ruler_nic = {
 	else_if = {
 		limit = { game_date < 1851.4.1 }
 		cafm_spawn_or_transfer = { KEY = norberto_ramirez TEMPLATE = cafm_norberto_ramirez RULER = yes }
+	}
+# CAFM 6 dic: 1851-1935. Walker no esta aqui: lo ponen y lo quitan los eventos.
+	else_if = {
+		limit = { game_date < 1851.5.5 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1853.4.1 }
+		cafm_spawn_or_transfer = { KEY = laureano_pineda TEMPLATE = cafm_laureano_pineda RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1855.3.12 }
+		cafm_spawn_or_transfer = { KEY = fruto_chamorro TEMPLATE = nic_fruto_chamorro_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1855.10.23 }
+		cafm_spawn_or_transfer = { KEY = jose_maria_estrada_nic TEMPLATE = cafm_jose_maria_estrada_nic RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1856.7.12 NOT = { has_global_variable = ca_walker_in_power } }
+		cafm_spawn_or_transfer = { KEY = patricio_rivas TEMPLATE = cafm_patricio_rivas RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1857.11.15 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1867.3.1 }
+		cafm_spawn_or_transfer = { KEY = tomas_martinez_nic TEMPLATE = cafm_tomas_martinez_nic RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1893.7.25 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1909.12.21 }
+		cafm_spawn_or_transfer = { KEY = jose_santos_zelaya TEMPLATE = cafm_jose_santos_zelaya RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1911.5.9 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1917.1.1 }
+		cafm_spawn_or_transfer = { KEY = adolfo_diaz TEMPLATE = cafm_adolfo_diaz RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1921.1.1 }
+		cafm_spawn_or_transfer = { KEY = emiliano_chamorro TEMPLATE = cafm_emiliano_chamorro RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1929.1.1 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1933.1.1 }
+		cafm_spawn_or_transfer = { KEY = moncada TEMPLATE = cafm_jose_maria_moncada RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1936.6.9 }
+		cafm_spawn_or_transfer = { KEY = juan_bautista_sacasa TEMPLATE = cafm_juan_bautista_sacasa RULER = yes }
 	}
 }
 
@@ -494,6 +694,31 @@ cafm_cast_set_ruler_pnm = {
 		limit = { game_date < 1851.1.1 }
 		cafm_spawn_or_transfer = { KEY = tomas_herrera TEMPLATE = pnm_tomas_de_herrera_character_template RULER = yes }
 	}
+# CAFM 6 dic: la Republica de Panama (1903-1935)
+	else_if = {
+		limit = { game_date < 1904.2.20 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1908.10.1 }
+		cafm_spawn_or_transfer = { KEY = amador_guerrero TEMPLATE = cafm_manuel_amador_guerrero RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1912.10.1 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1916.10.1 }
+		cafm_spawn_or_transfer = { KEY = belisario_porras TEMPLATE = cafm_belisario_porras RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1918.10.12 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1924.10.1 }
+		cafm_spawn_or_transfer = { KEY = belisario_porras TEMPLATE = cafm_belisario_porras RULER = yes }
+	}
 }
 
 cafm_cast_activate_pnm = {
@@ -539,6 +764,21 @@ cafm_cast_historic_succession = {
 		else_if = {
 			limit = { c:PNM ?= this }
 			cafm_cast_set_ruler_pnm = yes
+		}
+		# CAFM 6 dic: Costa Rica (desde 1849) y la Mosquitia (1890-1894)
+		else_if = {
+			limit = { c:COS ?= this }
+			if = {
+				limit = { game_date < 1842.4.13 }
+				cafm_cast_set_ruler_cos = yes
+			}
+			else = {
+				cafm_cast_set_ruler_cos_era = yes
+			}
+		}
+		else_if = {
+			limit = { c:MKT ?= this }
+			cafm_cast_set_ruler_mkt_era = yes
 		}
 		# CAFM Z14: viajes de los que no gobiernan y muertes fuera de la UCA
 		cafm_cast_historic_travels = yes
@@ -678,6 +918,59 @@ cafm_cast_world_historical_deaths = {
 		limit = { game_date >= 1845.1.10 }
 		cafm_cast_historical_death = { KEY = vigil }
 	}
+	# CAFM 6 dic: muertes 1853-1931 (las de Walker, Mora, Barrios, Reina Barrios, Corral, Marti y Sandino van en sus eventos)
+	if = {
+		limit = { game_date >= 1853.9.17 }
+		cafm_cast_historical_death = { KEY = laureano_pineda }
+	}
+	if = {
+		limit = { game_date >= 1855.3.12 }
+		cafm_cast_historical_death = { KEY = fruto_chamorro }
+	}
+	if = {
+		limit = { game_date >= 1856.8.13 }
+		cafm_cast_historical_death = { KEY = jose_maria_estrada_nic }
+	}
+	if = {
+		limit = { game_date >= 1862.1.11 }
+		cafm_cast_historical_death = { KEY = guardiola }
+	}
+	if = {
+		limit = { game_date >= 1865.4.14 }
+		cafm_cast_historical_death = { KEY = carrera }
+	}
+	if = {
+		limit = { game_date >= 1873.3.12 }
+		cafm_cast_historical_death = { KEY = tomas_martinez_nic }
+	}
+	if = {
+		limit = { game_date >= 1882.7.6 }
+		cafm_cast_historical_death = { KEY = tomas_guardia }
+	}
+	if = {
+		limit = { game_date >= 1885.3.12 }
+		cafm_cast_historical_death = { KEY = prospero_fernandez }
+	}
+	if = {
+		limit = { game_date >= 1906.7.11 }
+		cafm_cast_historical_death = { KEY = regalado }
+	}
+	if = {
+		limit = { game_date >= 1908.1.6 }
+		cafm_cast_historical_death = { KEY = robert_henry_clarence }
+	}
+	if = {
+		limit = { game_date >= 1919.5.17 }
+		cafm_cast_historical_death = { KEY = jose_santos_zelaya }
+	}
+	if = {
+		limit = { game_date >= 1924.9.24 }
+		cafm_cast_historical_death = { KEY = estrada_cabrera }
+	}
+	if = {
+		limit = { game_date >= 1931.9.7 }
+		cafm_cast_historical_death = { KEY = tinoco }
+	}
 	# Agustín Guzmán, herido en el ataque a la Ciudad de Guatemala (oct 1849; día desconocido)
 	if = {
 		limit = { game_date >= 1849.10.1 }
@@ -727,5 +1020,132 @@ cafm_altos_1848_pulse = {
 		set_global_variable = ca_altos_1848_ended
 		cafm_spawn_or_transfer = { KEY = agustin_guzman TEMPLATE = cafm_agustin_guzman RULER = no }
 		annex = c:ALT
+	}
+}
+
+# =====================================================================
+# CAFM 6 dic: tablas nuevas 1849-1935
+# =====================================================================
+cafm_cast_set_ruler_cos_era = {
+	# CAFM 6 dic: Costa Rica 1849-1935 (solo IA, mundo historico). Mora 1849-1859 (golpe: ca_costa_rica_events.1007)
+	# CAFM 6 dic (k2): 1842-1849 (Miguel Mora no tiene plantilla: hueco)
+	if = {
+		limit = {
+			game_date < 1842.9.15
+			NOT = { exists = c:UCA }
+			OR = {
+				ruler ?= { has_variable = is_morazan }
+				ca_cos_morazan_en_el_exilio = yes # no se lo quita a otro pais
+			}
+		}
+		cafm_spawn_or_transfer = { KEY = morazan TEMPLATE = UCA_francisco_morazan RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1842.9.15 }
+		# Morazan no esta disponible: el juego elige
+	}
+	else_if = {
+		limit = { game_date < 1842.9.27 }
+		cafm_spawn_or_transfer = { KEY = pinto_soares TEMPLATE = cafm_antonio_pinto_soares RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1844.11.29 }
+		cafm_spawn_or_transfer = { KEY = alfaro_zamora TEMPLATE = cos_jose_maria_alfaro_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1844.12.17 }
+		cafm_spawn_or_transfer = { KEY = oreamuno TEMPLATE = cafm_francisco_maria_oreamuno RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1845.5.1 }
+		cafm_spawn_or_transfer = { KEY = rafael_moya TEMPLATE = cafm_rafael_moya RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1846.6.7 }
+		cafm_spawn_or_transfer = { KEY = gallegos TEMPLATE = cafm_jose_rafael_gallegos RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1847.5.8 }
+		cafm_spawn_or_transfer = { KEY = alfaro_zamora TEMPLATE = cos_jose_maria_alfaro_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1849.11.16 }
+		cafm_spawn_or_transfer = { KEY = castro_madriz TEMPLATE = cos_castro_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1849.11.26 }
+		# Miguel Mora: sin plantilla
+	}
+	else_if = {
+		limit = { game_date < 1859.8.14 NOT = { has_global_variable = ca_mora_overthrown } }
+		cafm_spawn_or_transfer = { KEY = juan_rafael_mora TEMPLATE = cos_juan_rafael_mora_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1863.5.8 }
+		cafm_spawn_or_transfer = { KEY = montealegre TEMPLATE = cafm_jose_maria_montealegre RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1866.5.8 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1868.11.1 }
+		cafm_spawn_or_transfer = { KEY = castro_madriz TEMPLATE = cos_castro_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1870.4.27 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1882.7.6 }
+		cafm_spawn_or_transfer = { KEY = tomas_guardia TEMPLATE = cos_tomas_guardia_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1885.3.12 }
+		cafm_spawn_or_transfer = { KEY = prospero_fernandez TEMPLATE = cos_prospero_fernandez_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1890.5.8 }
+		cafm_spawn_or_transfer = { KEY = bernardo_soto TEMPLATE = cos_bernardo_soto_character_template RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1910.5.8 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1914.5.8 }
+		cafm_spawn_or_transfer = { KEY = ricardo_jimenez TEMPLATE = cafm_ricardo_jimenez RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1917.1.27 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1919.8.12 }
+		cafm_spawn_or_transfer = { KEY = tinoco TEMPLATE = cafm_federico_tinoco RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1924.5.8 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1928.5.8 }
+		cafm_spawn_or_transfer = { KEY = ricardo_jimenez TEMPLATE = cafm_ricardo_jimenez RULER = yes }
+	}
+	else_if = {
+		limit = { game_date < 1932.5.8 }
+		# sin gobernante forzado en este tramo
+	}
+	else_if = {
+		limit = { game_date < 1936.5.8 }
+		cafm_spawn_or_transfer = { KEY = ricardo_jimenez TEMPLATE = cafm_ricardo_jimenez RULER = yes }
+	}
+}
+
+cafm_cast_set_ruler_mkt_era = {
+	# CAFM 6 dic: Robert Henry Clarence, jefe de la Reserva (11 nov 1890-7 ago 1894)
+	if = {
+		limit = { game_date >= 1890.11.11 game_date < 1894.8.7 }
+		cafm_spawn_or_transfer = { KEY = robert_henry_clarence TEMPLATE = cafm_robert_henry_clarence RULER = yes }
 	}
 }

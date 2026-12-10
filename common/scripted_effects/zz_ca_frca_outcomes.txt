@@ -6,7 +6,19 @@
 
 # Guerra de reanexion contra un estado nucleo independiente (.42 a). Scope: UCA.
 # Uso: ca_frca_federal_war_target = { TAG = nic CTAG = NIC STATE = STATE_NICARAGUA }
+# CAFM 3 dic (h2): si el estado lleva la marca frca_reconquest_<tag> (la opcion "preparar la reconquista" de las
+# resoluciones *Falls*, o la invasion de Morazan a Costa Rica, .106), la guerra empieza con escalada 100 en vez de 80.
 ca_frca_federal_war_target = {
+	if = {
+		limit = { has_variable = frca_reconquest_$TAG$ }
+		ca_frca_federal_war_target_run = { TAG = $TAG$ CTAG = $CTAG$ STATE = $STATE$ ESC = 100 }
+	}
+	else = {
+		ca_frca_federal_war_target_run = { TAG = $TAG$ CTAG = $CTAG$ STATE = $STATE$ ESC = 80 }
+	}
+}
+
+ca_frca_federal_war_target_run = {
 	if = {
 		limit = {
 			exists = c:$CTAG$
@@ -23,7 +35,7 @@ ca_frca_federal_war_target = {
 				name = ca_federal_war_play
 				type = dp_annex_war
 				target_country = c:$CTAG$
-				escalation = 80
+				escalation = $ESC$
 				add_initiator_backers = { c:ELS c:ALT }
 			}
 		}
@@ -33,7 +45,7 @@ ca_frca_federal_war_target = {
 				name = ca_federal_war_play
 				type = dp_annex_war
 				target_country = c:$CTAG$
-				escalation = 80
+				escalation = $ESC$
 				add_initiator_backers = { c:ELS }
 			}
 		}
@@ -43,7 +55,7 @@ ca_frca_federal_war_target = {
 				name = ca_federal_war_play
 				type = dp_annex_war
 				target_country = c:$CTAG$
-				escalation = 80
+				escalation = $ESC$
 				add_initiator_backers = { c:ALT }
 			}
 		}
@@ -52,7 +64,7 @@ ca_frca_federal_war_target = {
 				name = ca_federal_war_play
 				type = dp_annex_war
 				target_country = c:$CTAG$
-				escalation = 80
+				escalation = $ESC$
 			}
 		}
 	}

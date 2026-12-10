@@ -367,6 +367,49 @@ ca_civil_war_federal_chance = {
 		limit = { scope:ca_target ?= { has_variable = ca_cw_federal_help } }
 		add = { value = scope:ca_target.var:ca_cw_federal_help multiply = 10 desc = "CA_CIVIL_WAR_CHAPTERS" }
 	}
+	# CAFM 3 dic (e1, decision 17): secuelas de las intervenciones federales .35-.40. Exito = +5 a los leales; fracaso = -5.
+	if = {
+		limit = {
+			OR = {
+				scope:ca_target ?= { has_variable = cos_carrillo_deposed }
+				scope:ca_target ?= { has_variable = nic_leon_bastion }
+				AND = {
+					scope:ca_target ?= { c:HON ?= this }
+					has_global_variable = hon_ferrera_out
+				}
+			}
+		}
+		add = { value = 5 desc = "CA_CIVIL_WAR_AFTER_SUCCESS" }
+	}
+	if = {
+		limit = {
+			OR = {
+				scope:ca_target ?= { has_variable = cos_carrillo_strengthened }
+				scope:ca_target ?= { has_variable = nic_leon_granada_war }
+				scope:ca_target ?= { has_variable = alt_exposed }
+				AND = {
+					scope:ca_target ?= { c:HON ?= this }
+					has_global_variable = hon_ferrera_prestige
+				}
+			}
+		}
+		add = { value = -5 desc = "CA_CIVIL_WAR_AFTER_FAILURE" }
+	}
+	if = {
+		limit = {
+			scope:ca_target ?= { c:GUA ?= this }
+			has_global_variable = gua_carrera_power
+		}
+		add = { value = -10 desc = "CA_CIVIL_WAR_CARRERA_POWER" }
+	}
+	# CAFM 3 dic (f3): la UCA financio a los leales de Nicaragua en .102 (ademas de la ayuda de +10 % de esa opcion)
+	if = {
+		limit = {
+			scope:ca_target ?= { c:NIC ?= this }
+			has_variable = ca_uca_funded_nicaragua_loyalists
+		}
+		add = { value = 5 desc = "CA_CIVIL_WAR_FUNDED_LOYALISTS" }
+	}
 	min = 5
 	max = 95
 }

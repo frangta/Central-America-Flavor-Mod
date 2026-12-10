@@ -16,6 +16,22 @@ ca_bocas_fate_send = {
 	}
 }
 
+# CAFM 3 dic (b3): quita a PP1 (Bocas) de su dueno federal, sea la UCA o Costa Rica. Scope: cualquiera.
+ca_bocas_pp1_free = {
+	c:UCA ?= {
+		if = {
+			limit = { exists = c:PP1 c:PP1 = { is_subject_of = c:UCA } }
+			remove_diplomatic_pact = { country = c:PP1 type = ca_dependency }
+		}
+	}
+	c:COS ?= {
+		if = {
+			limit = { exists = c:PP1 c:PP1 = { is_subject_of = c:COS } }
+			remove_diplomatic_pact = { country = c:PP1 type = ca_dependency }
+		}
+	}
+}
+
 # Nace PNM: pide reconocimiento a la UCA o, si no existe, a Costa Rica con Bocas. Scope: cualquiera.
 ca_isthmus_ask_recognition = {
 	c:PNM ?= { set_variable = { name = ca_pnm_young days = 1825 } }
@@ -172,5 +188,492 @@ ca_regional_yearly = {
 	if = {
 		limit = { c:CIP ?= this }
 		ca_soconusco_add_journal = yes
+	}
+}
+
+# =====================================================================
+# CAFM 6 dic: contenido 1850-1936 - bloque A (Walker y la Guerra Nacional)
+# =====================================================================
+# Nicaragua, 5 may 1854: Leon (PN1) se separa y hay guerra. Scope: NIC.
+ca_nic_1854_war = {
+	if = {
+		limit = {
+			NOT = { exists = c:PN1 }
+			p:x1070C0.state ?= { owner = root }
+			p:x68E7F3.state ?= { owner = root }
+			p:xC9A998.state ?= { owner = root }
+		}
+		create_country = {
+			tag = PN1
+			origin = root
+			province = p:x1070C0
+			province = p:x68E7F3
+			province = p:xC9A998
+			on_created = {
+				set_variable = ca_pn1_democratas
+				set_variable = { name = ca_pn1_victorias value = 0 }
+				cafm_spawn_or_transfer = { KEY = castellon TEMPLATE = cafm_francisco_castellon RULER = yes }
+				cafm_spawn_or_transfer = { KEY = jerez TEMPLATE = nic_maximo_jerez_character_template RULER = no }
+			}
+		}
+	}
+	if = {
+		limit = { exists = c:PN1 }
+		create_diplomatic_play = {
+			name = ca_nic_guerra_1854
+			type = dp_annex_war
+			target_country = c:PN1
+			escalation = 100
+		}
+		if = {
+			limit = {
+				exists = c:PN1
+				NOT = { has_war_with = c:PN1 }
+				is_diplomatic_play_committed_participant = no
+			}
+			annex_as_civil_war = c:PN1
+		}
+	}
+}
+
+# Walker llega con la Falange Americana. Scope: PN1.
+ca_walker_arrives = {
+	cafm_spawn_or_transfer = { KEY = walker TEMPLATE = nic_william_walker_character_template RULER = no }
+	create_military_formation = {
+		type = army
+		hq_region = sr:region_central_america
+		name = "La Falange Americana"
+		combat_unit = {
+			type = unit_type:combat_unit_type_irregular_infantry
+			state_region = s:STATE_NICARAGUA
+			count = 1
+		}
+		save_scope_as = ca_walker_falange
+	}
+	if = {
+		limit = {
+			exists = scope:ca_walker_falange
+			has_global_variable = cafm_hc_walker
+			global_var:cafm_hc_walker = { has_role = character_role_general }
+		}
+		global_var:cafm_hc_walker = { transfer_to_formation = scope:ca_walker_falange }
+	}
+}
+
+# Cae Granada: el Tratado Corral-Walker reune las dos ciudades bajo Rivas y deja el ejercito a Walker. Scope: NIC.
+ca_walker_takes_granada = {
+	set_global_variable = ca_walker_in_nicaragua
+	if = {
+		limit = { exists = c:PN1 }
+		annex = c:PN1
+	}
+	cafm_spawn_or_transfer = { KEY = walker TEMPLATE = nic_william_walker_character_template RULER = no }
+	cafm_spawn_or_transfer = { KEY = patricio_rivas TEMPLATE = cafm_patricio_rivas RULER = yes }
+	add_modifier = { name = ca_state_of_siege months = 24 }
+	ca_gn_open = yes
+}
+
+# Walker, presidente (12 jul 1856). Scope: NIC.
+ca_walker_becomes_president = {
+	cafm_spawn_or_transfer = { KEY = walker TEMPLATE = nic_william_walker_character_template RULER = yes }
+	ca_gn_open = yes
+}
+
+# Rivas echa a Walker (solo jugador). Scope: NIC.
+ca_walker_expelled = {
+	set_global_variable = ca_walker_fallen
+	if = {
+		limit = { has_global_variable = cafm_hc_walker }
+		global_var:cafm_hc_walker = { exile_character = { exile_pool = ca_exile_pool } }
+	}
+}
+
+# Abre La Guerra Nacional en los demas paises centroamericanos.
+ca_gn_open = {
+	set_global_variable = ca_walker_in_power
+	every_country = {
+		limit = {
+			ca_era_ca_country = yes
+			NOT = { c:NIC ?= this }
+			NOT = { has_journal_entry = je_ca_guerra_nacional }
+		}
+		set_variable = { name = ca_gn_progress value = 0 }
+		add_journal_entry = { type = je_ca_guerra_nacional }
+	}
+}
+
+ca_gn_progress_add = {
+	if = {
+		limit = { NOT = { has_variable = ca_gn_progress } }
+		set_variable = { name = ca_gn_progress value = 0 }
+	}
+	change_variable = { name = ca_gn_progress add = $VALUE$ }
+	clamp_variable = { name = ca_gn_progress max = 100 min = 0 }
+}
+
+# Declarar la guerra al Nicaragua de Walker (cambio de regimen o, si legalizo la esclavitud, abolicion). Scope: el pais.
+ca_gn_declare_war = {
+	set_variable = ca_gn_coalition
+	if = {
+		limit = { has_global_variable = ca_walker_slavery }
+		create_diplomatic_play = {
+			name = ca_gn_guerra_nacional
+			type = dp_ban_slavery
+			target_country = c:NIC
+			escalation = 100
+		}
+	}
+	else = {
+		create_diplomatic_play = {
+			name = ca_gn_guerra_nacional
+			type = dp_regime_change
+			target_country = c:NIC
+			escalation = 100
+		}
+	}
+	add_modifier = { name = ca_national_war_mod months = 24 }
+}
+
+# Sumarse al ejercito aliado: si alguien ya esta en guerra con Walker, se une a su guerra; si no, la empieza.
+ca_gn_join_coalition = {
+	set_variable = ca_gn_coalition
+	save_scope_as = ca_gn_joiner
+	if = {
+		limit = {
+			any_country = {
+				has_variable = ca_gn_coalition
+				has_war_with = c:NIC
+				NOT = { this = scope:ca_gn_joiner }
+			}
+		}
+		random_country = {
+			limit = {
+				has_variable = ca_gn_coalition
+				has_war_with = c:NIC
+				NOT = { this = scope:ca_gn_joiner }
+			}
+			save_scope_as = ca_gn_leader
+			random_scope_war = {
+				join_war = { target = scope:ca_gn_joiner side = scope:ca_gn_leader }
+			}
+		}
+		add_modifier = { name = ca_national_war_mod months = 24 }
+	}
+	else = {
+		ca_gn_declare_war = yes
+	}
+}
+
+# Cae Walker (1 may 1857 o la barra de la coalicion llena). Scope: NIC.
+ca_walker_falls = {
+	set_global_variable = ca_walker_fallen
+	if = {
+		limit = { has_global_variable = cafm_hc_walker }
+		global_var:cafm_hc_walker = { exile_character = { exile_pool = ca_exile_pool } }
+	}
+	if = {
+		limit = { has_global_variable = ca_walker_slavery }
+		activate_law = law_type:law_slavery_banned
+	}
+	cafm_spawn_or_transfer = { KEY = tomas_martinez_nic TEMPLATE = cafm_tomas_martinez_nic RULER = yes }
+	cafm_spawn_or_transfer = { KEY = jerez TEMPLATE = nic_maximo_jerez_character_template RULER = no }
+	add_modifier = { name = ca_new_constitution_mod years = 5 }
+	every_country = {
+		limit = { has_journal_entry = je_ca_guerra_nacional }
+		set_variable = ca_gn_walker_gone
+	}
+}
+
+# Walker fusilado en Trujillo (12 sep 1860).
+ca_walker_dies = {
+	if = {
+		limit = {
+			has_global_variable = cafm_hc_walker
+			NOT = { has_global_variable = cafm_dead_walker }
+		}
+		global_var:cafm_hc_walker = { kill_character = yes }
+	}
+	set_global_variable = cafm_dead_walker
+}
+
+# Las Islas de la Bahia y la costa mosquita hondurena vuelven a Honduras. Scope: HON.
+ca_hon_bay_islands = {
+	save_scope_as = ca_hon_scope
+	c:GBR ?= {
+		every_scope_state = {
+			limit = { state_region = s:STATE_HONDURAS }
+			set_state_owner = scope:ca_hon_scope
+		}
+	}
+	change_relations = { country = c:GBR value = 20 }
+	add_modifier = { name = hon_costa_recuperada years = 10 }
+}
+
+# Tratado Canas-Jerez. Scope: COS.
+ca_canas_jerez = {
+	change_relations = { country = c:NIC value = 30 }
+	s:STATE_COSTA_RICA = { remove_claim = c:NIC }
+	s:STATE_NICARAGUA = { remove_claim = root }
+	set_global_variable = ca_canas_jerez_signed
+}
+
+# El golpe contra Mora. Scope: COS.
+ca_mora_overthrow = {
+	set_global_variable = ca_mora_overthrown
+	cafm_spawn_or_transfer = { KEY = montealegre TEMPLATE = cafm_jose_maria_montealegre RULER = yes }
+	if = {
+		limit = {
+			has_global_variable = cafm_hc_juan_rafael_mora
+			NOT = { has_global_variable = cafm_dead_juan_rafael_mora }
+		}
+		global_var:cafm_hc_juan_rafael_mora = { exile_character = { exile_pool = ca_exile_pool } }
+	}
+}
+
+# Mora fusilado en Puntarenas (30 sep 1860). Scope: COS.
+ca_mora_executed = {
+	if = {
+		limit = {
+			has_global_variable = cafm_hc_juan_rafael_mora
+			NOT = { has_global_variable = cafm_dead_juan_rafael_mora }
+		}
+		global_var:cafm_hc_juan_rafael_mora = { kill_character = yes }
+	}
+	set_global_variable = cafm_dead_juan_rafael_mora
+	add_modifier = { name = ca_state_of_siege months = 12 }
+}
+
+# =====================================================================
+# CAFM 6 dic: bloque B (la Reforma liberal)
+# =====================================================================
+# Abre La Reforma liberal (una sola vez por pais). Scope: el pais.
+ca_rl_open = {
+	if = {
+		limit = {
+			NOT = { has_journal_entry = je_ca_reforma_liberal }
+			NOT = { has_variable = ca_rl_opened }
+		}
+		set_variable = ca_rl_opened
+		add_journal_entry = { type = je_ca_reforma_liberal }
+	}
+}
+
+# Muere Barrios en Chalchuapa. Scope: GUA.
+ca_barrios_dies = {
+	cafm_cast_historical_death = { KEY = justo_rufino_barrios }
+	set_global_variable = cafm_dead_justo_rufino_barrios
+	cafm_spawn_or_transfer = { KEY = barillas TEMPLATE = gua_manuel_lisandro_barillas_character_template RULER = yes }
+	if = {
+		limit = { has_journal_entry = je_ca_patria_grande }
+		ca_unity_change = { VALUE = -20 }
+	}
+}
+
+# =====================================================================
+# CAFM 6 dic: bloque C (la cuestion del canal)
+# =====================================================================
+ca_canal_open = {
+	if = {
+		limit = { NOT = { has_journal_entry = je_ca_cuestion_canal } }
+		set_variable = { name = ca_canal_nic value = 40 }
+		add_journal_entry = { type = je_ca_cuestion_canal }
+	}
+}
+ca_canal_add = {
+	change_variable = { name = ca_canal_nic add = $VALUE$ }
+	clamp_variable = { name = ca_canal_nic max = 100 min = 0 }
+}
+
+# =====================================================================
+# CAFM 6 dic: bloque D (la intervencion y Sandino)
+# =====================================================================
+ca_us_pressure_add = {
+	if = {
+		limit = { NOT = { has_variable = ca_us_pressure } }
+		set_variable = { name = ca_us_pressure value = 20 }
+	}
+	change_variable = { name = ca_us_pressure add = $VALUE$ }
+	clamp_variable = { name = ca_us_pressure max = 100 min = 0 }
+}
+ca_int_open = {
+	if = {
+		limit = { NOT = { has_journal_entry = je_ca_intervencion } }
+		if = {
+			limit = { NOT = { has_variable = ca_us_pressure } }
+			set_variable = { name = ca_us_pressure value = 20 }
+		}
+		add_journal_entry = { type = je_ca_intervencion }
+	}
+}
+# Ocupacion (aduanas intervenidas). Scope: el pais.
+ca_us_occupy = {
+	if = {
+		limit = { NOT = { has_modifier = ca_us_occupation } }
+		add_modifier = { name = ca_us_occupation years = 20 }
+	}
+	set_variable = { name = ca_us_pressure value = 50 }
+	if = {
+		limit = { NOT = { has_variable = ca_sandino } }
+		set_variable = { name = ca_sandino value = 50 }
+	}
+}
+ca_us_leave = {
+	if = {
+		limit = { has_modifier = ca_us_occupation }
+		remove_modifier = ca_us_occupation
+	}
+	set_variable = { name = ca_us_pressure value = 20 }
+}
+# Sandino se alza en Las Segovias (PN5 con nombre propio). Scope: NIC.
+ca_sandino_rise = {
+	set_global_variable = ca_sandino_rose
+	set_variable = ca_cos_guerrilla	# CAFM 6 dic: la guerra de Las Segovias es guerra de guerrillas (is_in_ca_guerilla_war)
+	set_variable = { name = ca_sandino value = 50 }
+	if = {
+		limit = {
+			NOT = { exists = c:PN5 }
+			p:x95FC5A.state ?= { owner = root }
+		}
+		create_country = {
+			tag = PN5
+			origin = root
+			province = p:x95FC5A
+			province = p:x9EB0DC
+			province = p:xBA0A50
+			province = p:x074DD8
+			province = p:x865E67
+			province = p:x4A4413
+			province = p:x02733F
+			on_created = {
+				set_variable = ca_edsn
+				set_variable = ca_cos_guerrilla
+				cafm_spawn_or_transfer = { KEY = sandino TEMPLATE = cafm_augusto_cesar_sandino RULER = yes }
+				create_military_formation = {
+					type = army
+					hq_region = sr:region_central_america
+					name = "Ejercito Defensor de la Soberania Nacional"
+					combat_unit = {
+						type = unit_type:combat_unit_type_irregular_infantry
+						state_region = s:STATE_NICARAGUA
+						count = 2
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = c:PN5 }
+		create_diplomatic_play = {
+			name = ca_nic_guerra_sandino
+			type = dp_annex_war
+			target_country = c:PN5
+			escalation = 100
+		}
+		if = {
+			limit = {
+				exists = c:PN5
+				NOT = { has_war_with = c:PN5 }
+				is_diplomatic_play_committed_participant = no
+			}
+			annex_as_civil_war = c:PN5
+		}
+	}
+}
+# La paz con Sandino: Las Segovias vuelven a Nicaragua. Scope: NIC.
+ca_sandino_peace = {
+	if = {
+		limit = { exists = c:PN5 }
+		annex = c:PN5
+	}
+	if = {
+		limit = { has_variable = ca_cos_guerrilla NOT = { has_journal_entry = je_ca_pacificacion_norte } }
+		remove_variable = ca_cos_guerrilla
+	}
+	add_modifier = { name = ca_p11_civil_peace years = 3 }
+}
+
+# =====================================================================
+# CAFM 6 dic: Panama, la Reserva Mosquita y Belice
+# =====================================================================
+# Panama se separa. Scope: el dueno del Istmo.
+ca_pnm_separation = {
+	if = {
+		limit = {
+			NOT = { exists = c:PNM }
+			p:xD0EF40.state ?= { owner = root }
+		}
+		p:xD0EF40.state = { save_scope_as = ca_pnm_istmo }
+		create_country = {
+			tag = PNM
+			origin = root
+			state = scope:ca_pnm_istmo
+			on_created = {
+				set_variable = ca_pnm_republic_1903
+				cafm_spawn_or_transfer = { KEY = amador_guerrero TEMPLATE = cafm_manuel_amador_guerrero RULER = yes }
+			}
+		}
+	}
+}
+# La Zona del Canal pasa a Estados Unidos (las dos provincias del canal de vanilla). Scope: PNM.
+ca_pnm_canal_zone = {
+	set_global_variable = ca_pnm_canal_zone_signed
+	if = {
+		limit = {
+			exists = c:USA
+			p:xD0EF40.state ?= { owner = root }
+			p:x910E14.state ?= { owner = root }
+		}
+		s:STATE_PANAMA = {
+			set_owner_of_provinces = {
+				country = c:USA
+				provinces = { xD0EF40 x910E14 }
+			}
+		}
+	}
+	add_treasury = ca_money_medium
+	add_modifier = { name = panama_sale months = 120 }
+	change_relations = { country = c:USA value = 20 }
+}
+# Tratado de Managua: la Reserva Mosquita, provincia autonoma de Nicaragua. Scope: NIC.
+ca_mkt_reserva_create = {
+	if = {
+		limit = {
+			exists = c:MKT
+			c:MKT = { is_subject = no }
+		}
+		create_diplomatic_pact = {
+			country = c:MKT
+			type = ca_autonomous_province
+		}
+		c:MKT = {
+			set_variable = { name = mkt_reserva value = 50 }
+			if = {
+				limit = { NOT = { has_journal_entry = je_ca_mkt_reserva } }
+				add_journal_entry = { type = je_ca_mkt_reserva }
+			}
+			trigger_event = { id = ca_mosquitia_events.1001 popup = yes }
+		}
+	}
+	change_relations = { country = c:GBR value = 20 }
+}
+ca_mkt_reserva_add = {
+	if = {
+		limit = { has_variable = mkt_reserva }
+		change_variable = { name = mkt_reserva add = $VALUE$ }
+		clamp_variable = { name = mkt_reserva max = 100 min = 0 }
+	}
+}
+
+# =====================================================================
+# CAFM 6 dic: companias del mod desde los eventos 1850-1936
+# Si el pais ya la tiene o no le queda hueco, no pasa nada (el evento da ademas su modificador).
+# =====================================================================
+ca_era_add_company = {
+	if = {
+		limit = {
+			NOT = { has_company = company_type:$C$ }
+			can_establish_company = yes
+		}
+		add_company = company_type:$C$
 	}
 }

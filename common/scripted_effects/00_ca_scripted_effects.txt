@@ -343,70 +343,23 @@ create_character = {
 # 
 # ==========================================================
 ca_all_indepedient = {
-	    if = {
-            limit = {
-                exists = c:ALT
-			    is_subject = yes	
-            }
-		c:ALT = { make_independent = yes }
-		 
+	# CAFM 3 dic (j1): antes comprobaba `is_subject = yes` en la UCA (nunca se cumplia) y no liberaba a nadie.
+	# Ahora libera a los subditos centroamericanos de quien lo llama (la UCA en .13).
+	every_subject_or_below = {
+		limit = {
+			OR = {
+				c:ALT ?= this
+				c:COS ?= this
+				c:GUA ?= this
+				c:NIC ?= this
+				c:ELS ?= this
+				c:HON ?= this
+				c:PNM ?= this
+				c:CIP ?= this
+			}
 		}
-		if = {
-            limit = {
-                exists = c:COS
-			    is_subject = yes	
-            }
-		c:COS = { make_independent = yes }
-		 
-		}	
-        if = {
-            limit = {
-                exists = c:GUA
-			    is_subject = yes	
-            }
-		c:GUA = { make_independent = yes }
-		 
-		}
-		if = {
-            limit = {
-                exists = c:NIC
-			    is_subject = yes	
-            }
-		c:NIC = { make_independent = yes }
-		 
-		}	
-        if = {
-            limit = {
-                exists = c:ELS
-			    is_subject = yes	
-            }
-		c:ELS = { make_independent = yes }
-		 
-		}
-		if = {
-            limit = {
-                exists = c:HON
-			    is_subject = yes	
-            }
-		c:HON = { make_independent = yes }
-		 
-		}	
-        if = {
-            limit = {
-                exists = c:PNM
-			    is_subject = yes	
-            }
-		c:PNM = { make_independent = yes }
-		 
-		}
-		if = {
-            limit = {
-                exists = c:CIP
-			    is_subject = yes	
-            }
-		c:CIP = { make_independent = yes }
-		 
-		}
+		make_independent = yes
+	}
 }
 # ====================================================================
 # ESTABLECER MODIFICADORES FUERTES

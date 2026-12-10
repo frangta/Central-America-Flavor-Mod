@@ -84,6 +84,20 @@ ca_frca_choose_route = {
 	ca_frca_fire_hook = { HOOK = 1 }
 }
 
+# CAFM fix 2 dic: las 5 introducciones (Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica)
+# se lanzan una sola vez, aunque .119 se reabra con «Mantenerse leal» en .80. Scope: UCA.
+ca_frca_send_intros = {
+	if = {
+		limit = { NOT = { has_global_variable = ca_frca_intros_sent } }
+		set_global_variable = ca_frca_intros_sent
+		trigger_event = { id = ca_guatemala_events.1 }
+		trigger_event = { id = ca_el_salvador_events.1 }
+		trigger_event = { id = ca_honduras_events.1 }
+		trigger_event = { id = ca_nicaragua_events.1 }
+		trigger_event = { id = ca_costa_rica_events.1 }
+	}
+}
+
 # El jugador deja la UCA desde el selector .80. Scope: UCA (antes del play_as).
 # La UCA sigue en la ruta federal en manos de la IA y tira el dado 80/20.
 ca_frca_selector_leave_uca = {

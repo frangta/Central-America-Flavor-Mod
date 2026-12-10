@@ -58,6 +58,39 @@ ca_cos_chapter_scheduler_effect = {
 		add_journal_entry = { type = je_ca_cos_urnas_y_cuartel }
 	}
 
+	# CAFM 6 dic (k3): entrada tarde (por ejemplo, desde ca_central_america.79.c).
+	# Si el capitulo C ya no puede abrirse y no hay ruta, se pone segun la situacion:
+	# separatista si ya paso el golpe de 1838 en el mundo historico o si Costa Rica ya no
+	# esta en la Federacion; federal en otro caso.
+	if = {
+		limit = {
+			game_date > 1838.3.1
+			NOT = { has_variable = ca_cos_cap_c_iniciado }
+			NOT = { has_variable = ca_cos_ruta_separatista }
+			NOT = { has_variable = ca_cos_ruta_federal }
+		}
+		set_variable = ca_cos_cap_c_iniciado
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_global_variable = ca_world_historic
+						game_date >= 1838.5.27
+					}
+					NOT = { exists = c:UCA }
+					AND = {
+						exists = c:UCA
+						NOT = { is_subject_of = c:UCA }
+					}
+				}
+			}
+			set_variable = ca_cos_ruta_separatista
+		}
+		else = {
+			set_variable = ca_cos_ruta_federal
+		}
+	}
+
 	# Capitulo D: El regreso del Aguila (1839 - 1841), solo en la ruta separatista
 	if = {
 		limit = {
@@ -170,7 +203,7 @@ ca_cos_pacificacion_beats_effect = {
 			NOT = { has_variable = ca_cos_pn_comisionado_fired }
 		}
 		set_variable = ca_cos_pn_comisionado_fired
-		trigger_event = { id = ca_costa_rica_events.40 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.100 popup = yes }
 	}
 	# Etapas con condicion: si el despachador las salto porque la condicion no se
 	# cumplia ese dia, salen la primera semana en que se cumpla.
@@ -182,7 +215,7 @@ ca_cos_pacificacion_beats_effect = {
 			var:ca_pacificacion_progress >= 40
 		}
 		set_variable = ca_desembarco_bolson_fired
-		trigger_event = { id = ca_costa_rica_events.7 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.107 popup = yes }
 	}
 	else_if = {
 		limit = {
@@ -191,7 +224,7 @@ ca_cos_pacificacion_beats_effect = {
 			has_variable = ca_cos_expedicion_en_campo
 		}
 		set_variable = ca_cos_pn_sapoa_fired
-		trigger_event = { id = ca_costa_rica_events.71 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.108 popup = yes }
 	}
 	# Partido de Guanacaste y fin de la guerra
 	ca_cos_pn_weekly_check = yes
@@ -220,7 +253,7 @@ ca_cos_bocas_beats_effect = {
 			NOT = { has_variable = ca_subditos_corona_fired }
 		}
 		set_variable = ca_subditos_corona_fired
-		trigger_event = { id = ca_costa_rica_events.12 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.200 popup = yes }
 	}
 	# Mar 1836: el titulo de 1803 y el uti possidetis de 1825
 	else_if = {
@@ -229,7 +262,7 @@ ca_cos_bocas_beats_effect = {
 			NOT = { has_variable = ca_cos_bocas_titulo_fired }
 		}
 		set_variable = ca_cos_bocas_titulo_fired
-		trigger_event = { id = ca_costa_rica_events.13 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.201 popup = yes }
 	}
 	# 30 may 1836: decreto federal y expedicion de Galindo (evento de la UCA)
 	else_if = {
@@ -241,7 +274,7 @@ ca_cos_bocas_beats_effect = {
 		set_variable = ca_cos_bocas_uca_consultada
 		if = {
 			limit = { exists = c:UCA }
-			c:UCA = { trigger_event = { id = ca_costa_rica_events.14 popup = yes } }
+			c:UCA = { trigger_event = { id = ca_costa_rica_events.202 popup = yes } }
 		}
 		else = {
 			# Sin Federacion no hay expedicion
@@ -256,7 +289,7 @@ ca_cos_bocas_beats_effect = {
 			NOT = { has_variable = ca_cos_bocas_velas_fired }
 		}
 		set_variable = ca_cos_bocas_velas_fired
-		trigger_event = { id = ca_costa_rica_events.16 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.204 popup = yes }
 	}
 	# 18 dic 1836: el desembarco de Paredes
 	else_if = {
@@ -266,7 +299,7 @@ ca_cos_bocas_beats_effect = {
 			NOT = { has_variable = ca_cos_bocas_paredes_fired }
 		}
 		set_variable = ca_cos_bocas_paredes_fired
-		trigger_event = { id = ca_costa_rica_events.161 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.205 popup = yes }
 	}
 	# 21 ene 1837: la carta de Paredes
 	else_if = {
@@ -276,7 +309,7 @@ ca_cos_bocas_beats_effect = {
 			NOT = { has_variable = ca_cos_bocas_carta_fired }
 		}
 		set_variable = ca_cos_bocas_carta_fired
-		trigger_event = { id = ca_costa_rica_events.162 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.206 popup = yes }
 	}
 	# 19 abr 1837: el clamor de Carrillo
 	else_if = {
@@ -286,7 +319,7 @@ ca_cos_bocas_beats_effect = {
 			NOT = { has_variable = ca_cos_bocas_clamor_fired }
 		}
 		set_variable = ca_cos_bocas_clamor_fired
-		trigger_event = { id = ca_costa_rica_events.17 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.207 popup = yes }
 	}
 }
 
@@ -304,7 +337,7 @@ ca_cos_madre_weekly_effect = {
 			NOT = { has_variable = ca_cos_constituyente_1838_fired }
 		}
 		set_variable = ca_cos_constituyente_1838_fired
-		trigger_event = { id = ca_costa_rica_events.196 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.308 popup = yes }
 	}
 }
 
@@ -320,7 +353,7 @@ ca_cos_urnas_beats_effect = {
 			NOT = { has_variable = ca_elecciones_1837_fired }
 		}
 		set_variable = ca_elecciones_1837_fired
-		trigger_event = { id = ca_costa_rica_events.19 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.300 popup = yes }
 	}
 	# 17 abr 1837: Aguilar asume en Heredia
 	else_if = {
@@ -330,7 +363,7 @@ ca_cos_urnas_beats_effect = {
 			NOT = { has_variable = ca_cos_programa_aguilar_fired }
 		}
 		set_variable = ca_cos_programa_aguilar_fired
-		trigger_event = { id = ca_costa_rica_events.192 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.302 popup = yes }
 	}
 	# Ago 1837: la conspiracion carrillista
 	else_if = {
@@ -340,7 +373,7 @@ ca_cos_urnas_beats_effect = {
 			NOT = { has_variable = ca_cos_conspiracion_1837 }
 		}
 		set_variable = ca_cos_conspiracion_1837
-		trigger_event = { id = ca_costa_rica_events.193 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.303 popup = yes }
 	}
 	# 19 dic 1837: Juan Mora Fernandez, interino
 	else_if = {
@@ -350,7 +383,7 @@ ca_cos_urnas_beats_effect = {
 			NOT = { has_variable = ca_cos_mora_interino }
 		}
 		set_variable = ca_cos_mora_interino
-		trigger_event = { id = ca_costa_rica_events.194 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.304 popup = yes }
 	}
 	# Mar 1838: la renuncia de Aguilar
 	else_if = {
@@ -360,7 +393,7 @@ ca_cos_urnas_beats_effect = {
 			NOT = { has_variable = ca_cos_renuncia_fired }
 		}
 		set_variable = ca_cos_renuncia_fired
-		trigger_event = { id = ca_costa_rica_events.195 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.305 popup = yes }
 	}
 	# 27 may 1838: el pronunciamiento de San Jose
 	# Umbral de soberania: 40 (50 si se castigo la conspiracion, 30 si se ignoro)
@@ -389,10 +422,10 @@ ca_cos_urnas_beats_effect = {
 					}
 				}
 			}
-			trigger_event = { id = ca_costa_rica_events.20 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.306 popup = yes }
 		}
 		else = {
-			trigger_event = { id = ca_costa_rica_events.330 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.307 popup = yes }
 		}
 	}
 }
@@ -410,16 +443,17 @@ ca_cos_aguila_beats_effect = {
 			NOT = { has_variable = ca_cos_mora_con_carrillo } # F15 (E3): Mora no conspira en 1839
 		}
 		set_variable = ca_cos_conspiracion_mora_fired
-		trigger_event = { id = ca_costa_rica_events.197 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.400 popup = yes }
 	}
 	# Abr 1840: Morazan, exiliado, toca Puntarenas
 	else_if = {
 		limit = {
 			game_date >= 1840.4.12
 			NOT = { has_variable = ca_cos_asilo_fired }
+			ca_cos_morazan_en_el_exilio = yes # CAFM 6 dic (k7)
 		}
 		set_variable = ca_cos_asilo_fired
-		trigger_event = { id = ca_costa_rica_events.198 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.401 popup = yes }
 	}
 	# 8 mar 1841: la Ley de Bases y Garantias
 	else_if = {
@@ -428,16 +462,17 @@ ca_cos_aguila_beats_effect = {
 			NOT = { has_variable = ca_cos_bases_fired }
 		}
 		set_variable = ca_cos_bases_fired
-		trigger_event = { id = ca_costa_rica_events.21 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.402 popup = yes }
 	}
 	# 16 jul 1841: el Manifiesto de David
 	else_if = {
 		limit = {
 			game_date >= 1841.7.16
 			NOT = { has_variable = ca_manifiesto_david_fired }
+			ca_cos_morazan_en_el_exilio = yes # CAFM 6 dic (k7)
 		}
 		set_variable = ca_manifiesto_david_fired
-		trigger_event = { id = ca_costa_rica_events.201 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.403 popup = yes }
 	}
 	# 22 sep 1841: el tratado con el Estado del Istmo (si existe)
 	else_if = {
@@ -447,7 +482,7 @@ ca_cos_aguila_beats_effect = {
 			NOT = { has_variable = ca_cos_tratado_istmo_fired }
 		}
 		set_variable = ca_cos_tratado_istmo_fired
-		trigger_event = { id = ca_costa_rica_events.205 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.404 popup = yes }
 	}
 	# Oct 1841: Morazan en Lima
 	else_if = {
@@ -457,7 +492,7 @@ ca_cos_aguila_beats_effect = {
 			NOT = { has_variable = ca_sombras_lima_fired }
 		}
 		set_variable = ca_sombras_lima_fired
-		trigger_event = { id = ca_costa_rica_events.202 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.405 popup = yes }
 	}
 	# Dic 1841: la encrucijada andina
 	else_if = {
@@ -467,7 +502,7 @@ ca_cos_aguila_beats_effect = {
 			NOT = { has_variable = ca_encrucijada_andina_fired }
 		}
 		set_variable = ca_encrucijada_andina_fired
-		trigger_event = { id = ca_costa_rica_events.203 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.406 popup = yes }
 	}
 	# 7 abr 1842: Caldera
 	else_if = {
@@ -475,9 +510,27 @@ ca_cos_aguila_beats_effect = {
 			game_date >= 1842.4.7
 			has_variable = ca_morazan_is_coming
 			NOT = { has_variable = ca_cos_caldera_resuelto }
+			NOT = { has_global_variable = cafm_dead_morazan } # CAFM 6 dic (k7)
 		}
 		set_variable = ca_cos_caldera_resuelto
-		trigger_event = { id = ca_costa_rica_events.340 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.407 popup = yes }
+	}
+	# CAFM 6 dic (k7): Morazan murio antes de Caldera, o llega abril de 1842 sin que este
+	# en el exilio ni en camino: la amenaza del Aguila queda superada
+	if = {
+		limit = {
+			NOT = { has_variable = ca_cos_aguila_superado }
+			NOT = { has_variable = ca_cos_caldera_resuelto }
+			OR = {
+				has_global_variable = cafm_dead_morazan
+				AND = {
+					game_date >= 1842.4.7
+					NOT = { has_variable = ca_morazan_is_coming }
+					NOT = { ca_cos_morazan_en_el_exilio = yes }
+				}
+			}
+		}
+		set_variable = ca_cos_aguila_superado
 	}
 }
 
@@ -492,7 +545,7 @@ ca_cos_caida_beats_effect = {
 			NOT = { has_variable = ca_cos_anulacion_bases_fired }
 		}
 		set_variable = ca_cos_anulacion_bases_fired
-		trigger_event = { id = ca_costa_rica_events.321 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.503 popup = yes }
 	}
 	# Jul 1842: la leva para la Union
 	else_if = {
@@ -501,7 +554,7 @@ ca_cos_caida_beats_effect = {
 			NOT = { has_variable = ca_cos_leva_fired }
 		}
 		set_variable = ca_cos_leva_fired
-		trigger_event = { id = ca_costa_rica_events.322 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.504 popup = yes }
 	}
 	# 24 ago 1842: la Ley Fundamental de 1825
 	else_if = {
@@ -510,7 +563,7 @@ ca_cos_caida_beats_effect = {
 			NOT = { has_variable = ca_cos_ley_1825_fired }
 		}
 		set_variable = ca_cos_ley_1825_fired
-		trigger_event = { id = ca_costa_rica_events.323 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.505 popup = yes }
 	}
 	# 11 sep 1842 con descontento >= 60, o en cualquier momento al llegar a 100
 	else_if = {
@@ -529,7 +582,7 @@ ca_cos_caida_beats_effect = {
 			}
 		}
 		set_variable = ca_cos_revuelta_fired
-		trigger_event = { id = ca_costa_rica_events.350 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.506 popup = yes }
 	}
 }
 
@@ -545,7 +598,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_universidad_fired }
 		}
 		set_variable = ca_cos_universidad_fired
-		trigger_event = { id = ca_costa_rica_events.25 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.700 popup = yes }
 	}
 	# 1843: el Monarch de Le Lacheur
 	else_if = {
@@ -554,7 +607,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_monarch_fired }
 		}
 		set_variable = ca_cos_monarch_fired
-		trigger_event = { id = ca_costa_rica_events.26 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.701 popup = yes }
 	}
 	# 9 abr 1844: la Constitucion de 1844
 	else_if = {
@@ -563,7 +616,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_constitucion_1844_fired }
 		}
 		set_variable = ca_cos_constitucion_1844_fired
-		trigger_event = { id = ca_costa_rica_events.27 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.702 popup = yes }
 	}
 	# 2-4 jun 1844: el primer sufragio directo
 	else_if = {
@@ -572,7 +625,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = cos_elec_1844_fired }
 		}
 		set_variable = cos_elec_1844_fired
-		trigger_event = { id = ca_costa_rica_events.22 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.703 popup = yes }
 	}
 	# Dic 1844: Oreamuno se va a Cartago
 	else_if = {
@@ -582,7 +635,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_oreamuno_renuncia_fired }
 		}
 		set_variable = ca_cos_oreamuno_renuncia_fired
-		trigger_event = { id = ca_costa_rica_events.221 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.704 popup = yes }
 	}
 	# May 1845: Carrillo, asesinado en El Salvador
 	else_if = {
@@ -596,7 +649,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_muerte_carrillo_fired }
 		}
 		set_variable = ca_cos_muerte_carrillo_fired
-		trigger_event = { id = ca_costa_rica_events.222 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.705 popup = yes }
 	}
 	# 7 jun 1846: la caida de Gallegos
 	else_if = {
@@ -609,7 +662,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_caida_gallegos_fired }
 		}
 		set_variable = ca_cos_caida_gallegos_fired
-		trigger_event = { id = ca_costa_rica_events.223 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.706 popup = yes }
 	}
 	# Ene 1847: la Constitucion de 1847
 	else_if = {
@@ -618,7 +671,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_constitucion_1847_fired }
 		}
 		set_variable = ca_cos_constitucion_1847_fired
-		trigger_event = { id = ca_costa_rica_events.224 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.707 popup = yes }
 	}
 	# 11 abr 1847: los electores de 1847
 	else_if = {
@@ -627,7 +680,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = cos_elec_1847_fired }
 		}
 		set_variable = cos_elec_1847_fired
-		trigger_event = { id = ca_costa_rica_events.23 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.708 popup = yes }
 	}
 	# 31 ago 1848: la Republica (solo si gobierna Castro)
 	else_if = {
@@ -637,7 +690,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_republica_fired }
 		}
 		set_variable = ca_cos_republica_fired
-		trigger_event = { id = ca_costa_rica_events.231 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.709 popup = yes }
 	}
 	# Sep 1848: la bandera
 	else_if = {
@@ -647,7 +700,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_bandera_1848_fired }
 		}
 		set_variable = ca_cos_bandera_1848_fired
-		trigger_event = { id = ca_costa_rica_events.232 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.710 popup = yes }
 	}
 	# Nov 1848: la reforma del sufragio
 	else_if = {
@@ -656,7 +709,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_reforma_1848_fired }
 		}
 		set_variable = ca_cos_reforma_1848_fired
-		trigger_event = { id = ca_costa_rica_events.233 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.711 popup = yes }
 	}
 	# 15 nov 1849: el general Quiros desconoce a Castro
 	else_if = {
@@ -666,7 +719,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_renuncia_castro_fired }
 		}
 		set_variable = ca_cos_renuncia_castro_fired
-		trigger_event = { id = ca_costa_rica_events.234 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.712 popup = yes }
 	}
 	# 2-9 dic 1849: los electores de 1849 (si Castro cayo o si no gobernaba)
 	else_if = {
@@ -676,7 +729,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = cos_elec_1849_fired }
 		}
 		set_variable = cos_elec_1849_fired
-		trigger_event = { id = ca_costa_rica_events.24 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.713 popup = yes }
 	}
 	# 4 jun 1850: el intento de golpe del general Manuel Quiros
 	else_if = {
@@ -685,7 +738,7 @@ ca_cos_republica_beats_effect = {
 			NOT = { has_variable = ca_cos_quiros_1850_fired }
 		}
 		set_variable = ca_cos_quiros_1850_fired
-		trigger_event = { id = ca_costa_rica_events.235 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.714 popup = yes }
 	}
 }
 

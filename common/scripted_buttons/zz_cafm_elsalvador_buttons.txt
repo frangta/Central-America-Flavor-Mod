@@ -22,7 +22,7 @@ ca_button_els_pagar_federal = {
 	effect = {
 		set_variable = { name = els_pagar_cd days = 365 }
 		add_modifier = { name = els_pagar_ejercito_federal months = 24 }
-		add_treasury = -15000
+		add_treasury = { value = ca_money_k multiply = -15 }
 		custom_tooltip = {
 			text = els_disolucion_down_10_tt
 			change_variable = { name = els_disolucion subtract = 10 }
@@ -122,7 +122,7 @@ ca_button_els_comprar_fusiles = {
 
 	effect = {
 		set_variable = { name = els_fusiles_cd days = 365 }
-		add_treasury = -25000
+		add_treasury = { value = ca_money_k multiply = -25 }
 		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		custom_tooltip = {
 			text = els_arada_up_10_tt

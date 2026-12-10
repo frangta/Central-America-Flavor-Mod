@@ -12,13 +12,8 @@ ca_cos_pn_villasenor_button = {
 	}
 	effect = {
 		add_treasury = { value = ca_money_medium multiply = -1 }
-		set_variable = ca_cos_expedicion_en_campo
-		add_modifier = { name = ca_cos_expedicion_villasenor months = 6 }
+		ca_cos_pn_send_expedition = yes # CAFM 5 dic: con soldados (1 batallon)
 		ca_cos_pn_progress_add = { VALUE = 10 }
-		if = {
-			limit = { NOT = { has_global_variable = cafm_hc_villasenor } }
-			cafm_spawn_or_transfer = { KEY = villasenor TEMPLATE = cafm_vicente_villasenor RULER = no }
-		}
 	}
 	ai_chance = {
 		value = 50
@@ -67,7 +62,7 @@ ca_cos_pn_belatin_button = {
 		add_treasury = { value = ca_money_small multiply = -1 }
 		set_variable = ca_desembarco_bolson_fired
 		ca_cos_pn_progress_add = { VALUE = 10 }
-		trigger_event = { id = ca_costa_rica_events.7 popup = yes }
+		trigger_event = { id = ca_costa_rica_events.107 popup = yes }
 	}
 	ai_chance = {
 		value = 40
@@ -96,6 +91,9 @@ ca_cos_pn_ofensiva_button = {
 	}
 	effect = {
 		ca_cos_pn_end_guerrilla = yes
+		# CAFM 5 dic: una apuesta. +10 ahora; desde aqui cada batalla vale +-10 (antes +-5)
+		ca_cos_pn_progress_add = { VALUE = 10 }
+		custom_tooltip = ca_cos_pn_ofensiva_apuesta_tt
 		add_modifier = {
 			name = ca_cos_ofensiva_final
 			years = 1
