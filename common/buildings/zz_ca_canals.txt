@@ -1,0 +1,42 @@
+﻿# CAFM 10 dic: canal de Nicaragua. Igual que building_panama_canal (vanilla 10_canals.txt):
+# el dueno de todo el estado o de un puerto de tratado, con civilizing_mission y la concesion
+# (ca_canal_nicaragua: ganar «La cuestion del canal», ca_nicaragua_events.1025).
+# Sin modelo 3D: el mapa no tiene locator para Nicaragua.
+building_nicaragua_canal = {
+	building_group = bg_canals
+	icon = "gfx/interface/icons/building_icons/panama_canal.dds"
+	strait = canal_nicaragua
+	expandable = no
+	downsizeable = no
+	unique = yes
+	required_construction = construction_cost_canal
+
+	ai_value = 100000 # Canals are very important
+
+	unlocking_technologies = {
+		civilizing_mission
+	}
+
+	potential = {
+		state_region = s:STATE_NICARAGUA
+	}
+
+	possible = {
+		owner = {
+			OR = {
+				owns_treaty_port_in = STATE_NICARAGUA
+				owns_entire_state_region = STATE_NICARAGUA
+			}
+			custom_tooltip = {
+				text = ca_nicaragua_canal_concession_tooltip
+				has_global_variable = ca_canal_nicaragua
+			}
+		}
+	}
+
+	production_method_groups = {
+		pmg_canal
+	}
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_harbour.dds"
+}
