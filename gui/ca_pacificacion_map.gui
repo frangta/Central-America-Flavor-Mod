@@ -13,12 +13,65 @@ types ca_pacificacion_types {
 			using = entry_bg_simple
 		}
 
+		# CAFM 5 dic: el encabezado cambia segun la situacion
 		textbox = {
 			position = { 10 6 }
 			size = { 510 26 }
 			align = left|nobaseline
 			using = fontsize_large
+			datacontext = "[GetScriptedGui('ca_pn_st_hist')]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
 			text = "CA_PN_HEADER"
+			tooltip = "CA_PN_HEADER_TT"
+		}
+		textbox = {
+			position = { 10 6 }
+			size = { 510 26 }
+			align = left|nobaseline
+			using = fontsize_large
+			datacontext = "[GetScriptedGui('ca_pn_st_munoz')]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			text = "CA_PN_HEADER"
+			tooltip = "CA_PN_HEADER_TT"
+		}
+		textbox = {
+			position = { 10 6 }
+			size = { 510 26 }
+			align = left|nobaseline
+			using = fontsize_large
+			datacontext = "[GetScriptedGui('ca_pn_st_guerrilla')]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			text = "CA_PN_HEADER_GUERRILLA"
+			tooltip = "CA_PN_HEADER_TT"
+		}
+		textbox = {
+			position = { 10 6 }
+			size = { 510 26 }
+			align = left|nobaseline
+			using = fontsize_large
+			datacontext = "[GetScriptedGui('ca_pn_st_ofensiva')]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			text = "CA_PN_HEADER_OFENSIVA"
+			tooltip = "CA_PN_HEADER_TT"
+		}
+		textbox = {
+			position = { 10 6 }
+			size = { 510 26 }
+			align = left|nobaseline
+			using = fontsize_large
+			datacontext = "[GetScriptedGui('ca_pn_st_won')]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			text = "CA_PN_HEADER_WON"
+			tooltip = "CA_PN_HEADER_TT"
+		}
+		textbox = {
+			position = { 10 6 }
+			size = { 510 26 }
+			align = left|nobaseline
+			using = fontsize_large
+			datacontext = "[GetScriptedGui('ca_pn_st_lost')]"
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			text = "CA_PN_HEADER_LOST"
 			tooltip = "CA_PN_HEADER_TT"
 		}
 
@@ -55,6 +108,78 @@ types ca_pacificacion_types {
 				texture = "gfx/interface/ca_pacificacion/ca_pn_zone_high.dds"
 				datacontext = "[GetScriptedGui('ca_pn_zone_high')]"
 				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			}
+
+			# CAFM 5 dic: capas segun la situacion (ligueros, Guanacaste perdido) y rutas
+			icon = {
+				position = { 0 0 }
+				size = { 315 420 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_zone_ligueros.dds"
+				datacontext = "[GetScriptedGui('ca_pn_zone_ligueros')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			}
+			icon = {
+				position = { 0 0 }
+				size = { 315 420 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_zone_lost.dds"
+				datacontext = "[GetScriptedGui('ca_pn_zone_lost')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+			}
+			icon = {
+				position = { 0 0 }
+				size = { 315 420 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_route_villasenor.dds"
+				datacontext = "[GetScriptedGui('ca_pn_route_villasenor')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_ROUTE_VILLASENOR_TT"
+			}
+			icon = {
+				position = { 0 0 }
+				size = { 315 420 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_route_belatin.dds"
+				datacontext = "[GetScriptedGui('ca_pn_route_belatin')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_ROUTE_BELATIN_TT"
+			}
+			icon = {
+				position = { 150 168 }
+				size = { 28 28 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_guerrilla.dds"
+				datacontext = "[GetScriptedGui('ca_pn_zone_ligueros')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_LIGUEROS_TT"
+			}
+			icon = {
+				position = { 104 186 }
+				size = { 28 28 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_heroica.dds"
+				datacontext = "[GetScriptedGui('ca_pn_heroica')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_HEROICA_TT"
+			}
+			icon = {
+				position = { 16 50 }
+				size = { 24 24 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_nicaragua.dds"
+				datacontext = "[GetScriptedGui('ca_pn_nic_condicional')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_NIC_CONDICIONAL_TT"
+			}
+			icon = {
+				position = { 16 50 }
+				size = { 24 24 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_nicaragua.dds"
+				datacontext = "[GetScriptedGui('ca_pn_nic_apoyo')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_NIC_APOYO_TT"
+			}
+			icon = {
+				position = { 16 50 }
+				size = { 24 24 }
+				texture = "gfx/interface/ca_pacificacion/ca_pn_marker_nicaragua.dds"
+				datacontext = "[GetScriptedGui('ca_pn_nic_expulsa')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+				tooltip = "CA_PN_NIC_EXPULSA_TT"
 			}
 
 			icon = {
@@ -320,24 +445,87 @@ types ca_pacificacion_types {
 				}
 			}
 
+			# CAFM 5 dic: situacion actual (cambia con la rama, la guerra y el desenlace) y la expedicion
 			widget = {
-				size = { 186 44 }
-				datacontext = "[GetScriptedGui('ca_pn_expedition_on')]"
-				textbox = {
-					visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-					size = { 186 44 }
-					multiline = yes
-					align = left|nobaseline
-					using = fontsize_small
-					text = "CA_PN_EXPEDITION_ON"
+				size = { 186 100 }
+				widget = {
+					position = { 0 0 }
+					size = { 186 58 }
+					textbox = {
+						size = { 186 58 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						datacontext = "[GetScriptedGui('ca_pn_st_hist')]"
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						text = "CA_PN_SIT_HIST"
+					}
+					textbox = {
+						size = { 186 58 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						datacontext = "[GetScriptedGui('ca_pn_st_munoz')]"
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						text = "CA_PN_SIT_MUNOZ"
+					}
+					textbox = {
+						size = { 186 58 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						datacontext = "[GetScriptedGui('ca_pn_st_guerrilla')]"
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						text = "CA_PN_SIT_GUERRILLA"
+					}
+					textbox = {
+						size = { 186 58 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						datacontext = "[GetScriptedGui('ca_pn_st_ofensiva')]"
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						text = "CA_PN_SIT_OFENSIVA"
+					}
+					textbox = {
+						size = { 186 58 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						datacontext = "[GetScriptedGui('ca_pn_st_won')]"
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						text = "CA_PN_SIT_WON"
+					}
+					textbox = {
+						size = { 186 58 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						datacontext = "[GetScriptedGui('ca_pn_st_lost')]"
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						text = "CA_PN_SIT_LOST"
+					}
 				}
-				textbox = {
-					visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
-					size = { 186 44 }
-					multiline = yes
-					align = left|nobaseline
-					using = fontsize_small
-					text = "CA_PN_EXPEDITION_OFF"
+				widget = {
+					position = { 0 60 }
+					size = { 186 40 }
+					datacontext = "[GetScriptedGui('ca_pn_expedition_on')]"
+					textbox = {
+						visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+						size = { 186 40 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						text = "CA_PN_EXPEDITION_ON"
+					}
+					textbox = {
+						visible = "[Not(ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End))]"
+						size = { 186 40 }
+						multiline = yes
+						align = left|nobaseline
+						using = fontsize_small
+						text = "CA_PN_EXPEDITION_OFF"
+					}
 				}
 			}
 		}

@@ -1,4 +1,168 @@
-﻿types ca_event_window_119_types {
+# ============================================================================
+# CAFM - Ventana del evento ca_central_america.119
+# gui/ca_event_window_119.gui                                  (3 dic 2026)
+#
+# Cambios de esta entrega, todos en el minimapa y la fila de lealtad:
+#
+#  1. ca_mm_piece: cada pieza del mapa se declara UNA vez. Antes cada estado
+#     repetia position/size en sus 4 capas (4 lineas identicas por estado); si
+#     se corregia una sola, la provincia saltaba al cambiar de lealtad. Ahora
+#     position/size van en el widget padre y las capas son size = { 100% 100% }.
+#  2. El pais del jugador se resuelve UNA vez (datacontext en el widget del
+#     minimapa y en la fila de puntos) en lugar de 76 veces
+#     (GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope repetido en cada
+#     visible). Mismo comportamiento, 76 busquedas -> 2.
+#  3. ca_ew119_state_dot: los 5 grupos de puntos de la fila de lealtad se
+#     declaran en 7 lineas cada uno en vez de 40, y ahora llevan tooltip.
+#  4. base, etiquetas y marco del minimapa pasan a alwaystransparent = yes:
+#     son decoracion y estaban comiendose el raton por encima de todo.
+#  5. Leyenda de los 4 colores de lealtad en el margen izquierdo del recuadro
+#     (x 0..112, que estaba vacio). Antes nada explicaba los colores.
+#
+# Se conservan EXACTOS: los nombres de los scripted_gui ca_mm_*, todas las
+# rutas de textura, todas las posiciones y tamanos, y el orden de dibujado
+# (cip, alt, gua, pet, blz, els, hon, mos, nic, gnc, cos, tal, boc, labels,
+# frame), porque los solapes dependen de ese orden.
+#
+# NO se hace, a proposito:
+#  - Capa de reserva para que una pieza nunca quede vacia. El evento .3 hace
+#    remove_variable = frca_loyalty_cip cuando Los Altos absorbe Chiapas, asi
+#    que ahi la pieza DEBE desaparecer. Una reserva la pintaria como leal.
+#  - Tooltip por pieza sobre el mapa. Las siluetas son irregulares y sus
+#    rectangulos se solapan (el de Honduras, 146x123 en {135,30}, tapa el de
+#    El Salvador, 67x38 en {116,110}), asi que al pasar el raton saldria el
+#    pais equivocado. Los tooltips van en la fila de puntos, que son
+#    rectangulos limpios y no se solapan.
+#  - Colapsar las 4 capas en un solo icon con framesize + frame. Es el cambio
+#    grande (56 icons -> 13, cero scripted_gui por frame) pero exige rehacer
+#    los .dds en tiras de 4 fotogramas. Eso es arte tuyo; ver LEEME.txt.
+# ============================================================================
+
+types ca_event_window_119_types {
+
+	### ------------------------------------------------------------------
+	### Una pieza del minimapa: las 4 capas de lealtad de un territorio.
+	### position y size se dan UNA vez en mm_layout; las capas la heredan.
+	### ------------------------------------------------------------------
+	type ca_mm_piece = widget {
+		block "mm_layout" {
+			position = { 0 0 }
+			size = { 10 10 }
+		}
+
+		alwaystransparent = yes
+
+		icon = {
+			size = { 100% 100% }
+			block "mm_tex_loyal" {}
+			block "mm_sgui_loyal" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		icon = {
+			size = { 100% 100% }
+			block "mm_tex_wavering" {}
+			block "mm_sgui_wavering" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		icon = {
+			size = { 100% 100% }
+			block "mm_tex_rebel" {}
+			block "mm_sgui_rebel" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		icon = {
+			size = { 100% 100% }
+			block "mm_tex_separated" {}
+			block "mm_sgui_separated" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		# Solo Belice y Mosquitia tienen 5.a capa (potencia extranjera).
+		block "mm_foreign" {}
+	}
+
+	### ------------------------------------------------------------------
+	### Fila de la leyenda de lealtad (punto + texto).
+	### ------------------------------------------------------------------
+	type ca_ew119_legend_row = widget {
+		size = { 98 26 }
+
+		icon = {
+			position = { 2 4 }
+			size = { 17 17 }
+			block "legend_dot" {
+				texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
+			}
+		}
+
+		textbox = {
+			position = { 23 0 }
+			size = { 73 26 }
+			align = left|nobaseline
+			using = fontsize_small
+			fontsize_min = 10
+			elide = right
+			block "legend_text" {
+				text = "CA_EW119_LEG_LOYAL"
+			}
+		}
+	}
+
+	### ------------------------------------------------------------------
+	### Un estado en la fila de lealtad: punto de color + abreviatura.
+	### Las 4 texturas de punto son iguales para todos; solo cambian los
+	### scripted_gui, la etiqueta y el tooltip.
+	### ------------------------------------------------------------------
+	type ca_ew119_state_dot = widget {
+		size = { 64 30 }
+
+		block "dot_tooltip" {}
+
+		icon = {
+			position = { 0 5 }
+			size = { 20 20 }
+			texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
+			block "dot_sgui_loyal" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		icon = {
+			position = { 0 5 }
+			size = { 20 20 }
+			texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
+			block "dot_sgui_wavering" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		icon = {
+			position = { 0 5 }
+			size = { 20 20 }
+			texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
+			block "dot_sgui_rebel" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		icon = {
+			position = { 0 5 }
+			size = { 20 20 }
+			texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
+			block "dot_sgui_separated" {}
+			visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+		}
+
+		textbox = {
+			position = { 23 0 }
+			size = { 40 30 }
+			align = left|nobaseline
+			using = fontsize_small
+			block "dot_label" {
+				text = "CA_EW119_GUA"
+			}
+		}
+	}
 
 	### Fila de datos del recuadro de la UCA (icono + texto)
 	type ca_ew119_data_row = widget {
@@ -204,406 +368,313 @@
 							text = "CA_EW119_BOX_TITLE"
 						}
 
-							widget = {
-								name = "ca_ew119_minimap"
-								position = { 112 36 }
-								size = { 356 288 }
+						### Leyenda de lealtad, en el margen izquierdo libre
+						widget = {
+							name = "ca_ew119_legend"
+							position = { 8 44 }
+							size = { 98 112 }
+							tooltip = "CA_EW119_LEG_TT"
 
-								icon = {
-									position = { 0 0 }
-									size = { 356 288 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_base.dds"
+							background = {
+								using = dark_area
+								alpha = 0.35
+							}
+
+							ca_ew119_legend_row = {
+								position = { 0 2 }
+								blockoverride "legend_dot" {
+									texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
 								}
-								icon = {
-									position = { 10 15 }
-									size = { 102 96 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cip_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cip_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 10 15 }
-									size = { 102 96 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cip_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cip_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 10 15 }
-									size = { 102 96 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cip_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cip_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 10 15 }
-									size = { 102 96 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cip_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cip_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 60 66 }
-									size = { 51 57 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_alt_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_alt_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 60 66 }
-									size = { 51 57 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_alt_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_alt_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 60 66 }
-									size = { 51 57 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_alt_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_alt_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 60 66 }
-									size = { 51 57 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_alt_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_alt_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 78 66 }
-									size = { 90 67 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gua_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 78 66 }
-									size = { 90 67 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gua_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 78 66 }
-									size = { 90 67 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gua_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 78 66 }
-									size = { 90 67 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gua_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 81 20 }
-									size = { 64 56 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_pet_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 81 20 }
-									size = { 64 56 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_pet_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 81 20 }
-									size = { 64 56 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_pet_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 81 20 }
-									size = { 64 56 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_pet_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_gua_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 139 1 }
-									size = { 41 73 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_blz_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_blz_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 139 1 }
-									size = { 41 73 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_blz_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_blz_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 139 1 }
-									size = { 41 73 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_blz_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_blz_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 139 1 }
-									size = { 41 73 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_blz_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_blz_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 139 1 }
-									size = { 41 73 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_blz_foreign.dds"
-									datacontext = "[GetScriptedGui('ca_mm_blz_foreign')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 116 110 }
-									size = { 67 38 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_els_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_els_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 116 110 }
-									size = { 67 38 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_els_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_els_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 116 110 }
-									size = { 67 38 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_els_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_els_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 116 110 }
-									size = { 67 38 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_els_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_els_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 135 30 }
-									size = { 146 123 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_hon_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_hon_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 135 30 }
-									size = { 146 123 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_hon_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_hon_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 135 30 }
-									size = { 146 123 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_hon_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_hon_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 135 30 }
-									size = { 146 123 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_hon_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_hon_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 250 68 }
-									size = { 63 139 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_mos_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_mos_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 250 68 }
-									size = { 63 139 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_mos_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_mos_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 250 68 }
-									size = { 63 139 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_mos_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_mos_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 250 68 }
-									size = { 63 139 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_mos_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_mos_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 250 68 }
-									size = { 63 139 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_mos_foreign.dds"
-									datacontext = "[GetScriptedGui('ca_mm_mos_foreign')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 179 92 }
-									size = { 108 121 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_nic_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_nic_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 179 92 }
-									size = { 108 121 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_nic_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_nic_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 179 92 }
-									size = { 108 121 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_nic_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_nic_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 179 92 }
-									size = { 108 121 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_nic_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_nic_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 225 197 }
-									size = { 34 43 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gnc_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 225 197 }
-									size = { 34 43 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gnc_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 225 197 }
-									size = { 34 43 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gnc_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 225 197 }
-									size = { 34 43 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_gnc_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 238 201 }
-									size = { 75 84 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cos_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 238 201 }
-									size = { 75 84 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cos_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 238 201 }
-									size = { 75 84 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cos_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 238 201 }
-									size = { 75 84 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_cos_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								# 18 nov 2026: Talamanca (sigue a Costa Rica)
-								icon = {
-									position = { 288 231 }
-									size = { 29 27 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_tal_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 288 231 }
-									size = { 29 27 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_tal_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 288 231 }
-									size = { 29 27 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_tal_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 288 231 }
-									size = { 29 27 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_tal_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 304 240 }
-									size = { 28 25 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_boc_loyal.dds"
-									datacontext = "[GetScriptedGui('ca_mm_boc_loyal')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 304 240 }
-									size = { 28 25 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_boc_wavering.dds"
-									datacontext = "[GetScriptedGui('ca_mm_boc_wavering')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 304 240 }
-									size = { 28 25 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_boc_rebel.dds"
-									datacontext = "[GetScriptedGui('ca_mm_boc_rebel')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 304 240 }
-									size = { 28 25 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_boc_separated.dds"
-									datacontext = "[GetScriptedGui('ca_mm_boc_separated')]"
-									visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-								}
-								icon = {
-									position = { 0 0 }
-									size = { 356 288 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_labels.dds"
-								}
-								icon = {
-									position = { 0 0 }
-									size = { 356 288 }
-									texture = "gfx/interface/ca_minimap/ca_minimap_frame.dds"
+								blockoverride "legend_text" {
+									text = "CA_EW119_LEG_LOYAL"
 								}
 							}
+
+							ca_ew119_legend_row = {
+								position = { 0 29 }
+								blockoverride "legend_dot" {
+									texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
+								}
+								blockoverride "legend_text" {
+									text = "CA_EW119_LEG_WAVERING"
+								}
+							}
+
+							ca_ew119_legend_row = {
+								position = { 0 56 }
+								blockoverride "legend_dot" {
+									texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
+								}
+								blockoverride "legend_text" {
+									text = "CA_EW119_LEG_REBEL"
+								}
+							}
+
+							ca_ew119_legend_row = {
+								position = { 0 83 }
+								blockoverride "legend_dot" {
+									texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
+								}
+								blockoverride "legend_text" {
+									text = "CA_EW119_LEG_SEPARATED"
+								}
+							}
+						}
+
+						### ------------------------------------------------
+						### MINIMAPA
+						### El pais del jugador se resuelve aqui, una vez.
+						### ------------------------------------------------
+						widget = {
+							name = "ca_ew119_minimap"
+							position = { 112 36 }
+							size = { 356 288 }
+							datacontext = "[GetMetaPlayer.GetPlayedOrObservedCountry]"
+
+							icon = {
+								position = { 0 0 }
+								size = { 356 288 }
+								texture = "gfx/interface/ca_minimap/ca_minimap_base.dds"
+								alwaystransparent = yes
+							}
+
+							### Chiapas
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 10 15 }
+									size = { 102 96 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_cip_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_cip_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_cip_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_cip_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_cip_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_cip_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_cip_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_cip_separated')]" }
+							}
+
+							### Los Altos
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 60 66 }
+									size = { 51 57 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_alt_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_alt_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_alt_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_alt_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_alt_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_alt_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_alt_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_alt_separated')]" }
+							}
+
+							### Guatemala
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 78 66 }
+									size = { 90 67 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_gua_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_gua_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_gua_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_gua_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_gua_separated')]" }
+							}
+
+							### Peten (sigue a Guatemala)
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 81 20 }
+									size = { 64 56 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_pet_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_pet_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_pet_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_pet_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_gua_separated')]" }
+							}
+
+							### Belice (5.a capa: potencia extranjera)
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 139 1 }
+									size = { 41 73 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_blz_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_blz_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_blz_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_blz_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_blz_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_blz_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_blz_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_blz_separated')]" }
+								blockoverride "mm_foreign" {
+									icon = {
+										size = { 100% 100% }
+										texture = "gfx/interface/ca_minimap/ca_minimap_blz_foreign.dds"
+										datacontext = "[GetScriptedGui('ca_mm_blz_foreign')]"
+										visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+									}
+								}
+							}
+
+							### El Salvador
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 116 110 }
+									size = { 67 38 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_els_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_els_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_els_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_els_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_els_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_els_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_els_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_els_separated')]" }
+							}
+
+							### Honduras
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 135 30 }
+									size = { 146 123 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_hon_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_hon_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_hon_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_hon_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_hon_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_hon_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_hon_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_hon_separated')]" }
+							}
+
+							### Mosquitia (5.a capa: potencia extranjera)
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 250 68 }
+									size = { 63 139 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_mos_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_mos_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_mos_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_mos_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_mos_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_mos_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_mos_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_mos_separated')]" }
+								blockoverride "mm_foreign" {
+									icon = {
+										size = { 100% 100% }
+										texture = "gfx/interface/ca_minimap/ca_minimap_mos_foreign.dds"
+										datacontext = "[GetScriptedGui('ca_mm_mos_foreign')]"
+										visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+									}
+								}
+							}
+
+							### Nicaragua
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 179 92 }
+									size = { 108 121 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_nic_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_nic_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_nic_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_nic_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_nic_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_nic_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_nic_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_nic_separated')]" }
+							}
+
+							### Guanacaste (sigue a Costa Rica)
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 225 197 }
+									size = { 34 43 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_gnc_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_gnc_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_gnc_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_gnc_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_cos_separated')]" }
+							}
+
+							### Costa Rica
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 238 201 }
+									size = { 75 84 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_cos_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_cos_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_cos_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_cos_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_cos_separated')]" }
+							}
+
+							### Talamanca (sigue a Costa Rica) - 18 nov 2026
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 288 231 }
+									size = { 29 27 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_tal_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_tal_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_tal_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_tal_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_cos_separated')]" }
+							}
+
+							### Bocas del Toro
+							ca_mm_piece = {
+								blockoverride "mm_layout" {
+									position = { 304 240 }
+									size = { 28 25 }
+								}
+								blockoverride "mm_tex_loyal"     { texture = "gfx/interface/ca_minimap/ca_minimap_boc_loyal.dds" }
+								blockoverride "mm_tex_wavering"  { texture = "gfx/interface/ca_minimap/ca_minimap_boc_wavering.dds" }
+								blockoverride "mm_tex_rebel"     { texture = "gfx/interface/ca_minimap/ca_minimap_boc_rebel.dds" }
+								blockoverride "mm_tex_separated" { texture = "gfx/interface/ca_minimap/ca_minimap_boc_separated.dds" }
+								blockoverride "mm_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_boc_loyal')]" }
+								blockoverride "mm_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_boc_wavering')]" }
+								blockoverride "mm_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_boc_rebel')]" }
+								blockoverride "mm_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_boc_separated')]" }
+							}
+
+							icon = {
+								position = { 0 0 }
+								size = { 356 288 }
+								texture = "gfx/interface/ca_minimap/ca_minimap_labels.dds"
+								alwaystransparent = yes
+							}
+							icon = {
+								position = { 0 0 }
+								size = { 356 288 }
+								texture = "gfx/interface/ca_minimap/ca_minimap_frame.dds"
+								alwaystransparent = yes
+							}
+						}
 
 						flowcontainer = {
 							position = { 20 326 }
@@ -639,199 +710,57 @@
 										align = left|nobaseline
 										text = "CA_EW119_LOYALTY"
 									}
-									widget = {
+
+									### Los 5 puntos. El pais del jugador se
+									### resuelve aqui, una vez para los cinco.
+									flowcontainer = {
 										position = { 210 0 }
-										size = { 64 30 }
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
-											datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+										spacing = 0
+										datacontext = "[GetMetaPlayer.GetPlayedOrObservedCountry]"
+
+										ca_ew119_state_dot = {
+											blockoverride "dot_tooltip" { tooltip = "CA_EW119_DOT_GUA_TT" }
+											blockoverride "dot_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_gua_loyal')]" }
+											blockoverride "dot_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]" }
+											blockoverride "dot_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]" }
+											blockoverride "dot_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_gua_separated')]" }
+											blockoverride "dot_label" { text = "CA_EW119_GUA" }
 										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
-											datacontext = "[GetScriptedGui('ca_mm_gua_wavering')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+
+										ca_ew119_state_dot = {
+											blockoverride "dot_tooltip" { tooltip = "CA_EW119_DOT_ELS_TT" }
+											blockoverride "dot_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_els_loyal')]" }
+											blockoverride "dot_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_els_wavering')]" }
+											blockoverride "dot_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_els_rebel')]" }
+											blockoverride "dot_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_els_separated')]" }
+											blockoverride "dot_label" { text = "CA_EW119_ELS" }
 										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
-											datacontext = "[GetScriptedGui('ca_mm_gua_rebel')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+
+										ca_ew119_state_dot = {
+											blockoverride "dot_tooltip" { tooltip = "CA_EW119_DOT_HON_TT" }
+											blockoverride "dot_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_hon_loyal')]" }
+											blockoverride "dot_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_hon_wavering')]" }
+											blockoverride "dot_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_hon_rebel')]" }
+											blockoverride "dot_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_hon_separated')]" }
+											blockoverride "dot_label" { text = "CA_EW119_HON" }
 										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
-											datacontext = "[GetScriptedGui('ca_mm_gua_separated')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
+
+										ca_ew119_state_dot = {
+											blockoverride "dot_tooltip" { tooltip = "CA_EW119_DOT_NIC_TT" }
+											blockoverride "dot_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_nic_loyal')]" }
+											blockoverride "dot_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_nic_wavering')]" }
+											blockoverride "dot_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_nic_rebel')]" }
+											blockoverride "dot_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_nic_separated')]" }
+											blockoverride "dot_label" { text = "CA_EW119_NIC" }
 										}
-										textbox = {
-											position = { 23 0 }
-											size = { 40 30 }
-											align = left|nobaseline
-											using = fontsize_small
-											text = "CA_EW119_GUA"
-										}
-									}
-									widget = {
-										position = { 274 0 }
-										size = { 64 30 }
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
-											datacontext = "[GetScriptedGui('ca_mm_els_loyal')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
-											datacontext = "[GetScriptedGui('ca_mm_els_wavering')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
-											datacontext = "[GetScriptedGui('ca_mm_els_rebel')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
-											datacontext = "[GetScriptedGui('ca_mm_els_separated')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										textbox = {
-											position = { 23 0 }
-											size = { 40 30 }
-											align = left|nobaseline
-											using = fontsize_small
-											text = "CA_EW119_ELS"
-										}
-									}
-									widget = {
-										position = { 338 0 }
-										size = { 64 30 }
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
-											datacontext = "[GetScriptedGui('ca_mm_hon_loyal')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
-											datacontext = "[GetScriptedGui('ca_mm_hon_wavering')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
-											datacontext = "[GetScriptedGui('ca_mm_hon_rebel')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
-											datacontext = "[GetScriptedGui('ca_mm_hon_separated')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										textbox = {
-											position = { 23 0 }
-											size = { 40 30 }
-											align = left|nobaseline
-											using = fontsize_small
-											text = "CA_EW119_HON"
-										}
-									}
-									widget = {
-										position = { 402 0 }
-										size = { 64 30 }
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
-											datacontext = "[GetScriptedGui('ca_mm_nic_loyal')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
-											datacontext = "[GetScriptedGui('ca_mm_nic_wavering')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
-											datacontext = "[GetScriptedGui('ca_mm_nic_rebel')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
-											datacontext = "[GetScriptedGui('ca_mm_nic_separated')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										textbox = {
-											position = { 23 0 }
-											size = { 40 30 }
-											align = left|nobaseline
-											using = fontsize_small
-											text = "CA_EW119_NIC"
-										}
-									}
-									widget = {
-										position = { 466 0 }
-										size = { 64 30 }
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_loyal.dds"
-											datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_wavering.dds"
-											datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_rebel.dds"
-											datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										icon = {
-											position = { 0 5 }
-											size = { 20 20 }
-											texture = "gfx/interface/ca_event_119/ca_ew119_dot_separated.dds"
-											datacontext = "[GetScriptedGui('ca_mm_cos_separated')]"
-											visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope).End)]"
-										}
-										textbox = {
-											position = { 23 0 }
-											size = { 40 30 }
-											align = left|nobaseline
-											using = fontsize_small
-											text = "CA_EW119_COS"
+
+										ca_ew119_state_dot = {
+											blockoverride "dot_tooltip" { tooltip = "CA_EW119_DOT_COS_TT" }
+											blockoverride "dot_sgui_loyal"     { datacontext = "[GetScriptedGui('ca_mm_cos_loyal')]" }
+											blockoverride "dot_sgui_wavering"  { datacontext = "[GetScriptedGui('ca_mm_cos_wavering')]" }
+											blockoverride "dot_sgui_rebel"     { datacontext = "[GetScriptedGui('ca_mm_cos_rebel')]" }
+											blockoverride "dot_sgui_separated" { datacontext = "[GetScriptedGui('ca_mm_cos_separated')]" }
+											blockoverride "dot_label" { text = "CA_EW119_COS" }
 										}
 									}
 								}
