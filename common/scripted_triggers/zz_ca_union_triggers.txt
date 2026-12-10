@@ -39,3 +39,66 @@ ca_patria_grande_ai_blocked = {
 	has_global_variable = ca_world_historic
 }
 
+# =====================================================================
+# CAFM 6 dic: contenido 1850-1936
+# =====================================================================
+# Walker gobierna Nicaragua (bloque A)
+ca_walker_rules_nicaragua = {
+	has_global_variable = cafm_hc_walker
+	NOT = { has_global_variable = cafm_dead_walker }
+	c:NIC ?= { ruler ?= { this = global_var:cafm_hc_walker } }
+}
+# Walker manda en Nicaragua: es presidente, o tiene Granada y el ejercito (desde el Tratado Corral-Walker)
+ca_walker_controls_nicaragua = {
+	OR = {
+		ca_walker_rules_nicaragua = yes
+		AND = {
+			has_global_variable = ca_walker_in_nicaragua
+			NOT = { has_global_variable = ca_walker_fallen }
+			has_global_variable = cafm_hc_walker
+			NOT = { has_global_variable = cafm_dead_walker }
+			c:NIC ?= { any_scope_character = { this = global_var:cafm_hc_walker } }
+		}
+	}
+}
+# Pais centroamericano soberano que recibe los diarios regionales 1850-1936
+ca_era_ca_country = {
+	ca_is_ca_national_country = yes
+	is_subject = no
+}
+
+# La Reforma liberal: las cuatro metas comunes (bloque B)
+ca_rl_goal_secular = {
+	OR = {
+		has_law = law_type:law_total_separation
+		has_law = law_type:law_freedom_of_conscience
+		has_law = law_type:law_ca_escuela_laica
+	}
+}
+ca_rl_goal_land = {
+	OR = {
+		has_law = law_type:law_commercialized_agriculture
+		has_law = law_type:law_homesteading
+	}
+}
+ca_rl_goal_railway = {
+	any_scope_state = { has_building = building_railway }
+}
+ca_rl_goal_coffee = {
+	OR = {
+		has_modifier = ca_coffee_export_boom
+		has_modifier = ca_coffee_republic_modifier
+		any_scope_state = { has_building = building_coffee_plantation }
+	}
+}
+# Gobierno liberal (para abrir el diario en el mundo dinamico)
+ca_rl_liberal_ruler = {
+	ruler ?= {
+		OR = {
+			has_ideology = ideology:ideology_market_liberal
+			has_ideology = ideology:ideology_liberal_leader
+			has_ideology = ideology:ideology_coffee_liberalism
+			has_ideology = ideology:ideology_reformer
+		}
+	}
+}

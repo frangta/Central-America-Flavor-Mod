@@ -12,15 +12,13 @@ ca_role_support_federation = {
 		ca_ai_sgui_mark = yes # CAFM P8: marca que la IA usa los scripted_gui
 		ca_role_do_support_federation = yes
 	}
+	# CAFM fix 2 dic: el lector de scripted_gui no acepta un script value en add (Malformed token).
+	# La IA decide con el respaldo mensual ca_role_ai_monthly (mismos pesos, ca_role_ai_values.txt).
 	ai_is_valid = {
-		is_ai = yes
+		always = no
 	}
 	ai_chance = {
-		base = 0 # P12: ca_role_ai_values.txt
-		modifier = {
-			always = yes
-			add = ca_role_ai_w_federation
-		}
+		base = 0
 	}
 	ai_frequency = 1
 }
@@ -37,15 +35,13 @@ ca_role_support_confederation = {
 		ca_ai_sgui_mark = yes # CAFM P8: marca que la IA usa los scripted_gui
 		ca_role_do_support_confederation = yes
 	}
+	# CAFM fix 2 dic: el lector de scripted_gui no acepta un script value en add (Malformed token).
+	# La IA decide con el respaldo mensual ca_role_ai_monthly (mismos pesos, ca_role_ai_values.txt).
 	ai_is_valid = {
-		is_ai = yes
+		always = no
 	}
 	ai_chance = {
-		base = 0 # P12: ca_role_ai_values.txt
-		modifier = {
-			always = yes
-			add = ca_role_ai_w_confederation
-		}
+		base = 0
 	}
 	ai_frequency = 1
 }
@@ -62,15 +58,13 @@ ca_role_sabotage_federation = {
 		ca_ai_sgui_mark = yes # CAFM P8: marca que la IA usa los scripted_gui
 		ca_role_do_sabotage_federation = yes
 	}
+	# CAFM fix 2 dic: el lector de scripted_gui no acepta un script value en add (Malformed token).
+	# La IA decide con el respaldo mensual ca_role_ai_monthly (mismos pesos, ca_role_ai_values.txt).
 	ai_is_valid = {
-		is_ai = yes
+		always = no
 	}
 	ai_chance = {
-		base = 0 # P12: ca_role_ai_values.txt
-		modifier = {
-			always = yes
-			add = ca_role_ai_w_sabotage
-		}
+		base = 0
 	}
 	ai_frequency = 1
 }
@@ -87,15 +81,13 @@ ca_role_support_centralists = {
 		ca_ai_sgui_mark = yes # CAFM P8: marca que la IA usa los scripted_gui
 		ca_role_do_support_centralists = yes
 	}
+	# CAFM fix 2 dic: el lector de scripted_gui no acepta un script value en add (Malformed token).
+	# La IA decide con el respaldo mensual ca_role_ai_monthly (mismos pesos, ca_role_ai_values.txt).
 	ai_is_valid = {
-		is_ai = yes
+		always = no
 	}
 	ai_chance = {
-		base = 0 # P12: ca_role_ai_values.txt
-		modifier = {
-			always = yes
-			add = ca_role_ai_w_centralists
-		}
+		base = 0
 	}
 	ai_frequency = 1
 }

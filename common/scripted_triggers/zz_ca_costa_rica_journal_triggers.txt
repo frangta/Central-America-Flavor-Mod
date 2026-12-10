@@ -23,3 +23,59 @@ ca_cos_capitulo_valido_trigger = {
 	c:COS ?= this
 	has_variable = ca_cos_madre_activa
 }
+
+# CAFM 5 dic: Carrillo es el gobernante (no renuncio en .3.b, o volvio con el golpe)
+ca_cos_carrillo_gobierna = {
+	ruler ?= { has_variable = is_carrillo }
+}
+
+# CAFM 5 dic: el norte esta resuelto - Quijano expulsado (Sapoa) y sin ligueros en armas
+ca_cos_pn_norte_resuelto = {
+	has_variable = ca_cos_quijano_expulsado
+	NOT = {
+		AND = {
+			exists = c:PC2
+			c:PC2 = { has_variable = ca_pc2_ligueros }
+		}
+	}
+}
+
+# CAFM 5 dic: los ligueros de Quijano siguen en pie (el motin triunfo)
+ca_cos_pn_ligueros_en_pie = {
+	exists = c:PC2
+	c:PC2 = { has_variable = ca_pc2_ligueros }
+}
+
+# CAFM 5 dic: la guerra contra los ligueros esta abierta
+ca_cos_pn_ligueros_en_guerra = {
+	ca_cos_pn_ligueros_en_pie = yes
+	has_war_with = c:PC2
+}
+
+# CAFM 5 dic - minimapa de la Pacificacion
+# Los ligueros de Quijano tienen el Partido (y Guanacaste no se ha perdido)
+ca_pn_map_ligueros = {
+	has_variable = ca_cos_pn_ligueros_alzados
+	ca_cos_pn_ligueros_en_pie = yes
+	NOT = { has_variable = ca_cos_guanacaste_perdido }
+}
+# El color de la zona sigue a la barra (sin ligueros en armas, sin exito ni fracaso)
+ca_pn_map_progress_zone = {
+	NOT = { ca_pn_map_ligueros = yes }
+	NOT = { has_variable = ca_cos_cap_a_exito }
+	NOT = { has_variable = ca_cos_guanacaste_perdido }
+}
+
+# CAFM 6 dic (k7): Morazan esta vivo y en el exilio (lo desterro la UCA o El Salvador,
+# o la UCA ya no existe y no gobierna ningun pais)
+ca_cos_morazan_en_el_exilio = {
+	NOT = { has_global_variable = cafm_dead_morazan }
+	OR = {
+		has_global_variable = ca_morazan_exiled
+		c:ELS ?= { has_variable = els_morazan_exiliado }
+		AND = {
+			NOT = { exists = c:UCA }
+			NOT = { global_var:cafm_hc_morazan ?= { is_ruler_of_any_country = yes } }
+		}
+	}
+}

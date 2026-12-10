@@ -504,6 +504,8 @@ ca_federal_reconstruction = {
 	state_construction_mult = 0.25
 	state_infrastructure_add = 5
 	state_pop_support_movement_ca_federalist_add = 10
+	state_harvest_condition_earthquake_impact_mult = -0.25	# 3 dic: la ayuda reduce el dano del terremoto
+	state_harvest_condition_earthquake_duration_mult = -0.25
 }
 
 # CAFM-NEW: scope:earthquake_state (ESTADO), evento .93.b
@@ -1003,7 +1005,7 @@ ca_el_cafe_federal_modifier = { # evento 106 (Costa Rica y el café)
 	building_group_bg_agriculture_throughput_add = -0.05
 }
 
-ca_coffee_exports_seized_modifier = { # evento 104.b (reemplaza el trigger a ca_costa_rica_events.99)
+ca_coffee_exports_seized_modifier = { # evento 104.b (reemplaza el trigger a ca_costa_rica_events.99, hoy .119)
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 	building_group_bg_agriculture_throughput_add = -0.1
 }

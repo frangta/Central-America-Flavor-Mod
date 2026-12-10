@@ -52,6 +52,7 @@ ca_pn_beat_8 = {
 ca_pn_zone_low = {
 	scope = country
 	is_shown = {
+		ca_pn_map_progress_zone = yes # CAFM 5 dic: solo sin ligueros en armas, sin exito ni fracaso
 		OR = {
 			NOT = { has_variable = ca_pacificacion_progress }
 			var:ca_pacificacion_progress < 34
@@ -61,6 +62,7 @@ ca_pn_zone_low = {
 ca_pn_zone_mid = {
 	scope = country
 	is_shown = {
+		ca_pn_map_progress_zone = yes
 		has_variable = ca_pacificacion_progress
 		var:ca_pacificacion_progress >= 34
 		var:ca_pacificacion_progress < 67
@@ -69,13 +71,122 @@ ca_pn_zone_mid = {
 ca_pn_zone_high = {
 	scope = country
 	is_shown = {
-		has_variable = ca_pacificacion_progress
-		var:ca_pacificacion_progress >= 67
+		OR = {
+			has_variable = ca_cos_cap_a_exito # exito: todo verde
+			AND = {
+				ca_pn_map_progress_zone = yes
+				has_variable = ca_pacificacion_progress
+				var:ca_pacificacion_progress >= 67
+			}
+		}
 	}
 }
 ca_pn_expedition_on = {
 	scope = country
 	is_shown = {
 		has_variable = ca_cos_expedicion_en_campo
+	}
+}
+
+############################################################################
+# CAFM 5 dic - El minimapa cambia segun la situacion
+############################################################################
+# Situaciones (excluyentes): tension/rama historica, Munoz tolerado, guerrilla,
+# ofensiva final, exito, fracaso.
+ca_pn_st_hist = {
+	scope = country
+	is_shown = {
+		ca_pn_map_progress_zone = yes
+		NOT = { has_variable = ca_cos_munoz_tolerado }
+	}
+}
+ca_pn_st_munoz = {
+	scope = country
+	is_shown = {
+		ca_pn_map_progress_zone = yes
+		has_variable = ca_cos_munoz_tolerado
+	}
+}
+ca_pn_st_guerrilla = {
+	scope = country
+	is_shown = {
+		ca_pn_map_ligueros = yes
+		NOT = { has_variable = ca_cos_pn_ofensiva_final }
+	}
+}
+ca_pn_st_ofensiva = {
+	scope = country
+	is_shown = {
+		ca_pn_map_ligueros = yes
+		has_variable = ca_cos_pn_ofensiva_final
+	}
+}
+ca_pn_st_won = {
+	scope = country
+	is_shown = {
+		has_variable = ca_cos_cap_a_exito
+	}
+}
+ca_pn_st_lost = {
+	scope = country
+	is_shown = {
+		has_variable = ca_cos_guanacaste_perdido
+	}
+}
+# Capas del mapa
+ca_pn_zone_ligueros = {
+	scope = country
+	is_shown = {
+		ca_pn_map_ligueros = yes
+	}
+}
+ca_pn_zone_lost = {
+	scope = country
+	is_shown = {
+		has_variable = ca_cos_guanacaste_perdido
+	}
+}
+ca_pn_route_villasenor = {
+	scope = country
+	is_shown = {
+		has_variable = ca_cos_expedicion_en_campo
+		NOT = { has_variable = ca_cos_cap_a_exito }
+		NOT = { has_variable = ca_cos_guanacaste_perdido }
+	}
+}
+ca_pn_route_belatin = {
+	scope = country
+	is_shown = {
+		has_variable = ca_desembarco_bolson_fired
+		NOT = { has_variable = ca_cos_cap_a_exito }
+		NOT = { has_variable = ca_cos_guanacaste_perdido }
+	}
+}
+ca_pn_heroica = {
+	scope = country
+	is_shown = {
+		has_variable = ca_cos_cap_a_exito
+		NOT = { has_variable = ca_cos_pn_ligueros_alzados }
+	}
+}
+# Postura de Zepeda (ca_nicaragua_events.8)
+ca_pn_nic_condicional = {
+	scope = country
+	is_shown = {
+		has_global_variable = ca_nic_zepeda_condicional
+		NOT = { has_global_variable = ca_nic_zepeda_apoyo_abierto }
+		NOT = { has_global_variable = ca_nic_zepeda_expulsa }
+	}
+}
+ca_pn_nic_apoyo = {
+	scope = country
+	is_shown = {
+		has_global_variable = ca_nic_zepeda_apoyo_abierto
+	}
+}
+ca_pn_nic_expulsa = {
+	scope = country
+	is_shown = {
+		has_global_variable = ca_nic_zepeda_expulsa
 	}
 }

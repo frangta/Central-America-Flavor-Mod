@@ -69,3 +69,26 @@ ca_soconusco_war_fever = {
 	unit_offense_mult = 0.05
 	country_legitimacy_base_add = 5
 }
+
+# CAFM 6 dic: contenido 1850-1936 (solo lo que no tenia equivalente en el mod o en vanilla)
+# Pais. La Corte de Justicia Centroamericana (1907)
+ca_corte_centroamericana = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 5
+	country_legitimacy_base_add = 5
+}
+# Pais. Ocupacion estadounidense: aduanas intervenidas y gobierno vigilado
+ca_us_occupation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = -50
+	country_minting_mult = -0.15
+	country_prestige_add = -10
+	state_radicals_from_political_movements_mult = 0.15
+}
+# Pais. La crisis de 1929: se hunden el cafe y el banano
+ca_great_depression = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_coffee_plantation_throughput_add = -0.2
+	building_banana_plantation_throughput_add = -0.2
+	state_radicals_from_political_movements_mult = 0.1
+}
