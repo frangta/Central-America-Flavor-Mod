@@ -979,3 +979,186 @@ ca_panama_events.30 = {
 	}
 }
 
+ca_panama_events.1001 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1001.t
+	desc = ca_panama_events.1001.d
+	flavor = ca_panama_events.1001.f
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:USA
+	}
+	option = {
+		name = ca_panama_events.1001.a
+		default_option = yes
+		add_modifier = { name = ca_european_colony years = 10 }
+		change_relations = { country = c:USA value = 20 }
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = ca_panama_events.1001.b
+		change_relations = { country = c:USA value = -10 }
+		ai_chance = { base = 70 }
+	}
+}
+
+# Lo recibe el dueno del Istmo (Colombia en la historia).
+ca_panama_events.1041 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1041.t
+	desc = ca_panama_events.1041.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { exists = c:PNM }
+		p:xD0EF40.state ?= { owner = root }
+	}
+	option = {
+		name = ca_panama_events.1041.a
+		default_option = yes
+		ca_pnm_separation = yes
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_panama_events.1041.b
+		trigger = {
+			is_ai = no
+		}
+		ca_pnm_separation = yes
+		if = {
+			limit = { exists = c:PNM }
+			create_diplomatic_play = {
+				name = ca_pnm_guerra_istmo
+				type = dp_annex_war
+				target_country = c:PNM
+				escalation = 100
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_panama_events.1042 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1042.t
+	desc = ca_panama_events.1042.d
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:USA
+	}
+	option = {
+		name = ca_panama_events.1042.a
+		default_option = yes
+		ca_pnm_canal_zone = yes
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_panama_events.1042.b
+		add_modifier = { name = ca_isthmus_neutral_transit years = 20 }
+		change_relations = { country = c:USA value = -30 }
+		ca_us_pressure_add = { VALUE = 20 }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_panama_events.1043 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1043.t
+	desc = ca_panama_events.1043.d
+	event_image = { video = "unspecific_steam_ship" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_panama_events.1043.a
+		default_option = yes
+		add_modifier = { name = ca_isthmus_colon years = 20 }
+		add_modifier = { name = ca_isthmus_neutral_transit years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_panama_events.1044 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1044.t
+	desc = ca_panama_events.1044.d
+	event_image = { video = "africa_construction_colony" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_panama_events.1044.a
+		default_option = yes
+		add_modifier = { name = ca_european_colony years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_panama_events.1045 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1045.t
+	desc = ca_panama_events.1045.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		p:xBB820B.state ?= { owner = root }
+	}
+	option = {
+		name = ca_panama_events.1045.a
+		default_option = yes
+		add_modifier = { name = ca_autonomy_granted years = 20 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_panama_events.1045.b
+		add_modifier = { name = ca_p11_martial_law months = 12 }
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 30 }
+	}
+}
+
+ca_panama_events.1061 = {
+	type = country_event
+	placement = root
+	title = ca_panama_events.1061.t
+	desc = ca_panama_events.1061.d
+	event_image = { video = "unspecific_steam_ship" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_panama_events.1061.a
+		default_option = yes
+		add_modifier = { name = ca_european_colony years = 10 }
+		ai_chance = { base = 100 }
+	}
+}

@@ -45,15 +45,31 @@ ca_costa_rica_events.1 = {
         }
 	}
 
+	# CAFM 6 dic (t13): restablecer la ley federal quita el bastion separatista, pero enciende a los radicales
 	option = {
 		name = ca_costa_rica_events.1.a
 		default_option = yes
-		ai_chance = { base = 100 }
-
+		s:STATE_COSTA_RICA.region_state:UCA ?= {
+			if = {
+				limit = { has_modifier = separatism_stronghold }
+				remove_modifier = separatism_stronghold
+			}
+			add_radicals_in_state = { value = 0.05 }
+		}
+		ai_chance = { base = 60 }
+	}
+	# CAFM 6 dic (t13): dejarlo estar (la opcion b tenia texto pero no existia)
+	option = {
+		name = ca_costa_rica_events.1.b
+		s:STATE_COSTA_RICA.region_state:UCA ?= {
+			add_loyalists_in_state = { value = 0.03 }
+		}
+		ai_chance = { base = 40 }
 	}
 	# CAFM F4: introduccion solo informativa; jugar como el estado esta en .119 c -> .80
 } 
-# Evento 2: Las Cicatrices de la Ley de la Ambulancia
+
+# Evento 2: Arquitecto del Estado (sale al elegir Costa Rica en 1836)
 ca_costa_rica_events.2 = {
     type = country_event
     placement = root
@@ -67,7 +83,7 @@ ca_costa_rica_events.2 = {
     
     trigger = {
         c:COS ?= this
-		game_date < 1836.1.1
+		game_date <= 1836.2.1 # CAFM 6 dic (k4): antes < 1836.1.1 y no salia nunca
         has_variable = ca_ecos_federacion_fired
         NOT = { has_variable = ca_cicatrices_ambulancia_fired }
 		
@@ -79,6 +95,7 @@ ca_costa_rica_events.2 = {
     
     option = {
         name = ca_costa_rica_events.2.a
+        default_option = yes
         # "San José es la capital definitiva."
         add_modifier = {
             name = ca_authority_boost
@@ -88,6 +105,17 @@ ca_costa_rica_events.2 = {
         add_radicals = {
             value = 0.05 # 5% de tu población se vuelve radical
             culture = cu:costa_rican
+        }
+    }
+
+    # CAFM 6 dic (t14): la opcion b tenia texto pero no existia
+    option = {
+        name = ca_costa_rica_events.2.b
+        ca_cos_change_soberania_effect = { VALUE = -10 }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+        if = {
+            limit = { exists = c:UCA }
+            change_relations = { country = c:UCA value = 20 }
         }
     }
 }
@@ -148,6 +176,7 @@ ca_costa_rica_events.3 = {
         }
     }
 }
+
 # =========================================================================
 # FASE 2: Diario "La Pacificacion del Norte" (mayo - agosto 1836)
 # Rediseno CAFM segun Fernandez Guardia, "La guerra de la Liga y la
@@ -157,29 +186,38 @@ ca_costa_rica_events.3 = {
 # (on_weekly_pulse -> ca_cos_pacificacion_beats_effect), uno por semana y en
 # orden historico. Ninguno va en on_actions.
 #
-#   .40  May 1836   El comisionado insultado (Joaquin Rivas en la villa de Nicaragua)
-#   .41  27 jun     Los ligueros vuelven a la bandera (facultades extraordinarias)
-#   .4   29 jun     El motin de la Villa
-#   .5   29-30 jun  Juan Rafael Munoz se proclama jefe politico
-#   .6   7 jul      El saqueo de Bagaces
-#   .61  8 jul      El segundo asalto
-#   .7   jul        El desembarco en El Bolson (requiere progreso >= 40)
-#   .71  24 jul     Sapoa (requiere la expedicion en campana)
-#   .8   4 ago      La oferta de Morazan (evento de la UCA) -> .81 La respuesta
+# CAFM 5 dic: renumerados en la centena 100 (antes .40, .41, .4, .5, ca_cos_pn.10,
+# .6, .61, .7, .71, .8, .81, .10, .9, .11 y .99), en orden de fecha.
+#   .100  10 may     El comisionado ofendido (ancla: programa ca_cos_pn.1-.7)
+#   .101  27 jun     La Liga vuelve a la bandera (facultades extraordinarias)
+#   .102  29 jun     El motin de la Villa (70 % fracasa -> .103; 30 % triunfa -> .104)
+#   .103  29-30 jun  El vacio de poder (Juan Rafael Munoz)
+#   .104  30 jun     Guanacaste en armas (el motin triunfa: ligueros de Quijano)
+#   .105  7 jul      El saqueo de Bagaces
+#   .106  8 jul      El segundo asalto
+#   .107  15 jul     El desembarco en El Bolson (requiere progreso >= 40)
+#   .108  24 jul     Sapoa (requiere la expedicion en campana)
+#   .109  4 ago      La oferta de Morazan (evento de la UCA) -> .110 La respuesta
+#   .111  3 sep      Guanacaste, ciudad heroica (o premios y castigos, si la Villa se alzo)
+#   .112  10 sep     El informe de Jimenez
+#   .113  sep        La jugada maestra de Carrillo (si gobierna Carrillo)
+#   .114  sep        La decision del jefe de Estado (si Carrillo renuncio en .3.b)
+#   .115  -          Los ligueros piden la paz (barra 100 con la guerra abierta)
+#   .119  -          El colapso del norte (fracaso del diario)
 #
 # Progreso historico aproximado: 5+25+15+15+10+10+10 = 90, mas el avance
 # semanal (+1 con la expedicion en campana, +3 con Quijano expulsado).
 # El diario se completa hacia mediados de agosto de 1836.
 # =========================================================================
 
-# Evento 40: El comisionado insultado (mayo de 1836)
-ca_costa_rica_events.40 = {
+# Evento 100: El comisionado insultado (mayo de 1836)
+ca_costa_rica_events.100 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.40.t
-    desc = ca_costa_rica_events.40.d
-    flavor = ca_costa_rica_events.40.f
+    title = ca_costa_rica_events.100.t
+    desc = ca_costa_rica_events.100.d
+    flavor = ca_costa_rica_events.100.f
     event_image = { video = "africa_diplomats_negotiating" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -194,7 +232,7 @@ ca_costa_rica_events.40 = {
     immediate = {
         set_variable = ca_cos_pn_comisionado_fired
         # CAFM P15: calendario exacto desde el 10 de mayo de 1836
-        trigger_event = { id = ca_cos_pn.1 days = 46 }   # 25 jun: correo de la invasion
+        trigger_event = { id = ca_cos_pn.1 days = 48 }   # 27 jun: facultades extraordinarias
         trigger_event = { id = ca_cos_pn.2 days = 50 }   # 29 jun: motin de la Villa
         trigger_event = { id = ca_cos_pn.3 days = 58 }   # 7 jul: saqueo de Bagaces
         trigger_event = { id = ca_cos_pn.4 days = 59 }   # 8 jul: segundo asalto
@@ -205,7 +243,7 @@ ca_costa_rica_events.40 = {
 
     # Historica: protesta diplomatica ante Zepeda
     option = {
-        name = ca_costa_rica_events.40.a
+        name = ca_costa_rica_events.100.a
         default_option = yes
         add_modifier = { name = ca_cos_prestige_loss_small months = 12 }
         c:NIC ?= { change_relations = { country = ROOT value = -10 } }
@@ -215,8 +253,8 @@ ca_costa_rica_events.40 = {
 
     # Reforzar la frontera: el motin sera menos destructivo
     option = {
-        name = ca_costa_rica_events.40.b
-        add_treasury = -2000
+        name = ca_costa_rica_events.100.b
+        add_treasury = { value = ca_money_k multiply = -2 }
         set_variable = ca_cos_frontera_reforzada
         c:NIC ?= { change_relations = { country = ROOT value = -20 } }
         change_variable = { name = ca_pacificacion_progress add = 10 }
@@ -225,7 +263,7 @@ ca_costa_rica_events.40 = {
 
     # Pedir a la Federacion que llame al orden a Nicaragua
     option = {
-        name = ca_costa_rica_events.40.c
+        name = ca_costa_rica_events.100.c
         trigger = { exists = c:UCA }
         c:UCA ?= { change_relations = { country = ROOT value = 10 } }
         change_variable = { name = ca_pacificacion_progress add = 5 }
@@ -233,14 +271,22 @@ ca_costa_rica_events.40 = {
     }
 }
 
-# Evento 41: Los ligueros vuelven a la bandera (27 de junio - 4 de julio de 1836)
-ca_costa_rica_events.41 = {
+# Evento 101: Los ligueros vuelven a la bandera (27 de junio - 4 de julio de 1836)
+ca_costa_rica_events.101 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.41.t
-    desc = ca_costa_rica_events.41.d
-    flavor = ca_costa_rica_events.41.f
+    title = ca_costa_rica_events.101.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.101.d
+                trigger = { ca_cos_carrillo_gobierna = yes }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.101.d_jefe }
+        }
+    }
+    flavor = ca_costa_rica_events.101.f
     event_image = { video = "unspecific_military_parade" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -254,20 +300,17 @@ ca_costa_rica_events.41 = {
 
     immediate = {
         set_variable = ca_cos_pn_ligueros_fired
+        ruler ?= { save_scope_as = cos_jefe }
     }
 
     # Historica: facultades extraordinarias, 800 hombres con Villasenor,
     # donativo de Ulloa (1,500 pesos) e indulto del 4 de julio
     option = {
-        name = ca_costa_rica_events.41.a
+        name = ca_costa_rica_events.101.a
         default_option = yes
-        add_treasury = -3500
-        set_variable = ca_cos_expedicion_en_campo
+        add_treasury = { value = ca_money_k multiply = -3.5 }
+        ca_cos_pn_send_expedition = yes # CAFM 5 dic: columna de Villasenor con soldados
         set_variable = ca_cos_ligueros_indultados
-        if = {
-            limit = { NOT = { has_global_variable = cafm_hc_villasenor } }
-            cafm_spawn_or_transfer = { KEY = villasenor TEMPLATE = cafm_vicente_villasenor RULER = no }
-        }
         add_loyalists = { value = 0.05 culture = cu:costa_rican }
         ca_cos_change_soberania_effect = { VALUE = 5 }
         change_variable = { name = ca_pacificacion_progress add = 25 }
@@ -276,9 +319,9 @@ ca_costa_rica_events.41 = {
 
     # La expedicion sale, pero sin perdon para la Liga
     option = {
-        name = ca_costa_rica_events.41.b
-        add_treasury = -5000
-        set_variable = ca_cos_expedicion_en_campo
+        name = ca_costa_rica_events.101.b
+        add_treasury = { value = ca_money_k multiply = -5 }
+        ca_cos_pn_send_expedition = yes # CAFM 5 dic
         add_radicals = { value = 0.03 culture = cu:costa_rican }
         change_variable = { name = ca_pacificacion_progress add = 15 }
         ai_chance = { base = 25 }
@@ -286,19 +329,19 @@ ca_costa_rica_events.41 = {
 
     # Esperar noticias mas claras: no sale ninguna expedicion
     option = {
-        name = ca_costa_rica_events.41.c
+        name = ca_costa_rica_events.101.c
         ai_chance = { base = 5 }
     }
 }
 
-# Evento 4: El motin de la Villa (29 de junio de 1836)
-ca_costa_rica_events.4 = {
+# Evento 102: El motin de la Villa (29 de junio de 1836)
+ca_costa_rica_events.102 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.4.t
-    desc = ca_costa_rica_events.4.d
-    flavor = ca_costa_rica_events.4.f
+    title = ca_costa_rica_events.102.t
+    desc = ca_costa_rica_events.102.d
+    flavor = ca_costa_rica_events.102.f
     event_image = { video = "southamerica_war_civilians" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_fire.dds"
@@ -320,15 +363,15 @@ ca_costa_rica_events.4 = {
     }
 
     option = {
-        name = ca_costa_rica_events.4.a
+        name = ca_costa_rica_events.102.a
         default_option = yes
         add_modifier = {
-            name = ca_funding_separatists_modifier
+            name = ca_cos_traicion_norte
             months = 6
         }
-        # Con la frontera reforzada (evento 40.b) el dano es menor
-        random_scope_state = {
-            limit = { state_region = s:STATE_COSTA_RICA }
+        # Con la frontera reforzada (evento 100.b) el dano es menor
+        # CAFM 5 dic: el dano cae en la Villa (estado del Partido de Guanacaste), no en el Valle Central
+        p:x478109.state ?= {
             if = {
                 limit = { root = { has_variable = ca_cos_frontera_reforzada } }
                 add_devastation = 5
@@ -340,11 +383,11 @@ ca_costa_rica_events.4 = {
         # La decision de Zepeda (ca_nicaragua_events.8) pesa en la invasion
         if = {
             limit = { has_global_variable = ca_nic_zepeda_apoyo_abierto }
-            change_variable = { name = ca_pacificacion_progress add = -15 }
+            ca_cos_pn_progress_add = { VALUE = -15 }
         }
         else_if = {
             limit = { has_global_variable = ca_nic_zepeda_expulsa }
-            change_variable = { name = ca_pacificacion_progress add = 10 }
+            ca_cos_pn_progress_add = { VALUE = 10 }
         }
         # CAFM P15: el motin puede triunfar (en la historia fracaso)
         random_list = {
@@ -356,7 +399,7 @@ ca_costa_rica_events.4 = {
                     if = { limit = { has_global_variable = ca_nic_zepeda_expulsa } add = 20 }
                     if = { limit = { has_variable = ca_pacificacion_progress var:ca_pacificacion_progress >= 40 } add = 15 }
                 }
-                trigger_event = { id = ca_costa_rica_events.5 days = 1 }
+                trigger_event = { id = ca_costa_rica_events.103 days = 1 }
             }
             # Triunfa: nacen los Ligueros de Quijano
             30 = {
@@ -364,20 +407,20 @@ ca_costa_rica_events.4 = {
                     if = { limit = { has_global_variable = ca_nic_zepeda_apoyo_abierto } add = 25 }
                     if = { limit = { has_variable = ca_cos_pn_los_500_de_zepeda } add = 15 }
                 }
-                trigger_event = { id = ca_cos_pn.10 days = 1 }
+                trigger_event = { id = ca_costa_rica_events.104 days = 1 }
             }
         }
     }
 }
 
-# Evento 5: El vacio de poder - Juan Rafael Munoz (29-30 de junio de 1836)
-ca_costa_rica_events.5 = {
+# Evento 103: El vacio de poder - Juan Rafael Munoz (29-30 de junio de 1836)
+ca_costa_rica_events.103 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.5.t
-    desc = ca_costa_rica_events.5.d
-    flavor = ca_costa_rica_events.5.f
+    title = ca_costa_rica_events.103.t
+    desc = ca_costa_rica_events.103.d
+    flavor = ca_costa_rica_events.103.f
     event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
@@ -385,21 +428,21 @@ ca_costa_rica_events.5 = {
     duration = 3
 
     trigger = {
-        always = no # Solo desde el evento 4
+        always = no # Solo desde el evento 102
     }
 
     # Historica: la expedicion restablece a las autoridades leales
     option = {
-        name = ca_costa_rica_events.5.a
+        name = ca_costa_rica_events.103.a
         default_option = yes
         if = {
             limit = { has_variable = ca_cos_expedicion_en_campo }
-            add_treasury = -1000
+            add_treasury = { value = ca_money_k multiply = -1 }
         }
         else = {
             # La expedicion no habia salido (41.c): sale ahora, mas cara
-            add_treasury = -5000
-            set_variable = ca_cos_expedicion_en_campo
+            add_treasury = { value = ca_money_k multiply = -5 }
+            ca_cos_pn_send_expedition = yes # CAFM 5 dic
         }
         change_variable = { name = ca_pacificacion_progress add = 15 }
         ai_chance = { base = 80 }
@@ -407,7 +450,7 @@ ca_costa_rica_events.5 = {
 
     # Tolerar a Munoz por ahora
     option = {
-        name = ca_costa_rica_events.5.b
+        name = ca_costa_rica_events.103.b
         set_variable = ca_cos_munoz_tolerado
         add_radicals = { value = 0.03 culture = cu:costa_rican }
         change_variable = { name = ca_pacificacion_progress add = 5 }
@@ -421,21 +464,63 @@ ca_costa_rica_events.5 = {
                 }
             }
             set_variable = ca_cos_pn_los_500_de_zepeda
-            change_variable = { name = ca_pacificacion_progress add = -20 }
+            ca_cos_pn_progress_add = { VALUE = -20 }
             c:NIC ?= { change_relations = { country = ROOT value = -20 } }
+            # CAFM 5 dic: si Zepeda solo prometio ayuda condicional, sus 500 hombres pueden cruzar (30 %)
+            if = {
+                limit = { has_global_variable = ca_nic_zepeda_condicional }
+                custom_tooltip = ca_cos_pn_los_500_riesgo_tt
+                trigger_event = { id = ca_cos_pn.8 days = 18 }
+            }
         }
         ai_chance = { base = 20 }
     }
 }
 
-# Evento 6: El saqueo de Bagaces (7 de julio de 1836)
-ca_costa_rica_events.6 = {
+# Evento 104: Guanacaste en armas - el motin de la Villa triunfa (30 de junio de 1836)
+ca_costa_rica_events.104 = {
+	type = country_event
+	placement = root
+
+	title = ca_costa_rica_events.104.t
+	desc = ca_costa_rica_events.104.d
+	flavor = ca_costa_rica_events.104.f
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	duration = 3
+
+	immediate = {
+		ca_cos_pn_ligueros_rise = yes
+	}
+
+	# Que hablen las armas
+	option = {
+		name = ca_costa_rica_events.104.a
+		default_option = yes
+		add_loyalists = { value = 0.03 culture = cu:costa_rican }
+		ai_chance = { base = 70 }
+	}
+
+	# Pedir a Morazan que medie cuanto antes
+	option = {
+		name = ca_costa_rica_events.104.b
+		trigger = { exists = c:UCA }
+		ca_cos_pn_progress_add = { VALUE = 5 }
+		ca_cos_change_soberania_effect = { VALUE = -5 }
+		ai_chance = { base = 30 }
+	}
+}
+
+# Evento 105: El saqueo de Bagaces (7 de julio de 1836)
+ca_costa_rica_events.105 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.6.t
-    desc = ca_costa_rica_events.6.d
-    flavor = ca_costa_rica_events.6.f
+    title = ca_costa_rica_events.105.t
+    desc = ca_costa_rica_events.105.d
+    flavor = ca_costa_rica_events.105.f
     event_image = { video = "unspecific_fire" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_fire.dds"
@@ -452,9 +537,9 @@ ca_costa_rica_events.6 = {
 
     # Historica: Rudesindo de la Guardia salva mas de 3,300 pesos
     option = {
-        name = ca_costa_rica_events.6.a
+        name = ca_costa_rica_events.105.a
         default_option = yes
-        add_treasury = 3300
+        add_treasury = { value = ca_money_k multiply = 3.3 }
         add_radicals = { value = 0.02 culture = cu:costa_rican }
         change_variable = { name = ca_pacificacion_progress add = 15 }
         ai_chance = { base = 70 }
@@ -462,22 +547,22 @@ ca_costa_rica_events.6 = {
 
     # Proteger primero a la poblacion
     option = {
-        name = ca_costa_rica_events.6.b
-        add_treasury = -1000
+        name = ca_costa_rica_events.105.b
+        add_treasury = { value = ca_money_k multiply = -1 }
         add_loyalists = { value = 0.05 culture = cu:costa_rican }
         change_variable = { name = ca_pacificacion_progress add = 20 }
         ai_chance = { base = 30 }
     }
 }
 
-# Evento 61: El segundo asalto (8 de julio de 1836)
-ca_costa_rica_events.61 = {
+# Evento 106: El segundo asalto (8 de julio de 1836)
+ca_costa_rica_events.106 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.61.t
-    desc = ca_costa_rica_events.61.d
-    flavor = ca_costa_rica_events.61.f
+    title = ca_costa_rica_events.106.t
+    desc = ca_costa_rica_events.106.d
+    flavor = ca_costa_rica_events.106.f
     event_image = { video = "europenorthamerica_before_the_battle" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -494,7 +579,7 @@ ca_costa_rica_events.61 = {
 
     # Historica: honrar a las milicias de Nicoya y Santa Cruz
     option = {
-        name = ca_costa_rica_events.61.a
+        name = ca_costa_rica_events.106.a
         default_option = yes
         add_loyalists = { value = 0.03 culture = cu:costa_rican }
         change_variable = { name = ca_pacificacion_progress add = 10 }
@@ -503,7 +588,7 @@ ca_costa_rica_events.61 = {
 
     # Arrestar a los sublevados del 29 de junio que impidieron la persecucion
     option = {
-        name = ca_costa_rica_events.61.b
+        name = ca_costa_rica_events.106.b
         set_variable = ca_cos_sublevados_arrestados
         remove_variable = ca_cos_munoz_tolerado
         add_radicals = { value = 0.03 culture = cu:costa_rican }
@@ -512,14 +597,14 @@ ca_costa_rica_events.61 = {
     }
 }
 
-# Evento 7: El desembarco en El Bolson (julio de 1836)
-ca_costa_rica_events.7 = {
+# Evento 107: El desembarco en El Bolson (julio de 1836)
+ca_costa_rica_events.107 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.7.t
-    desc = ca_costa_rica_events.7.d
-    flavor = ca_costa_rica_events.7.f
+    title = ca_costa_rica_events.107.t
+    desc = ca_costa_rica_events.107.d
+    flavor = ca_costa_rica_events.107.f
     event_image = { video = "europenorthamerica_before_the_battle" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -535,24 +620,26 @@ ca_costa_rica_events.7 = {
     }
 
     option = {
-        name = ca_costa_rica_events.7.a
+        name = ca_costa_rica_events.107.a
         default_option = yes
+        # CAFM 5 dic: golpe de mano (ataque y moral, decae en 6 meses); antes Era de los caudillos
         add_modifier = {
-            name = age_of_ca_caudillos_modifier
-            months = 12
+            name = ca_cos_ofensiva_final
+            months = 6
+            is_decaying = yes
         }
         change_variable = { name = ca_pacificacion_progress add = 10 }
     }
 }
 
-# Evento 71: Sapoa (24 de julio de 1836)
-ca_costa_rica_events.71 = {
+# Evento 108: Sapoa (24 de julio de 1836)
+ca_costa_rica_events.108 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.71.t
-    desc = ca_costa_rica_events.71.d
-    flavor = ca_costa_rica_events.71.f
+    title = ca_costa_rica_events.108.t
+    desc = ca_costa_rica_events.108.d
+    flavor = ca_costa_rica_events.108.f
     event_image = { video = "southamerica_war_civilians" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -571,7 +658,7 @@ ca_costa_rica_events.71 = {
 
     # Historica: fusilamiento de Joaquin Jimenez y de Banegas
     option = {
-        name = ca_costa_rica_events.71.a
+        name = ca_costa_rica_events.108.a
         default_option = yes
         add_radicals = { value = 0.02 culture = cu:costa_rican }
         ca_cos_change_soberania_effect = { VALUE = 5 }
@@ -581,7 +668,7 @@ ca_costa_rica_events.71 = {
 
     # Conmutar las penas
     option = {
-        name = ca_costa_rica_events.71.b
+        name = ca_costa_rica_events.108.b
         add_loyalists = { value = 0.03 culture = cu:costa_rican }
         change_variable = { name = ca_pacificacion_progress add = 5 }
         ai_chance = { base = 25 }
@@ -589,7 +676,7 @@ ca_costa_rica_events.71 = {
 
     # Perseguir a Quijano al otro lado de la frontera
     option = {
-        name = ca_costa_rica_events.71.c
+        name = ca_costa_rica_events.108.c
         c:NIC ?= { change_relations = { country = ROOT value = -30 } }
         add_modifier = { name = ca_frontier_tensions months = 12 }
         change_variable = { name = ca_pacificacion_progress add = 15 }
@@ -597,14 +684,14 @@ ca_costa_rica_events.71 = {
     }
 }
 
-# Evento 8: La oferta de Morazan (4 de agosto de 1836, evento de la UCA)
-ca_costa_rica_events.8 = {
+# Evento 109: La oferta de Morazan (4 de agosto de 1836, evento de la UCA)
+ca_costa_rica_events.109 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.8.t
-    desc = ca_costa_rica_events.8.d
-    flavor = ca_costa_rica_events.8.f
+    title = ca_costa_rica_events.109.t
+    desc = ca_costa_rica_events.109.d
+    flavor = ca_costa_rica_events.109.f
     event_image = { video = "africa_diplomats_negotiating" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -620,24 +707,32 @@ ca_costa_rica_events.8 = {
     }
 
     option = {
-        name = ca_costa_rica_events.8.a
+        name = ca_costa_rica_events.109.a
         default_option = yes
         add_modifier = { name = ca_cos_prestige_gain_small months = 60 }
         # La nota del ministro Alvarez llega a San Jose el 11 de agosto
         c:COS ?= {
-            trigger_event = { id = ca_costa_rica_events.81 days = 7 }
+            trigger_event = { id = ca_costa_rica_events.110 days = 7 }
         }
     }
 }
 
-# Evento 81: La respuesta de San Jose (recibido por Costa Rica)
-ca_costa_rica_events.81 = {
+# Evento 110: La respuesta de San Jose (recibido por Costa Rica)
+ca_costa_rica_events.110 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.81.t
-    desc = ca_costa_rica_events.81.d
-    flavor = ca_costa_rica_events.81.f
+    title = ca_costa_rica_events.110.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.110.d
+                trigger = { ca_cos_pn_norte_resuelto = yes }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.110.d_guerra }
+        }
+    }
+    flavor = ca_costa_rica_events.110.f
     event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -646,13 +741,26 @@ ca_costa_rica_events.81 = {
     duration = 3
 
     trigger = {
-        always = no # Solo desde el evento 8
+        always = no # Solo desde el evento 109
     }
 
+    # Quijano ya fue expulsado: la ayuda llega tarde
     option = {
-        name = ca_costa_rica_events.81.a
+        name = ca_costa_rica_events.110.a
+        trigger = { ca_cos_pn_norte_resuelto = yes }
         default_option = yes
         add_modifier = { name = ca_cos_prestige_gain months = 60 }
+        change_variable = { name = ca_pacificacion_progress add = 10 }
+    }
+
+    # CAFM 5 dic: en el norte todavia se combate; la mediacion se acepta
+    option = {
+        name = ca_costa_rica_events.110.b
+        trigger = { ca_cos_pn_norte_resuelto = no }
+        default_option = yes
+        add_modifier = { name = ca_cos_prestige_gain_small months = 24 }
+        c:UCA ?= { change_relations = { country = ROOT value = 10 } }
+        ca_cos_change_soberania_effect = { VALUE = -5 }
         change_variable = { name = ca_pacificacion_progress add = 10 }
     }
 }
@@ -660,17 +768,33 @@ ca_costa_rica_events.81 = {
 # =========================================================================
 # FASE 3: El desenlace (septiembre de 1836)
 # Orden historico: titulo de ciudad (3 sep) -> Informe Jimenez (10 sep)
-# -> la maniobra de Carrillo. Lo abre el on_complete del diario (.10).
+# -> la maniobra de Carrillo (.113) o del nuevo jefe (.114). Lo abre el on_complete del diario (.111).
 # =========================================================================
 
-# Evento 10: Guanacaste, ciudad heroica (3 de septiembre de 1836)
-ca_costa_rica_events.10 = {
+# Evento 111: Guanacaste, ciudad heroica (3 de septiembre de 1836)
+ca_costa_rica_events.111 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.10.t
-    desc = ca_costa_rica_events.10.d
-    flavor = ca_costa_rica_events.10.f
+    title = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.111.t_ligueros
+                trigger = { has_variable = ca_cos_pn_ligueros_alzados }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.111.t }
+        }
+    }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.111.d_ligueros
+                trigger = { has_variable = ca_cos_pn_ligueros_alzados }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.111.d }
+        }
+    }
+    flavor = ca_costa_rica_events.111.f
     event_image = { video = "unspecific_military_parade" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -688,24 +812,46 @@ ca_costa_rica_events.10 = {
         }
     }
 
+    # La Villa rechazo a Quijano (lo historico)
     option = {
-        name = ca_costa_rica_events.10.a
+        name = ca_costa_rica_events.111.a
+        trigger = { NOT = { has_variable = ca_cos_pn_ligueros_alzados } }
         default_option = yes
         scope:guanacaste_state ?= {
             add_modifier = { name = ca_cos_ciudad_heroica months = 60 }
         }
-        trigger_event = { id = ca_costa_rica_events.9 days = 7 }
+        trigger_event = { id = ca_costa_rica_events.112 days = 7 }
+    }
+
+    # CAFM 5 dic: la Villa se alzo (motin triunfante): premio a Nicoya y Santa Cruz, vigilancia en la Villa
+    option = {
+        name = ca_costa_rica_events.111.b
+        trigger = { has_variable = ca_cos_pn_ligueros_alzados }
+        default_option = yes
+        add_loyalists = { value = 0.03 culture = cu:costa_rican }
+        scope:guanacaste_state ?= {
+            add_modifier = { name = ca_cos_partido_guanacaste months = 24 }
+        }
+        trigger_event = { id = ca_costa_rica_events.112 days = 7 }
     }
 }
 
-# Evento 9: El Informe Jimenez (10 de septiembre de 1836)
-ca_costa_rica_events.9 = {
+# Evento 112: El Informe Jimenez (10 de septiembre de 1836)
+ca_costa_rica_events.112 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.9.t
-    desc = ca_costa_rica_events.9.d
-    flavor = ca_costa_rica_events.9.f
+    title = ca_costa_rica_events.112.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.112.d
+                trigger = { ca_cos_carrillo_gobierna = yes }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.112.d_jefe }
+        }
+    }
+    flavor = ca_costa_rica_events.112.f
     event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -714,29 +860,40 @@ ca_costa_rica_events.9 = {
     duration = 3
 
     trigger = {
-        always = no # Solo desde el evento 10
+        always = no # Solo desde el evento 111
     }
 
     immediate = {
         set_variable = ca_informe_jimenez_leaked
+        ruler ?= { save_scope_as = cos_jefe }
     }
 
     option = {
-        name = ca_costa_rica_events.9.a
+        name = ca_costa_rica_events.112.a
+        trigger = { ca_cos_carrillo_gobierna = yes }
         default_option = yes
         add_modifier = { name = ca_cos_prestige_gain_small months = 60 }
-        trigger_event = { id = ca_costa_rica_events.11 days = 5 }
+        trigger_event = { id = ca_costa_rica_events.113 days = 5 }
+    }
+
+    # CAFM 5 dic: Carrillo renuncio (.3.b): decide el nuevo jefe (.114)
+    option = {
+        name = ca_costa_rica_events.112.b
+        trigger = { ca_cos_carrillo_gobierna = no }
+        default_option = yes
+        add_modifier = { name = ca_cos_prestige_gain_small months = 60 }
+        trigger_event = { id = ca_costa_rica_events.114 days = 5 }
     }
 }
 
-# Evento 11: La maniobra maestra de Carrillo
-ca_costa_rica_events.11 = {
+# Evento 113: La maniobra maestra de Carrillo
+ca_costa_rica_events.113 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.11.t
-    desc = ca_costa_rica_events.11.d
-    flavor = ca_costa_rica_events.11.f
+    title = ca_costa_rica_events.113.t
+    desc = ca_costa_rica_events.113.d
+    flavor = ca_costa_rica_events.113.f
     event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -744,13 +901,13 @@ ca_costa_rica_events.11 = {
     duration = 3
 
     trigger = {
-        always = no # Solo desde el evento 9
+        always = no # Solo desde el evento 112
     }
 
     # Historica: sin castigos y con ascensos, para que Nicaragua desconfie
     # de los oficiales guanacastecos y deje de apoyar a los conspiradores
     option = {
-        name = ca_costa_rica_events.11.a
+        name = ca_costa_rica_events.113.a
         default_option = yes
         if = {
             limit = { exists = c:PC2 }
@@ -764,7 +921,7 @@ ca_costa_rica_events.11 = {
 
     # La purga: fusilar a los cabecillas del 29 de junio
     option = {
-        name = ca_costa_rica_events.11.b
+        name = ca_costa_rica_events.113.b
         if = {
             limit = { exists = c:PC2 }
             annex = c:PC2
@@ -781,26 +938,124 @@ ca_costa_rica_events.11 = {
 
     # Amnistia silenciosa
     option = {
-        name = ca_costa_rica_events.11.c
+        name = ca_costa_rica_events.113.c
         if = {
             limit = { exists = c:PC2 }
             annex = c:PC2
         }
-        add_modifier = { name = ca_funding_separatists_modifier months = 60 }
+        add_modifier = { name = ca_cos_amnistia_silenciosa months = 60 }
         ai_chance = { base = 10 }
+    }
+}
+
+# Evento 114: La decision del jefe de Estado (sep 1836). CAFM 5 dic.
+# Version del .113 cuando Carrillo ya no gobierna (renuncio en .3.b).
+ca_costa_rica_events.114 = {
+    type = country_event
+    placement = root
+
+    title = ca_costa_rica_events.114.t
+    desc = ca_costa_rica_events.114.d
+    flavor = ca_costa_rica_events.114.f
+    event_image = { video = "unspecific_politicians_arguing" }
+
+    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+    duration = 3
+
+    # Sin trigger: solo lo lanza el evento 112 (opcion b)
+    immediate = {
+        ruler ?= { save_scope_as = cos_jefe }
+    }
+
+    # Hacer lo que habria hecho Carrillo: ascensos para que Leon desconfie
+    option = {
+        name = ca_costa_rica_events.114.a
+        default_option = yes
+        if = {
+            limit = { exists = c:PC2 }
+            annex = c:PC2
+        }
+        set_variable = ca_cos_nicaragua_desconfia
+        add_loyalists = { value = 0.05 culture = cu:costa_rican }
+        ai_chance = { base = 50 }
+    }
+
+    # Que juzguen los tribunales: legalidad, pero los cuarteles lo resienten
+    option = {
+        name = ca_costa_rica_events.114.b
+        if = {
+            limit = { exists = c:PC2 }
+            annex = c:PC2
+        }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+        add_radicals = { value = 0.05 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 30 }
+    }
+
+    # Archivar el informe
+    option = {
+        name = ca_costa_rica_events.114.c
+        if = {
+            limit = { exists = c:PC2 }
+            annex = c:PC2
+        }
+        add_modifier = { name = ca_cos_amnistia_silenciosa months = 36 }
+        ai_chance = { base = 20 }
+    }
+}
+
+# Evento 115: Los ligueros piden la paz. CAFM 5 dic.
+# Lo lanza el pulso del diario cuando la barra llega a 100 con la guerra abierta.
+# Anexar al Partido termina la guerra; el diario se cierra con exito (ligueros vencidos).
+ca_costa_rica_events.115 = {
+    type = country_event
+    placement = root
+
+    title = ca_costa_rica_events.115.t
+    desc = ca_costa_rica_events.115.d
+    flavor = ca_costa_rica_events.115.f
+    event_image = { video = "unspecific_politicians_arguing" }
+
+    icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+    duration = 3
+
+    # Aceptar la rendicion: vidas a cambio de las armas
+    option = {
+        name = ca_costa_rica_events.115.a
+        default_option = yes
+        if = {
+            limit = { exists = c:PC2 }
+            annex = c:PC2
+        }
+        add_loyalists = { value = 0.03 culture = cu:costa_rican }
+        ai_chance = { base = 80 }
+    }
+
+    # Rendicion sin condiciones: que respondan ante la ley
+    option = {
+        name = ca_costa_rica_events.115.b
+        if = {
+            limit = { exists = c:PC2 }
+            annex = c:PC2
+        }
+        add_modifier = { name = ca_cos_purga_del_norte months = 12 }
+        add_radicals = { value = 0.05 culture = cu:costa_rican }
+        ai_chance = { base = 20 }
     }
 }
 
 # =========================================================================
 # EVENTO DE FRACASO: El Colapso del Norte
 # =========================================================================
-ca_costa_rica_events.99 = {
+ca_costa_rica_events.119 = {
     type = country_event
     placement = root
     
-    title = ca_costa_rica_events.99.t
-    desc = ca_costa_rica_events.99.d
-    flavor = ca_costa_rica_events.99.f
+    title = ca_costa_rica_events.119.t
+    desc = ca_costa_rica_events.119.d
+    flavor = ca_costa_rica_events.119.f
     event_image = { video = "unspecific_devastation" } # CAFM P14
     
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -810,7 +1065,7 @@ ca_costa_rica_events.99 = {
     }
     
     option = {
-        name = ca_costa_rica_events.99.a
+        name = ca_costa_rica_events.119.a
         # "¡Hemos perdido el Norte!"
         
         # CAFM P15: Guanacaste pasa a Nicaragua (Zepeda la reclamaba desde 1824)
@@ -847,13 +1102,13 @@ ca_costa_rica_events.99 = {
 # =========================================================================
 
 # Evento 12: Subditos de la Corona en el Caribe (febrero de 1836)
-ca_costa_rica_events.12 = {
+ca_costa_rica_events.200 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.12.t
-    desc = ca_costa_rica_events.12.d
-    flavor = ca_costa_rica_events.12.f
+    title = ca_costa_rica_events.200.t
+    desc = ca_costa_rica_events.200.d
+    flavor = ca_costa_rica_events.200.f
     event_image = { video = "unspecific_steam_ship" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -866,13 +1121,11 @@ ca_costa_rica_events.12 = {
     }
 
     immediate = {
-        set_variable = ca_subditos_corona_fired
-        # Evita que la crisis paralela de la UCA (ca_central_america.6) salte tambien
-        set_global_variable = bocas_del_toro_crisis_fired
+        set_variable = ca_subditos_corona_fired # tambien impide que la crisis de la UCA (.6, .9, .12) salte para Costa Rica
     }
 
     option = {
-        name = ca_costa_rica_events.12.a
+        name = ca_costa_rica_events.200.a
         default_option = yes
         add_modifier = {
             name = ca_frontier_tensions
@@ -882,13 +1135,13 @@ ca_costa_rica_events.12 = {
 }
 
 # Evento 13: El polemico titulo de 1803 (marzo de 1836)
-ca_costa_rica_events.13 = {
+ca_costa_rica_events.201 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.13.t
-    desc = ca_costa_rica_events.13.d
-    flavor = ca_costa_rica_events.13.f
+    title = ca_costa_rica_events.201.t
+    desc = ca_costa_rica_events.201.d
+    flavor = ca_costa_rica_events.201.f
     event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -905,7 +1158,7 @@ ca_costa_rica_events.13 = {
 
     # Historica: el uti possidetis de 1825 nos da la razon; que actue la Federacion
     option = {
-        name = ca_costa_rica_events.13.a
+        name = ca_costa_rica_events.201.a
         default_option = yes
         set_variable = ca_cos_bocas_informado
         if = {
@@ -917,7 +1170,7 @@ ca_costa_rica_events.13 = {
 
     # Renunciar a una costa que no podemos defender
     option = {
-        name = ca_costa_rica_events.13.b
+        name = ca_costa_rica_events.201.b
         set_variable = ca_cos_bocas_renuncia
         if = {
             limit = { exists = c:CLM }
@@ -928,13 +1181,13 @@ ca_costa_rica_events.13 = {
 }
 
 # Evento 14: La expedicion de Juan Galindo (30 de mayo de 1836, evento de la UCA)
-ca_costa_rica_events.14 = {
+ca_costa_rica_events.202 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.14.t
-    desc = ca_costa_rica_events.14.d
-    flavor = ca_costa_rica_events.14.f
+    title = ca_costa_rica_events.202.t
+    desc = ca_costa_rica_events.202.d
+    flavor = ca_costa_rica_events.202.f
     event_image = { video = "middleeast_jungle_expedition" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -947,18 +1200,18 @@ ca_costa_rica_events.14 = {
 
     # Historica: decreto federal y expedicion de Galindo
     option = {
-        name = ca_costa_rica_events.14.a
+        name = ca_costa_rica_events.202.a
         default_option = yes
-        add_treasury = -3000
+        add_treasury = { value = ca_money_k multiply = -3 }
         add_modifier = { name = ca_cos_prestige_gain months = 60 }
         # Galindo llega a Bocas en unas semanas
-        c:COS ?= { trigger_event = { id = ca_costa_rica_events.15 days = 30 } }
+        c:COS ?= { trigger_event = { id = ca_costa_rica_events.203 days = 30 } }
         ai_chance = { base = 80 }
     }
 
     # No hay fondos para aventuras en la selva
     option = {
-        name = ca_costa_rica_events.14.b
+        name = ca_costa_rica_events.202.b
         add_modifier = { name = ca_cos_prestige_loss_small months = 60 }
         c:COS ?= {
             change_relations = { country = c:UCA value = -30 }
@@ -970,13 +1223,13 @@ ca_costa_rica_events.14 = {
 }
 
 # Evento 15: El Distrito de Morazan (julio de 1836)
-ca_costa_rica_events.15 = {
+ca_costa_rica_events.203 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.15.t
-    desc = ca_costa_rica_events.15.d
-    flavor = ca_costa_rica_events.15.f
+    title = ca_costa_rica_events.203.t
+    desc = ca_costa_rica_events.203.d
+    flavor = ca_costa_rica_events.203.f
     event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -992,7 +1245,7 @@ ca_costa_rica_events.15 = {
     }
 
     option = {
-        name = ca_costa_rica_events.15.a
+        name = ca_costa_rica_events.203.a
         default_option = yes
         # El distrito se organiza como parte de Costa Rica
         if = {
@@ -1019,13 +1272,13 @@ ca_costa_rica_events.15 = {
 }
 
 # Evento 16: Las velas granadinas (diciembre de 1836)
-ca_costa_rica_events.16 = {
+ca_costa_rica_events.204 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.16.t
-    desc = ca_costa_rica_events.16.d
-    flavor = ca_costa_rica_events.16.f
+    title = ca_costa_rica_events.204.t
+    desc = ca_costa_rica_events.204.d
+    flavor = ca_costa_rica_events.204.f
     event_image = { video = "unspecific_steam_ship" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -1039,7 +1292,7 @@ ca_costa_rica_events.16 = {
 
     # Historica: el distrito no tiene con que defenderse
     option = {
-        name = ca_costa_rica_events.16.a
+        name = ca_costa_rica_events.204.a
         default_option = yes
         add_radicals = { value = 0.03 culture = cu:costa_rican }
         ai_chance = { base = 80 }
@@ -1047,32 +1300,32 @@ ca_costa_rica_events.16 = {
 
     # Enviar refuerzos a Filemon Galindo
     option = {
-        name = ca_costa_rica_events.16.b
-        add_treasury = -5000
+        name = ca_costa_rica_events.204.b
+        add_treasury = { value = ca_money_k multiply = -5 }
         set_variable = ca_cos_bocas_reforzada
         ai_chance = { base = 20 }
     }
 }
 
 # Evento 161: El desembarco de Paredes (18 de diciembre de 1836)
-ca_costa_rica_events.161 = {
+ca_costa_rica_events.205 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.161.t
+    title = ca_costa_rica_events.205.t
     desc = {
         first_valid = {
             triggered_desc = {
-                desc = ca_costa_rica_events.161.d_defendida
+                desc = ca_costa_rica_events.205.d_defendida
                 trigger = { has_variable = ca_cos_bocas_reforzada }
             }
             triggered_desc = {
-                desc = ca_costa_rica_events.161.d
+                desc = ca_costa_rica_events.205.d
                 trigger = { always = yes }
             }
         }
     }
-    flavor = ca_costa_rica_events.161.f
+    flavor = ca_costa_rica_events.205.f
     event_image = { video = "europenorthamerica_before_the_battle" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -1086,7 +1339,7 @@ ca_costa_rica_events.161 = {
     # Historica: Filemon Galindo se va en la goleta Constanza, sin combate.
     # Costa Rica pierde el distrito pero MANTIENE el reclamo (hasta 1941).
     option = {
-        name = ca_costa_rica_events.161.a
+        name = ca_costa_rica_events.205.a
         default_option = yes
         trigger = { NOT = { has_variable = ca_cos_bocas_reforzada } }
         set_variable = ca_bocas_del_toro_lost
@@ -1117,7 +1370,7 @@ ca_costa_rica_events.161 = {
 
     # Alternativa: Paredes encuentra el distrito defendido y se retira
     option = {
-        name = ca_costa_rica_events.161.b
+        name = ca_costa_rica_events.205.b
         trigger = { has_variable = ca_cos_bocas_reforzada }
         set_variable = ca_cos_bocas_defendida
         add_modifier = { name = ca_cos_prestige_gain months = 60 }
@@ -1131,13 +1384,13 @@ ca_costa_rica_events.161 = {
 }
 
 # Evento 162: La carta de Paredes (21 de enero de 1837)
-ca_costa_rica_events.162 = {
+ca_costa_rica_events.206 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.162.t
-    desc = ca_costa_rica_events.162.d
-    flavor = ca_costa_rica_events.162.f
+    title = ca_costa_rica_events.206.t
+    desc = ca_costa_rica_events.206.d
+    flavor = ca_costa_rica_events.206.f
     event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -1155,7 +1408,7 @@ ca_costa_rica_events.162 = {
 
     # Historica: llevar la protesta a la Federacion
     option = {
-        name = ca_costa_rica_events.162.a
+        name = ca_costa_rica_events.206.a
         default_option = yes
         set_variable = ca_cos_bocas_protesta_federal
         ai_chance = { base = 70 }
@@ -1163,7 +1416,7 @@ ca_costa_rica_events.162 = {
 
     # Responder por nuestra cuenta, sin esperar a San Salvador
     option = {
-        name = ca_costa_rica_events.162.b
+        name = ca_costa_rica_events.206.b
         set_variable = ca_cos_bocas_reclamo_propio
         if = {
             limit = { exists = c:CLM }
@@ -1175,7 +1428,7 @@ ca_costa_rica_events.162 = {
 
     # Aceptar el statu quo del tratado de 1825
     option = {
-        name = ca_costa_rica_events.162.c
+        name = ca_costa_rica_events.206.c
         set_variable = ca_cos_bocas_renuncia
         s:STATE_PANAMA = { remove_claim = ROOT }
         if = {
@@ -1187,13 +1440,29 @@ ca_costa_rica_events.162 = {
 }
 
 # Evento 17: El clamor de Carrillo (19 de abril de 1837)
-ca_costa_rica_events.17 = {
+ca_costa_rica_events.207 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.17.t
-    desc = ca_costa_rica_events.17.d
-    flavor = ca_costa_rica_events.17.f
+    title = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.207.t_jefe
+                trigger = { NOT = { ca_cos_carrillo_gobierna = yes } }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.207.t }
+        }
+    }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.207.d_jefe
+                trigger = { NOT = { ca_cos_carrillo_gobierna = yes } }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.207.d }
+        }
+    }
+    flavor = ca_costa_rica_events.207.f
     event_image = { video = "unspecific_ruler_speaking_to_people" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
@@ -1206,10 +1475,11 @@ ca_costa_rica_events.17 = {
 
     immediate = {
         set_variable = ca_cos_bocas_clamor_fired
+        ruler ?= { save_scope_as = cos_jefe } # CAFM 6 dic (t1)
     }
 
     option = {
-        name = ca_costa_rica_events.17.a
+        name = ca_costa_rica_events.207.a
         default_option = yes
         add_modifier = {
             name = ca_authority_boost
@@ -1217,7 +1487,7 @@ ca_costa_rica_events.17 = {
         }
         if = {
             limit = { exists = c:UCA }
-            c:UCA = { trigger_event = { id = ca_costa_rica_events.18 days = 10 } }
+            c:UCA = { trigger_event = { id = ca_costa_rica_events.208 days = 10 } }
         }
         else = {
             # Ya no hay Federacion a la que reclamar
@@ -1227,13 +1497,13 @@ ca_costa_rica_events.17 = {
 }
 
 # Evento 18: El silencio de la Federacion (abril de 1837, evento de la UCA)
-ca_costa_rica_events.18 = {
+ca_costa_rica_events.208 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.18.t
-    desc = ca_costa_rica_events.18.d
-    flavor = ca_costa_rica_events.18.f
+    title = ca_costa_rica_events.208.t
+    desc = ca_costa_rica_events.208.d
+    flavor = ca_costa_rica_events.208.f
     event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1246,7 +1516,7 @@ ca_costa_rica_events.18 = {
 
     # Historica: demasiados problemas internos. Silencio.
     option = {
-        name = ca_costa_rica_events.18.a
+        name = ca_costa_rica_events.208.a
         default_option = yes
         # CAFM fix: frca_support es una barra, no una variable
         ca_frca_bar_add = { VALUE = -15 } # ruta centralista: mueve el diario que este abierto
@@ -1260,7 +1530,7 @@ ca_costa_rica_events.18 = {
 
     # Alternativa: a las armas por Centroamerica
     option = {
-        name = ca_costa_rica_events.18.b
+        name = ca_costa_rica_events.208.b
         ca_frca_bar_add = { VALUE = 30 } # ruta centralista: mueve el diario que este abierto
         c:COS ?= {
             change_relations = { country = c:UCA value = 80 }
@@ -1302,13 +1572,21 @@ ca_costa_rica_events.18 = {
 # =========================================================================
 
 # Evento 19: Los electores de 1837 (9 de abril de 1837)
-ca_costa_rica_events.19 = {
+ca_costa_rica_events.300 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.19.t
-    desc = ca_costa_rica_events.19.d
-    flavor = ca_costa_rica_events.19.f
+    title = ca_costa_rica_events.300.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.300.d_jefe
+                trigger = { NOT = { ca_cos_carrillo_gobierna = yes } }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.300.d }
+        }
+    }
+    flavor = ca_costa_rica_events.300.f
     event_image = { video = "southamerica_election" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_election.dds"
@@ -1322,13 +1600,15 @@ ca_costa_rica_events.19 = {
 
     immediate = {
         set_variable = ca_elecciones_1837_fired
+        ruler ?= { save_scope_as = cos_jefe } # CAFM 6 dic (t1)
     }
 
     # Historica: Aguilar, con Alajuela, Cartago y Heredia (22 electores)
     option = {
-        name = ca_costa_rica_events.19.a
+        name = ca_costa_rica_events.300.a
         default_option = yes
         set_variable = ca_gobierno_aguilar
+        custom_tooltip = ca_costa_rica_events.300.a_tt # asume el 17 de abril (.302)
         add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
         add_modifier = { name = ca_cos_reconciliacion_1837 months = 24 }
         ai_chance = { base = 80 }
@@ -1336,8 +1616,10 @@ ca_costa_rica_events.19 = {
 
     # Los electores se inclinan por Carrillo (17 electores en la historia)
     option = {
-        name = ca_costa_rica_events.19.b
+        name = ca_costa_rica_events.300.b
         set_variable = ca_gobierno_carrillo_2
+        # CAFM 6 dic (decision 4): Carrillo gobierna de verdad (aunque hubiera renunciado en .3.b)
+        cafm_spawn_or_transfer = { KEY = carrillo TEMPLATE = cos_braulio_carrillo_character_template RULER = yes }
         add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
         add_radicals = { value = 0.05 interest_group = ig:ig_intelligentsia }
         add_modifier = { name = ca_authority_boost months = 36 }
@@ -1350,24 +1632,26 @@ ca_costa_rica_events.19 = {
 
     # El tercer hombre: Toribio Arguello (2 electores en la historia)
     option = {
-        name = ca_costa_rica_events.19.c
+        name = ca_costa_rica_events.300.c
         set_variable = ca_gobierno_arguello
+        # CAFM 6 dic (decision 4): Arguello gobierna de verdad
+        cafm_spawn_or_transfer = { KEY = toribio_arguello TEMPLATE = cafm_toribio_arguello RULER = yes }
         if = {
             limit = { exists = c:UCA }
             change_relations = { country = c:UCA value = 30 }
         }
-        trigger_event = { id = ca_costa_rica_events.191 days = 200 }
+        trigger_event = { id = ca_costa_rica_events.301 days = 200 }
         ai_chance = { base = 5 }
     }
 }
 
 # Evento 191: Luto en San Jose - muere Toribio Arguello (1838)
-ca_costa_rica_events.191 = {
+ca_costa_rica_events.301 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.191.t
-    desc = ca_costa_rica_events.191.d
+    title = ca_costa_rica_events.301.t
+    desc = ca_costa_rica_events.301.d
     event_image = { video = "southamerica_christianity" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_skull.dds"
@@ -1375,27 +1659,29 @@ ca_costa_rica_events.191 = {
     duration = 3
 
     trigger = {
-        always = no # Solo desde la opcion C del evento 19
+        always = no # Solo desde la opcion c de .300
     }
 
     option = {
-        name = ca_costa_rica_events.191.a
+        name = ca_costa_rica_events.301.a
         default_option = yes
         remove_variable = ca_gobierno_arguello
-        # El vacio lo llena el bando constitucional: gobierna el vicejefe
-        set_variable = ca_gobierno_aguilar
+        # CAFM 6 dic (t3): la Asamblea llama a Juan Mora Fernandez (antes ponia ca_gobierno_aguilar,
+        # que habria sacado .302 con el texto de abril de 1837)
+        cafm_spawn_or_transfer = { KEY = juan_mora_fernandez TEMPLATE = cafm_juan_mora_fernandez RULER = yes }
+        cafm_cast_historical_death = { KEY = toribio_arguello }
         add_radicals = { value = 0.05 culture = cu:costa_rican }
     }
 }
 
 # Evento 192: Aguilar en Heredia - el programa de gobierno (17 de abril de 1837)
-ca_costa_rica_events.192 = {
+ca_costa_rica_events.302 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.192.t
-    desc = ca_costa_rica_events.192.d
-    flavor = ca_costa_rica_events.192.f
+    title = ca_costa_rica_events.302.t
+    desc = ca_costa_rica_events.302.d
+    flavor = ca_costa_rica_events.302.f
     event_image = { video = "southamerica_aristocrats" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -1416,7 +1702,7 @@ ca_costa_rica_events.192 = {
     # Historica: amnistia, fin del fuero militar y poderes repartidos
     # entre Heredia (legislativo) y San Jose (ejecutivo y judicial)
     option = {
-        name = ca_costa_rica_events.192.a
+        name = ca_costa_rica_events.302.a
         default_option = yes
         set_variable = ca_cos_fuero_abolido
         set_variable = ca_cos_amnistia_1837
@@ -1428,20 +1714,20 @@ ca_costa_rica_events.192 = {
 
     # Gobernar con prudencia, sin tocar el fuero
     option = {
-        name = ca_costa_rica_events.192.b
+        name = ca_costa_rica_events.302.b
         set_variable = ca_cos_reformas_moderadas
         ai_chance = { base = 30 }
     }
 }
 
 # Evento 193: La conspiracion de agosto (agosto de 1837)
-ca_costa_rica_events.193 = {
+ca_costa_rica_events.303 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.193.t
-    desc = ca_costa_rica_events.193.d
-    flavor = ca_costa_rica_events.193.f
+    title = ca_costa_rica_events.303.t
+    desc = ca_costa_rica_events.303.d
+    flavor = ca_costa_rica_events.303.f
     event_image = { video = "europenorthamerica_political_extremism" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
@@ -1459,14 +1745,14 @@ ca_costa_rica_events.193 = {
 
     # Historica: el plan se desarticula sin escandalo
     option = {
-        name = ca_costa_rica_events.193.a
+        name = ca_costa_rica_events.303.a
         default_option = yes
         ai_chance = { base = 60 }
     }
 
     # Castigo ejemplar a los carrillistas: el golpe de 1838 sera mas dificil
     option = {
-        name = ca_costa_rica_events.193.b
+        name = ca_costa_rica_events.303.b
         set_variable = ca_cos_conspiracion_castigada
         add_radicals = { value = 0.03 interest_group = ig:ig_armed_forces }
         ai_chance = { base = 30 }
@@ -1474,20 +1760,20 @@ ca_costa_rica_events.193 = {
 
     # Ignorarla: el golpe de 1838 sera mas facil
     option = {
-        name = ca_costa_rica_events.193.c
+        name = ca_costa_rica_events.303.c
         set_variable = ca_cos_conspiracion_ignorada
         ai_chance = { base = 10 }
     }
 }
 
 # Evento 194: El jefe enfermo - Juan Mora Fernandez interino (19 de diciembre de 1837)
-ca_costa_rica_events.194 = {
+ca_costa_rica_events.304 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.194.t
-    desc = ca_costa_rica_events.194.d
-    flavor = ca_costa_rica_events.194.f
+    title = ca_costa_rica_events.304.t
+    desc = ca_costa_rica_events.304.d
+    flavor = ca_costa_rica_events.304.f
     event_image = { video = "unspecific_sick_in_hospital" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -1503,7 +1789,7 @@ ca_costa_rica_events.194 = {
     }
 
     option = {
-        name = ca_costa_rica_events.194.a
+        name = ca_costa_rica_events.304.a
         default_option = yes
         # Sin fuero militar, los cuarteles aprovechan la ausencia del jefe
         if = {
@@ -1514,13 +1800,13 @@ ca_costa_rica_events.194 = {
 }
 
 # Evento 195: La renuncia rechazada (marzo de 1838)
-ca_costa_rica_events.195 = {
+ca_costa_rica_events.305 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.195.t
-    desc = ca_costa_rica_events.195.d
-    flavor = ca_costa_rica_events.195.f
+    title = ca_costa_rica_events.305.t
+    desc = ca_costa_rica_events.305.d
+    flavor = ca_costa_rica_events.305.f
     event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1537,7 +1823,7 @@ ca_costa_rica_events.195 = {
 
     # Historica: la Asamblea no acepta la renuncia
     option = {
-        name = ca_costa_rica_events.195.a
+        name = ca_costa_rica_events.305.a
         default_option = yes
         set_variable = ca_cos_renuncia_rechazada
         ai_chance = { base = 80 }
@@ -1545,20 +1831,29 @@ ca_costa_rica_events.195 = {
 
     # Aceptarla: gobierna el vicejefe Juan Mora Fernandez
     option = {
-        name = ca_costa_rica_events.195.b
+        name = ca_costa_rica_events.305.b
+        set_variable = ca_cos_renuncia_aceptada # CAFM 6 dic (t4): la leen .306 y .307
         cafm_spawn_or_transfer = { KEY = juan_mora_fernandez TEMPLATE = cafm_juan_mora_fernandez RULER = yes }
         ai_chance = { base = 20 }
     }
 }
 
 # Evento 20: El pronunciamiento de San Jose (27 de mayo de 1838)
-ca_costa_rica_events.20 = {
+ca_costa_rica_events.306 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.20.t
-    desc = ca_costa_rica_events.20.d
-    flavor = ca_costa_rica_events.20.f
+    title = ca_costa_rica_events.306.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.306.d_mora
+                trigger = { has_variable = ca_cos_renuncia_aceptada }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.306.d }
+        }
+    }
+    flavor = ca_costa_rica_events.306.f
     event_image = { video = "unspecific_military_parade" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
@@ -1579,7 +1874,11 @@ ca_costa_rica_events.20 = {
         # Carrillo vuelve como jefe de Estado (se retira su instancia anterior)
         if = {
             limit = { ruler ?= { NOT = { has_variable = is_carrillo } } }
-            ruler = { exile_character = yes }
+            # CAFM 6 dic (t4): si gobierna Mora (.305.b), su suerte la deciden las opciones
+            if = {
+                limit = { NOT = { has_variable = ca_cos_renuncia_aceptada } }
+                ruler = { exile_character = yes }
+            }
             global_var:cafm_hc_carrillo ?= { exile_character = yes }
             cafm_spawn_or_transfer = { KEY = carrillo TEMPLATE = cos_braulio_carrillo_character_template RULER = yes }
         }
@@ -1587,9 +1886,24 @@ ca_costa_rica_events.20 = {
 
     # Historica: Juan Mora Fernandez tambien va al destierro
     option = {
-        name = ca_costa_rica_events.20.a
+        name = ca_costa_rica_events.306.a
         default_option = yes
-        global_var:cafm_hc_juan_mora_fernandez ?= { exile_character = yes }
+        global_var:cafm_hc_juan_mora_fernandez ?= {
+            if = {
+                limit = { is_in_exile_pool = no }
+                exile_character = yes
+            }
+        }
+        # CAFM 6 dic (t4): si Aguilar ya no gobernaba (.305.b), tambien sale al destierro
+        if = {
+            limit = { has_variable = ca_cos_renuncia_aceptada }
+            global_var:cafm_hc_aguilar_chacon ?= {
+                if = {
+                    limit = { is_in_exile_pool = no }
+                    exile_character = yes
+                }
+            }
+        }
         add_modifier = { name = ca_authority_boost months = 24 }
         add_radicals = { value = 0.10 culture = cu:costa_rican }
         ai_chance = { base = 90 }
@@ -1597,21 +1911,77 @@ ca_costa_rica_events.20 = {
 
     # Conservar a Mora para dar legitimidad al nuevo gobierno
     option = {
-        name = ca_costa_rica_events.20.b
+        name = ca_costa_rica_events.306.b
         set_variable = ca_cos_mora_con_carrillo
         add_radicals = { value = 0.05 culture = cu:costa_rican }
         ai_chance = { base = 10 }
     }
 }
 
+# .330 El golpe frustrado (27 de mayo de 1838, capitulo C)
+ca_costa_rica_events.307 = {
+	type = country_event
+	placement = root
+
+	title = ca_costa_rica_events.307.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_costa_rica_events.307.d_mora
+				trigger = { has_variable = ca_cos_renuncia_aceptada }
+			}
+			triggered_desc = { desc = ca_costa_rica_events.307.d }
+		}
+	}
+	flavor = ca_costa_rica_events.307.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		always = no # Solo desde el capitulo C
+	}
+
+	immediate = {
+		set_variable = ca_cos_golpe_frustrado
+	}
+
+	# La ley prevalece: Carrillo al destierro
+	option = {
+		name = ca_costa_rica_events.307.a
+		default_option = yes
+		set_variable = ca_cos_carrillo_desterrado
+		global_var:cafm_hc_carrillo ?= { exile_character = yes }
+		add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+		if = {
+			limit = { exists = c:UCA }
+			change_relations = { country = c:UCA value = 20 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	# Perdonar a los conspiradores para calmar a los cuarteles
+	option = {
+		name = ca_costa_rica_events.307.b
+		add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+		add_radicals = { value = 0.05 interest_group = ig:ig_intelligentsia }
+		ai_chance = { base = 30 }
+	}
+}
+
 # Evento 196: La Asamblea Constituyente - fuera de la Federacion (14 de noviembre de 1838)
-ca_costa_rica_events.196 = {
+ca_costa_rica_events.308 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.196.t
-    desc = ca_costa_rica_events.196.d
-    flavor = ca_costa_rica_events.196.f
+    title = ca_costa_rica_events.308.t
+    desc = ca_costa_rica_events.308.d
+    flavor = ca_costa_rica_events.308.f
     event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1629,7 +1999,7 @@ ca_costa_rica_events.196 = {
 
     # Historica: Costa Rica deja la Federacion
     option = {
-        name = ca_costa_rica_events.196.a
+        name = ca_costa_rica_events.308.a
         default_option = yes
         set_variable = ca_cos_separada_1838
         # CAFM fix dic 2026: antes se independizaba aqui mismo y despues mandaba
@@ -1663,13 +2033,14 @@ ca_costa_rica_events.196 = {
 
     # Seguir como estado federal autonomo
     option = {
-        name = ca_costa_rica_events.196.b
+        name = ca_costa_rica_events.308.b
         set_variable = ca_cos_estado_federal_autonomo
         c:UCA ?= { change_relations = { country = ROOT value = 20 } }
         ca_cos_change_soberania_effect = { VALUE = -5 }
         ai_chance = { base = 10 }
     }
 }
+
 # =========================================================================
 # FASE 5: El Estado de Carrillo y la sombra del Aguila (1839 - 1841)
 # Fuentes: Archivo Nacional (decreto de Bases y Garantias, 8 mar 1841);
@@ -1688,13 +2059,13 @@ ca_costa_rica_events.196 = {
 # =========================================================================
 
 # Evento 197: La conspiracion de Joaquin Mora (enero de 1839)
-ca_costa_rica_events.197 = {
+ca_costa_rica_events.400 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.197.t
-    desc = ca_costa_rica_events.197.d
-    flavor = ca_costa_rica_events.197.f
+    title = ca_costa_rica_events.400.t
+    desc = ca_costa_rica_events.400.d
+    flavor = ca_costa_rica_events.400.f
     event_image = { video = "europenorthamerica_political_extremism" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_protest.dds"
@@ -1712,7 +2083,7 @@ ca_costa_rica_events.197 = {
 
     # Historica: pena de muerte conmutada por destierro
     option = {
-        name = ca_costa_rica_events.197.a
+        name = ca_costa_rica_events.400.a
         default_option = yes
         set_variable = ca_cos_mora_desterrado
         global_var:cafm_hc_joaquin_mora ?= { exile_character = yes }
@@ -1721,7 +2092,7 @@ ca_costa_rica_events.197 = {
 
     # Ejecucion
     option = {
-        name = ca_costa_rica_events.197.b
+        name = ca_costa_rica_events.400.b
         global_var:cafm_hc_joaquin_mora ?= { kill_character = yes }
         add_radicals = { value = 0.05 culture = cu:costa_rican }
         ca_cos_change_soberania_effect = { VALUE = 5 }
@@ -1730,7 +2101,7 @@ ca_costa_rica_events.197 = {
 
     # Perdon
     option = {
-        name = ca_costa_rica_events.197.c
+        name = ca_costa_rica_events.400.c
         add_loyalists = { value = 0.03 interest_group = ig:ig_intelligentsia }
         ca_cos_change_soberania_effect = { VALUE = -5 }
         ai_chance = { base = 10 }
@@ -1738,13 +2109,13 @@ ca_costa_rica_events.197 = {
 }
 
 # Evento 198: El asilo de Puntarenas (abril de 1840) - POR VERIFICAR en fuentes
-ca_costa_rica_events.198 = {
+ca_costa_rica_events.401 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.198.t
-    desc = ca_costa_rica_events.198.d
-    flavor = ca_costa_rica_events.198.f
+    title = ca_costa_rica_events.401.t
+    desc = ca_costa_rica_events.401.d
+    flavor = ca_costa_rica_events.401.f
     event_image = { video = "unspecific_steam_ship" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -1765,7 +2136,7 @@ ca_costa_rica_events.198 = {
 
     # Asilo con condiciones: que siga su camino hacia el sur
     option = {
-        name = ca_costa_rica_events.198.a
+        name = ca_costa_rica_events.401.a
         default_option = yes
         set_variable = ca_cos_asilo_morazan
         ai_chance = { base = 60 }
@@ -1773,7 +2144,7 @@ ca_costa_rica_events.198 = {
 
     # Negarle el desembarco
     option = {
-        name = ca_costa_rica_events.198.b
+        name = ca_costa_rica_events.401.b
         change_variable = { name = ca_morazan_invasion_prep add = -1 }
         c:ELS ?= { change_relations = { country = ROOT value = -10 } }
         ai_chance = { base = 40 }
@@ -1781,13 +2152,13 @@ ca_costa_rica_events.198 = {
 }
 
 # Evento 21: La Ley de Bases y Garantias (8 de marzo de 1841)
-ca_costa_rica_events.21 = {
+ca_costa_rica_events.402 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.21.t
-    desc = ca_costa_rica_events.21.d
-    flavor = ca_costa_rica_events.21.f
+    title = ca_costa_rica_events.402.t
+    desc = ca_costa_rica_events.402.d
+    flavor = ca_costa_rica_events.402.f
     event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -1806,7 +2177,7 @@ ca_costa_rica_events.21 = {
     # Historica: jefe inamovible, Camara Consultiva, cinco departamentos,
     # supresion de las municipalidades
     option = {
-        name = ca_costa_rica_events.21.a
+        name = ca_costa_rica_events.402.a
         default_option = yes
         set_variable = ca_cos_bases_garantias
         # La enmienda de la 1.2.4 ya no pone ca_carrilo_decret: la pone el evento
@@ -1835,20 +2206,20 @@ ca_costa_rica_events.21 = {
 
     # Gobernar sin decreto
     option = {
-        name = ca_costa_rica_events.21.b
+        name = ca_costa_rica_events.402.b
         add_loyalists = { value = 0.03 interest_group = ig:ig_intelligentsia }
         ai_chance = { base = 10 }
     }
 }
 
 # Evento 201: El Manifiesto de David (16 de julio de 1841)
-ca_costa_rica_events.201 = {
+ca_costa_rica_events.403 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.201.t
-    desc = ca_costa_rica_events.201.d
-    flavor = ca_costa_rica_events.201.f
+    title = ca_costa_rica_events.403.t
+    desc = ca_costa_rica_events.403.d
+    flavor = ca_costa_rica_events.403.f
     event_image = { video = "europenorthamerica_political_extremism" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -1870,7 +2241,7 @@ ca_costa_rica_events.201 = {
 
     # Quemar los panfletos (censura moderada)
     option = {
-        name = ca_costa_rica_events.201.a
+        name = ca_costa_rica_events.403.a
         default_option = yes
         add_modifier = { name = ca_cos_censura_panfletos months = 12 }
         add_radicals = { value = 0.05 interest_group = ig:ig_intelligentsia }
@@ -1879,7 +2250,7 @@ ca_costa_rica_events.201 = {
 
     # Dejarlos circular
     option = {
-        name = ca_costa_rica_events.201.b
+        name = ca_costa_rica_events.403.b
         change_variable = { name = ca_morazan_invasion_prep add = 1 }
         add_modifier = { name = ca_frontier_tensions months = 12 }
         ai_chance = { base = 30 }
@@ -1887,13 +2258,13 @@ ca_costa_rica_events.201 = {
 }
 
 # Evento 205: El tratado con el Estado del Istmo (22 de septiembre de 1841)
-ca_costa_rica_events.205 = {
+ca_costa_rica_events.404 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.205.t
-    desc = ca_costa_rica_events.205.d
-    flavor = ca_costa_rica_events.205.f
+    title = ca_costa_rica_events.404.t
+    desc = ca_costa_rica_events.404.d
+    flavor = ca_costa_rica_events.404.f
     event_image = { video = "africa_diplomats_negotiating" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1910,7 +2281,7 @@ ca_costa_rica_events.205 = {
 
     # Historica: reconocer al Istmo reservandose el derecho sobre Bocas
     option = {
-        name = ca_costa_rica_events.205.a
+        name = ca_costa_rica_events.404.a
         default_option = yes
         set_variable = ca_cos_tratado_istmo
         c:PNM ?= { change_relations = { country = ROOT value = 30 } }
@@ -1920,7 +2291,7 @@ ca_costa_rica_events.205 = {
 
     # Exigir Bocas del Toro a cambio del reconocimiento
     option = {
-        name = ca_costa_rica_events.205.b
+        name = ca_costa_rica_events.404.b
         c:PNM ?= { change_relations = { country = ROOT value = -20 } }
         s:STATE_PANAMA = { add_claim = ROOT }
         ai_chance = { base = 20 }
@@ -1928,19 +2299,19 @@ ca_costa_rica_events.205 = {
 
     # No firmar
     option = {
-        name = ca_costa_rica_events.205.c
+        name = ca_costa_rica_events.404.c
         ai_chance = { base = 10 }
     }
 }
 
 # Evento 202: Sombras en Lima (octubre de 1841)
-ca_costa_rica_events.202 = {
+ca_costa_rica_events.405 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.202.t
-    desc = ca_costa_rica_events.202.d
-    flavor = ca_costa_rica_events.202.f
+    title = ca_costa_rica_events.405.t
+    desc = ca_costa_rica_events.405.d
+    flavor = ca_costa_rica_events.405.f
     event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -1957,9 +2328,9 @@ ca_costa_rica_events.202 = {
 
     # Exigir su extradicion a Lima (sabotaje)
     option = {
-        name = ca_costa_rica_events.202.a
+        name = ca_costa_rica_events.405.a
         default_option = yes
-        add_modifier = { name = ca_funding_separatists_modifier months = 12 }
+        add_treasury = { value = ca_money_k multiply = -2 } # CAFM 6 dic (t8): gastos de la mision (antes ca_funding_separatists_modifier)
         c:PRU ?= { change_relations = { country = ROOT value = -20 } }
         change_variable = { name = ca_morazan_invasion_prep add = -1 }
         ai_chance = { base = 70 }
@@ -1967,24 +2338,32 @@ ca_costa_rica_events.202 = {
 
     # Enviarle oro en secreto
     option = {
-        name = ca_costa_rica_events.202.b
+        name = ca_costa_rica_events.405.b
         trigger = {
             ig:ig_intelligentsia ?= { is_in_government = yes }
         }
-        add_treasury = -5000
+        add_treasury = { value = ca_money_k multiply = -5 }
         change_variable = { name = ca_morazan_invasion_prep add = 2 }
         ai_chance = { base = 30 }
     }
 }
 
 # Evento 203: La encrucijada andina (diciembre de 1841)
-ca_costa_rica_events.203 = {
+ca_costa_rica_events.406 = {
     type = country_event
     placement = root
 
-    title = ca_costa_rica_events.203.t
-    desc = ca_costa_rica_events.203.d
-    flavor = ca_costa_rica_events.203.f
+    title = ca_costa_rica_events.406.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.406.d_peru
+                trigger = { has_variable = ca_morazan_invasion_prep var:ca_morazan_invasion_prep < 0 }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.406.d }
+        }
+    }
+    flavor = ca_costa_rica_events.406.f
     event_image = { video = "middleeast_jungle_expedition" } # CAFM P14
 
     icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -2001,7 +2380,7 @@ ca_costa_rica_events.203 = {
 
     # Historica: Morazan rechaza el mando peruano y zarpa en el Crusader
     option = {
-        name = ca_costa_rica_events.203.a
+        name = ca_costa_rica_events.406.a
         default_option = yes
         trigger = { var:ca_morazan_invasion_prep >= 0 }
         set_variable = ca_morazan_is_coming
@@ -2010,562 +2389,113 @@ ca_costa_rica_events.203 = {
 
     # Alternativa: Morazan acepta el mando en Peru
     option = {
-        name = ca_costa_rica_events.203.b
+        name = ca_costa_rica_events.406.b
         trigger = { var:ca_morazan_invasion_prep < 0 }
         set_variable = ca_morazan_stayed_in_peru
         add_modifier = { name = ca_cos_estabilidad_carrillista years = 5 }
     	ai_chance = { base = 1 } # F21
     }
 }
-# =========================================================================
-# FASE 6: La Republica de los cafetaleros (1842 - 1850) - rediseno CAFM
-# Fuentes: TSE, Historia de las elecciones presidenciales (2008), pp. 10-13;
-# Corella Ovares, "No queremos que nos vendan al Ecuador", Revista de
-# Historia (UNA) 80 (2019), pp. 77-94; ver CAFM_FASE_1842_1850.md.
-#
-# Todos los eventos los dispara je_ca_cos_republica (on_weekly_pulse ->
-# ca_cos_republica_beats_effect), en orden historico:
-#   .25   3 may 1843   La Universidad de Santo Tomas
-#   .26   1843         El Monarch de Le Lacheur (cafe directo a Londres)
-#   .27   9 abr 1844   La Constitucion de 1844
-#   .22   2-4 jun 1844 El primer sufragio directo (Oreamuno 1541, Alfaro 486)
-#   .221  dic 1844     El jefe que no quiso gobernar (Oreamuno -> Gallegos)
-#   .222  may 1845     La muerte de Carrillo en El Salvador
-#   .223  7 jun 1846   La caida de Gallegos (Alfaro provisorio)
-#   .224  ene 1847     La Constitucion de 1847
-#   .23   11 abr 1847  Los electores de 1847 (Castro 99, Alfaro 52)
-#   .231  31 ago 1848  La Republica de Costa Rica
-#   .232  sep 1848     La bandera de Pacifica Fernandez
-#   .233  nov 1848     La reforma de 1848 (el sufragio mas restringido)
-#   .234  15 nov 1849  La renuncia de Castro (el general Jose Manuel Quiros)
-#   .24   2-9 dic 1849 Los electores de 1849 (Mora 49, Moya 32, Bonilla 9)
-#   .235  4 jun 1850   "No queremos que nos vendan al Ecuador"
-# =========================================================================
 
-# Evento 25: La Universidad de Santo Tomas (3 de mayo de 1843)
-ca_costa_rica_events.25 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.25.t
-    desc = ca_costa_rica_events.25.d
-    flavor = ca_costa_rica_events.25.f
-    event_image = { video = "middleeast_engineer_blueprint" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_scales.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_universidad_fired }
+# .340 El desembarco de Caldera (7 de abril de 1842)
+ca_costa_rica_events.407 = {
+	type = country_event
+	placement = root
 
-    # Historica: decreto 11 de Alfaro, a iniciativa de Castro Madriz
-    option = {
-        name = ca_costa_rica_events.25.a
-        default_option = yes
-        set_variable = ca_cos_universidad_santo_tomas
-        add_modifier = { name = ca_cos_education_reform years = 10 }
-        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
-        ai_chance = { base = 90 }
-    }
+	title = ca_costa_rica_events.407.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_costa_rica_events.407.d_jefe
+				trigger = { NOT = { ca_cos_carrillo_gobierna = yes } }
+			}
+			triggered_desc = { desc = ca_costa_rica_events.407.d }
+		}
+	}
+	flavor = ca_costa_rica_events.407.f
 
-    # Aplazarla: el tesoro no da para catedras
-    option = {
-        name = ca_costa_rica_events.25.b
-        add_radicals = { value = 0.03 interest_group = ig:ig_intelligentsia }
-        ai_chance = { base = 10 }
-    }
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		always = no # Lo dispara je_ca_cos_regreso_aguila
+	}
+
+	immediate = {
+		set_variable = ca_cos_caldera_resuelto
+		ruler ?= { save_scope_as = cos_jefe } # CAFM 6 dic (t9)
+	}
+
+	option = {
+		name = ca_costa_rica_events.407.a
+		default_option = yes
+		# Villasenor sale con 400 hombres; el Jocote se decide en cuatro dias
+		if = {
+			limit = { NOT = { has_global_variable = cafm_hc_villasenor } }
+			cafm_spawn_or_transfer = { KEY = villasenor TEMPLATE = cafm_vicente_villasenor RULER = no }
+		}
+		trigger_event = { id = ca_costa_rica_events.408 days = 4 }
+	}
 }
 
-# Evento 26: El Monarch de Le Lacheur (1843)
-ca_costa_rica_events.26 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.26.t
-    desc = ca_costa_rica_events.26.d
-    flavor = ca_costa_rica_events.26.f
-    event_image = { video = "unspecific_steam_ship" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_trade.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_monarch_fired }
+# .341 El Pacto del Jocote (11 de abril de 1842)
+# La soberania decide si el ejercito sigue a Carrillo o se pasa a Morazan.
+ca_costa_rica_events.408 = {
+	type = country_event
+	placement = root
 
-    # Historica: el cafe va directo a Londres a credito del capitan
-    option = {
-        name = ca_costa_rica_events.26.a
-        default_option = yes
-        set_variable = ca_cos_cafe_a_londres
-        add_modifier = { name = ca_cos_cafe_londres years = 10 }
-        c:GBR ?= { change_relations = { country = ROOT value = 20 } }
-        ai_chance = { base = 85 }
-    }
+	title = ca_costa_rica_events.408.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_costa_rica_events.408.d_jefe
+				trigger = { NOT = { ca_cos_carrillo_gobierna = yes } }
+			}
+			triggered_desc = { desc = ca_costa_rica_events.408.d }
+		}
+	}
+	flavor = ca_costa_rica_events.408.f
 
-    # Seguir vendiendo por Valparaiso
-    option = {
-        name = ca_costa_rica_events.26.b
-        c:CHL ?= { change_relations = { country = ROOT value = 10 } }
-        ai_chance = { base = 15 }
-    }
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		always = no # Solo desde .407
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = cos_jefe } # CAFM 6 dic (t9)
+	}
+
+	# Historica (soberania < 60): Villasenor se une a Morazan sin combatir
+	option = {
+		name = ca_costa_rica_events.408.a
+		default_option = yes
+		trigger = { NOT = { ca_cos_soberania_min_trigger = { VALUE = 60 } } }
+		set_variable = ca_cos_morazan_victorioso
+		ai_chance = { base = 1 } # F21
+	}
+
+	# Alternativa (soberania >= 60): Villasenor se mantiene leal
+	option = {
+		name = ca_costa_rica_events.408.b
+		trigger = { ca_cos_soberania_min_trigger = { VALUE = 60 } }
+		set_variable = ca_cos_morazan_derrotado
+		add_modifier = { name = ca_frontier_tensions months = 12 }
+		ai_chance = { base = 1 } # F21
+	}
 }
 
-# Evento 27: La Constitucion de 1844 (9 de abril de 1844)
-ca_costa_rica_events.27 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.27.t
-    desc = ca_costa_rica_events.27.d
-    flavor = ca_costa_rica_events.27.f
-    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_scales.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_constitucion_1844_fired }
-
-    # Historica: el Estado Libre se da una nueva constitucion con voto directo
-    option = {
-        name = ca_costa_rica_events.27.a
-        default_option = yes
-        if = {
-            limit = { NOT = { has_law = law_type:law_oligarchy } }
-            activate_law = law_type:law_oligarchy
-        }
-        active_law:lawgroup_distribution_of_power ?= {
-            add_amendment = {
-                type = amendment_free_costa_rica_reform
-                sponsor = PREV.ig:ig_intelligentsia
-            }
-        }
-        ai_chance = { base = 90 }
-    }
-
-    # Mantener la Ley Fundamental de 1825
-    option = {
-        name = ca_costa_rica_events.27.b
-        ai_chance = { base = 10 }
-    }
-}
-
-# Evento 22: El primer sufragio directo (2-4 de junio de 1844)
-ca_costa_rica_events.22 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.22.t
-    desc = ca_costa_rica_events.22.d
-    flavor = ca_costa_rica_events.22.f
-    event_image = { video = "southamerica_election" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_election.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = {
-        set_variable = cos_elec_1844_fired
-        # F15 (E3): la Ley de Bases sin derogar empuja a los terratenientes; el fusilamiento de Morazan, a los antimorazanistas
-        if = {
-            limit = {
-                has_variable = ca_cos_bases_garantias
-                NOT = { has_variable = ca_cos_bases_derogadas }
-            }
-            ig:ig_landowners ?= { party ?= { add_momentum = momentum_medium } }
-        }
-        if = {
-            limit = { has_variable = ca_cos_morazan_fusilado }
-            ig:ig_intelligentsia ?= { party ?= { add_momentum = momentum_small_decrease } }
-        }
-    }
-
-    # Historica: Oreamuno, 1,541 votos
-    option = {
-        name = ca_costa_rica_events.22.a
-        default_option = yes
-        set_variable = ca_cos_gobierno_oreamuno
-        add_loyalists = { value = 0.05 interest_group = ig:ig_landowners }
-        ai_chance = {
-            base = 80
-            modifier = { trigger = { has_variable = ca_cos_morazan_fusilado } add = 20 }
-        }
-    }
-
-    # Alfaro sigue en el poder (486 votos en la historia)
-    option = {
-        name = ca_costa_rica_events.22.b
-        set_variable = ca_cos_gobierno_alfaro
-        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
-        ai_chance = {
-            base = 15
-            modifier = { trigger = { has_variable = ca_cos_alfaro_1842 } add = 30 }
-            modifier = { trigger = { has_variable = ca_cos_morazan_fusilado } add = -10 }
-        }
-    }
-
-    # El viejo Juan Mora Fernandez (97 votos en la historia)
-    option = {
-        name = ca_costa_rica_events.22.c
-        cafm_spawn_or_transfer = { KEY = juan_mora_fernandez TEMPLATE = cafm_juan_mora_fernandez RULER = yes }
-        ai_chance = { base = 5 }
-    }
-}
-
-# Evento 221: El jefe que no quiso gobernar (diciembre de 1844)
-ca_costa_rica_events.221 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.221.t
-    desc = ca_costa_rica_events.221.d
-    flavor = ca_costa_rica_events.221.f
-    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica (si gano Oreamuno)
-    immediate = { set_variable = ca_cos_oreamuno_renuncia_fired }
-
-    # Historica: Oreamuno se va a Cartago; Moya interino y luego Gallegos (1845)
-    option = {
-        name = ca_costa_rica_events.221.a
-        default_option = yes
-        remove_variable = ca_cos_gobierno_oreamuno
-        set_variable = ca_cos_gobierno_gallegos
-        cafm_spawn_or_transfer = { KEY = gallegos TEMPLATE = cafm_jose_rafael_gallegos RULER = yes }
-        ai_chance = { base = 80 }
-    }
-
-    # Obligar a Oreamuno a gobernar
-    option = {
-        name = ca_costa_rica_events.221.b
-        cafm_spawn_or_transfer = { KEY = oreamuno TEMPLATE = cafm_francisco_maria_oreamuno RULER = yes }
-        add_radicals = { value = 0.03 interest_group = ig:ig_landowners }
-        ai_chance = { base = 20 }
-    }
-}
-
-# Evento 222: La muerte de Carrillo (mayo de 1845)
-ca_costa_rica_events.222 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.222.t
-    desc = ca_costa_rica_events.222.d
-    flavor = ca_costa_rica_events.222.f
-    event_image = { video = "southamerica_public_figure_assassination" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_skull.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica (si Carrillo esta en el exilio)
-    immediate = {
-        set_variable = ca_cos_muerte_carrillo_fired
-        global_var:cafm_hc_carrillo ?= { kill_character = yes }
-    }
-
-    # Silencio oficial
-    option = {
-        name = ca_costa_rica_events.222.a
-        default_option = yes
-        ai_chance = { base = 60 }
-    }
-
-    # Honras al Arquitecto del Estado
-    option = {
-        name = ca_costa_rica_events.222.b
-        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
-        add_radicals = { value = 0.03 interest_group = ig:ig_intelligentsia }
-        ai_chance = { base = 40 }
-    }
-}
-
-# Evento 223: La caida de Gallegos (7 de junio de 1846)
-ca_costa_rica_events.223 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.223.t
-    desc = ca_costa_rica_events.223.d
-    flavor = ca_costa_rica_events.223.f
-    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_protest.dds"
-    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_caida_gallegos_fired }
-
-    # Historica: los cuarteles deponen a Gallegos; Alfaro, jefe provisorio
-    option = {
-        name = ca_costa_rica_events.223.a
-        default_option = yes
-        remove_variable = ca_cos_gobierno_gallegos
-        remove_variable = ca_cos_gobierno_oreamuno
-        set_variable = ca_cos_gobierno_alfaro
-        cafm_spawn_or_transfer = { KEY = alfaro_zamora TEMPLATE = cos_jose_maria_alfaro_character_template RULER = yes }
-        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
-        ai_chance = { base = 80 }
-    }
-
-    # Resistir: el gobierno legal se sostiene
-    option = {
-        name = ca_costa_rica_events.223.b
-        add_radicals = { value = 0.10 interest_group = ig:ig_armed_forces }
-        ai_chance = { base = 20 }
-    }
-}
-
-# Evento 224: La Constitucion de 1847 (enero de 1847)
-ca_costa_rica_events.224 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.224.t
-    desc = ca_costa_rica_events.224.d
-    flavor = ca_costa_rica_events.224.f
-    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_scales.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_constitucion_1847_fired }
-
-    option = {
-        name = ca_costa_rica_events.224.a
-        default_option = yes
-        set_variable = ca_cos_constitucion_1847
-        add_modifier = { name = ca_cos_estabilidad_carrillista years = 2 }
-        ai_chance = { base = 90 }
-    }
-
-    option = {
-        name = ca_costa_rica_events.224.b
-        ai_chance = { base = 10 }
-    }
-}
-
-# Evento 23: Los electores de 1847 (11 de abril de 1847)
-ca_costa_rica_events.23 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.23.t
-    desc = ca_costa_rica_events.23.d
-    flavor = ca_costa_rica_events.23.f
-    event_image = { video = "southamerica_election" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_election.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = cos_elec_1847_fired }
-
-    # Historica: Castro Madriz, 99 votos; Mora Porras, vicepresidente
-    option = {
-        name = ca_costa_rica_events.23.a
-        default_option = yes
-        remove_variable = ca_cos_gobierno_alfaro
-        set_variable = ca_cos_gobierno_castro
-        cafm_spawn_or_transfer = { KEY = castro_madriz TEMPLATE = cos_castro_character_template RULER = yes }
-        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
-        ai_chance = { base = 80 }
-    }
-
-    # Alfaro (52 votos en la historia)
-    option = {
-        name = ca_costa_rica_events.23.b
-        set_variable = ca_cos_gobierno_alfaro
-        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
-        ai_chance = { base = 20 }
-    }
-}
-
-# Evento 231: La Republica de Costa Rica (31 de agosto de 1848)
-ca_costa_rica_events.231 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.231.t
-    desc = ca_costa_rica_events.231.d
-    flavor = ca_costa_rica_events.231.f
-    event_image = { video = "unspecific_ruler_speaking_to_people" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
-    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica (si gobierna Castro)
-    immediate = { set_variable = ca_cos_republica_fired }
-
-    # Historica: Costa Rica, republica soberana. Activa la enmienda de la
-    # 1.a Republica (bandera COS_1848 y gobierno gov_ca_cos_primera_republica)
-    option = {
-        name = ca_costa_rica_events.231.a
-        default_option = yes
-        set_variable = ca_cos_republica_1848
-        if = {
-            limit = { NOT = { has_law = law_type:law_parliamentary_republic } }
-            activate_law = law_type:law_parliamentary_republic
-        }
-        active_law:lawgroup_governance_principles ?= {
-            add_amendment = {
-                type = amendment_costa_rica_1st_republic
-                sponsor = PREV.ig:ig_intelligentsia
-            }
-        }
-        add_modifier = { name = ca_cos_prestige_gain months = 60 }
-        ai_chance = { base = 90 }
-    }
-
-    # Seguir siendo un Estado, por si la Union renace
-    option = {
-        name = ca_costa_rica_events.231.b
-        ai_chance = { base = 10 }
-    }
-}
-
-# Evento 232: La bandera de Pacifica Fernandez (septiembre de 1848)
-ca_costa_rica_events.232 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.232.t
-    desc = ca_costa_rica_events.232.d
-    flavor = ca_costa_rica_events.232.f
-    event_image = { video = "europenorthamerica_springtime_of_nations" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica (si se proclamo la Republica)
-    immediate = { set_variable = ca_cos_bandera_1848_fired }
-
-    option = {
-        name = ca_costa_rica_events.232.a
-        default_option = yes
-        add_modifier = { name = ca_cos_prestige_gain_small months = 60 }
-        add_loyalists = { value = 0.03 culture = cu:costa_rican }
-    }
-}
-
-# Evento 233: La reforma de 1848 (noviembre de 1848)
-ca_costa_rica_events.233 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.233.t
-    desc = ca_costa_rica_events.233.d
-    flavor = ca_costa_rica_events.233.f
-    event_image = { video = "unspecific_signed_contract" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_scales.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_reforma_1848_fired }
-
-    # Historica: el sufragio mas restringido de la historia del pais
-    option = {
-        name = ca_costa_rica_events.233.a
-        default_option = yes
-        if = {
-            limit = { NOT = { has_law = law_type:law_oligarchy } }
-            activate_law = law_type:law_oligarchy
-        }
-        add_loyalists = { value = 0.05 interest_group = ig:ig_landowners }
-        add_radicals = { value = 0.05 interest_group = ig:ig_petty_bourgeoisie }
-        ai_chance = { base = 80 }
-    }
-
-    # Ampliar el voto a los propietarios
-    option = {
-        name = ca_costa_rica_events.233.b
-        if = {
-            limit = { NOT = { has_law = law_type:law_wealth_voting } }
-            activate_law = law_type:law_wealth_voting
-        }
-        add_radicals = { value = 0.05 interest_group = ig:ig_landowners }
-        ai_chance = { base = 20 }
-    }
-}
-
-# Evento 234: La renuncia de Castro (15-16 de noviembre de 1849)
-ca_costa_rica_events.234 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.234.t
-    desc = ca_costa_rica_events.234.d
-    flavor = ca_costa_rica_events.234.f
-    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_protest.dds"
-    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica (si gobierna Castro)
-    immediate = {
-        set_variable = ca_cos_renuncia_castro_fired
-        if = {
-            limit = { NOT = { has_global_variable = cafm_hc_jose_manuel_quiros } }
-            cafm_spawn_or_transfer = { KEY = jose_manuel_quiros TEMPLATE = cafm_jose_manuel_quiros RULER = no }
-        }
-    }
-
-    # Historica: el general Jose Manuel Quiros lo desconoce y Castro renuncia
-    option = {
-        name = ca_costa_rica_events.234.a
-        default_option = yes
-        remove_variable = ca_cos_gobierno_castro
-        set_variable = ca_cos_castro_depuesto
-        ruler = { exile_character = yes }
-        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
-        ai_chance = { base = 80 }
-    }
-
-    # Resistir: Quiros al destierro
-    option = {
-        name = ca_costa_rica_events.234.b
-        global_var:cafm_hc_jose_manuel_quiros ?= { exile_character = yes }
-        add_radicals = { value = 0.10 interest_group = ig:ig_armed_forces }
-        ai_chance = { base = 20 }
-    }
-}
-
-# Evento 24: Los electores de 1849 (2-9 de diciembre de 1849)
-ca_costa_rica_events.24 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.24.t
-    desc = ca_costa_rica_events.24.d
-    flavor = ca_costa_rica_events.24.f
-    event_image = { video = "southamerica_election" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_election.dds"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = cos_elec_1849_fired }
-
-    # Historica: Juan Rafael Mora Porras, 49 votos
-    option = {
-        name = ca_costa_rica_events.24.a
-        default_option = yes
-        cafm_spawn_or_transfer = { KEY = juan_rafael_mora TEMPLATE = cos_juan_rafael_mora_character_template RULER = yes }
-        add_loyalists = { value = 0.05 interest_group = ig:ig_landowners }
-        ai_chance = { base = 75 }
-    }
-
-    # Rafael Moya (32 votos en la historia)
-    option = {
-        name = ca_costa_rica_events.24.b
-        cafm_spawn_or_transfer = { KEY = rafael_moya TEMPLATE = cafm_rafael_moya RULER = yes }
-        ai_chance = { base = 20 }
-    }
-
-    # Manuel Antonio Bonilla, el carrillista (9 votos en la historia)
-    option = {
-        name = ca_costa_rica_events.24.c
-        cafm_spawn_or_transfer = { KEY = bonilla_nava TEMPLATE = cafm_manuel_antonio_bonilla RULER = yes }
-        ai_chance = { base = 5 }
-    }
-}
-
-# Evento 235: "No queremos que nos vendan al Ecuador" (4 de junio de 1850)
-ca_costa_rica_events.235 = {
-    type = country_event
-    placement = root
-    title = ca_costa_rica_events.235.t
-    desc = ca_costa_rica_events.235.d
-    flavor = ca_costa_rica_events.235.f
-    event_image = { video = "africa_public_protest" } # CAFM P14
-    icon = "gfx/interface/icons/event_icons/event_protest.dds"
-    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-    duration = 3
-    trigger = { always = no } # Lo dispara je_ca_cos_republica
-    immediate = { set_variable = ca_cos_quiros_1850_fired }
-
-    # Historica: el intento fracasa; apenas se reunen veinte hombres
-    option = {
-        name = ca_costa_rica_events.235.a
-        default_option = yes
-        add_loyalists = { value = 0.05 culture = cu:costa_rican }
-        add_radicals = { value = 0.05 interest_group = ig:ig_armed_forces }
-        ai_chance = { base = 70 }
-    }
-
-    # Desmentir el rumor y purgar el alto mando
-    option = {
-        name = ca_costa_rica_events.235.b
-        global_var:cafm_hc_jose_manuel_quiros ?= { exile_character = yes }
-        add_modifier = { name = ca_authority_boost months = 12 }
-        ai_chance = { base = 30 }
-    }
-}
 # =========================================================================
 # CAFM - Eventos de desenlace de los diarios de Costa Rica
 # Mismo namespace que ca_costa_rica_events.txt; IDs 300+ para no chocar.
@@ -2583,24 +2513,24 @@ ca_costa_rica_events.235 = {
 # -------------------------------------------------------------------------
 # .300 El Estado consolidado
 # -------------------------------------------------------------------------
-ca_costa_rica_events.300 = {
+ca_costa_rica_events.500 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.300.t
+	title = ca_costa_rica_events.500.t
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = ca_costa_rica_events.300.d_federal
+				desc = ca_costa_rica_events.500.d_federal
 				trigger = { has_variable = ca_cos_ruta_federal }
 			}
 			triggered_desc = {
-				desc = ca_costa_rica_events.300.d_carrillo
+				desc = ca_costa_rica_events.500.d_carrillo
 				trigger = { always = yes }
 			}
 		}
 	}
-	flavor = ca_costa_rica_events.300.f
+	flavor = ca_costa_rica_events.500.f
 
 	event_image = {
 		video = "southamerica_aristocrats"
@@ -2627,7 +2557,7 @@ ca_costa_rica_events.300 = {
 
 	# Ruta separatista: el Estado de Carrillo
 	option = {
-		name = ca_costa_rica_events.300.a
+		name = ca_costa_rica_events.500.a
 		default_option = yes
 		trigger = { NOT = { has_variable = ca_cos_ruta_federal } }
 		add_modifier = {
@@ -2639,7 +2569,7 @@ ca_costa_rica_events.300 = {
 
 	# Ruta federal: el Estado leal a la Federacion
 	option = {
-		name = ca_costa_rica_events.300.b
+		name = ca_costa_rica_events.500.b
 		trigger = { has_variable = ca_cos_ruta_federal }
 		add_modifier = {
 			name = ca_cos_estabilidad_carrillista
@@ -2653,17 +2583,24 @@ ca_costa_rica_events.300 = {
 	}
 }
 
-
 # -------------------------------------------------------------------------
 # .310 La Liga renace (fracaso grave)
 # -------------------------------------------------------------------------
-ca_costa_rica_events.310 = {
+ca_costa_rica_events.501 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.310.t
-	desc = ca_costa_rica_events.310.d
-	flavor = ca_costa_rica_events.310.f
+	title = ca_costa_rica_events.501.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_costa_rica_events.501.d_tras_morazan
+				trigger = { has_variable = ca_cos_liga_tras_morazan }
+			}
+			triggered_desc = { desc = ca_costa_rica_events.501.d }
+		}
+	}
+	flavor = ca_costa_rica_events.501.f
 
 	event_image = {
 		video = "southamerica_war_civilians"
@@ -2674,7 +2611,7 @@ ca_costa_rica_events.310 = {
 	duration = 3
 
 	trigger = {
-		always = no # Solo desde el on_fail del diario madre
+		always = no # Desde el fracaso del diario madre o desde .507 (k6 a)
 	}
 
 	immediate = {
@@ -2683,7 +2620,7 @@ ca_costa_rica_events.310 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.310.a
+		name = ca_costa_rica_events.501.a
 		default_option = yes
 		# San Jose resistira: comienza la reunificacion
 		add_journal_entry = { type = je_ca_cos_nueva_liga }
@@ -2693,7 +2630,6 @@ ca_costa_rica_events.310 = {
 		}
 	}
 }
-
 
 # -------------------------------------------------------------------------
 # 1842: el regreso y la caida de Morazan - rediseno CAFM
@@ -2709,13 +2645,13 @@ ca_costa_rica_events.310 = {
 # -------------------------------------------------------------------------
 
 # .320 El Aguila en San Jose (13 de abril de 1842)
-ca_costa_rica_events.320 = {
+ca_costa_rica_events.502 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.320.t
-	desc = ca_costa_rica_events.320.d
-	flavor = ca_costa_rica_events.320.f
+	title = ca_costa_rica_events.502.t
+	desc = ca_costa_rica_events.502.d
+	flavor = ca_costa_rica_events.502.f
 
 	event_image = {
 		video = "unspecific_military_parade"
@@ -2738,7 +2674,7 @@ ca_costa_rica_events.320 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.320.a
+		name = ca_costa_rica_events.502.a
 		default_option = yes
 
 		# Carrillo sale de Puntarenas hacia El Salvador (15 de abril)
@@ -2775,13 +2711,13 @@ ca_costa_rica_events.320 = {
 }
 
 # .321 Anulacion de Bases y Garantias (6 de junio de 1842)
-ca_costa_rica_events.321 = {
+ca_costa_rica_events.503 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.321.t
-	desc = ca_costa_rica_events.321.d
-	flavor = ca_costa_rica_events.321.f
+	title = ca_costa_rica_events.503.t
+	desc = ca_costa_rica_events.503.d
+	flavor = ca_costa_rica_events.503.f
 	event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -2797,7 +2733,7 @@ ca_costa_rica_events.321 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.321.a
+		name = ca_costa_rica_events.503.a
 		default_option = yes
 		remove_variable = ca_carrilo_decret
 		remove_variable = decreto_bases_garantias_activo
@@ -2809,13 +2745,13 @@ ca_costa_rica_events.321 = {
 }
 
 # .322 La leva para la Union (julio de 1842)
-ca_costa_rica_events.322 = {
+ca_costa_rica_events.504 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.322.t
-	desc = ca_costa_rica_events.322.d
-	flavor = ca_costa_rica_events.322.f
+	title = ca_costa_rica_events.504.t
+	desc = ca_costa_rica_events.504.d
+	flavor = ca_costa_rica_events.504.f
 	event_image = { video = "unspecific_military_parade" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -2833,9 +2769,9 @@ ca_costa_rica_events.322 = {
 
 	# Historica: reclutar y cobrar prestamos para la guerra de la Union
 	option = {
-		name = ca_costa_rica_events.322.a
+		name = ca_costa_rica_events.504.a
 		default_option = yes
-		add_treasury = 3000
+		add_treasury = { value = ca_money_k multiply = 3 }
 		add_radicals = { value = 0.05 culture = cu:costa_rican }
 		je:je_ca_cos_caida_morazan ?= {
 			add_progress = { name = ca_cos_descontento_bar value = 25 }
@@ -2845,7 +2781,7 @@ ca_costa_rica_events.322 = {
 
 	# Moderar la leva
 	option = {
-		name = ca_costa_rica_events.322.b
+		name = ca_costa_rica_events.504.b
 		je:je_ca_cos_caida_morazan ?= {
 			add_progress = { name = ca_cos_descontento_bar value = 10 }
 		}
@@ -2854,13 +2790,13 @@ ca_costa_rica_events.322 = {
 }
 
 # .323 La Ley Fundamental de 1825 restablecida (24 de agosto de 1842)
-ca_costa_rica_events.323 = {
+ca_costa_rica_events.505 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.323.t
-	desc = ca_costa_rica_events.323.d
-	flavor = ca_costa_rica_events.323.f
+	title = ca_costa_rica_events.505.t
+	desc = ca_costa_rica_events.505.d
+	flavor = ca_costa_rica_events.505.f
 	event_image = { video = "unspecific_signed_contract" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
@@ -2876,7 +2812,7 @@ ca_costa_rica_events.323 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.323.a
+		name = ca_costa_rica_events.505.a
 		default_option = yes
 		# Fin de la autocracia de Carrillo (la enmienda cae con su ley madre)
 		if = {
@@ -2886,140 +2822,14 @@ ca_costa_rica_events.323 = {
 	}
 }
 
-# .330 El golpe frustrado (27 de mayo de 1838, capitulo C)
-ca_costa_rica_events.330 = {
-	type = country_event
-	placement = root
-
-	title = ca_costa_rica_events.330.t
-	desc = ca_costa_rica_events.330.d
-	flavor = ca_costa_rica_events.330.f
-
-	event_image = {
-		video = "unspecific_politicians_arguing"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_protest.dds"
-
-	duration = 3
-
-	trigger = {
-		always = no # Solo desde el capitulo C
-	}
-
-	immediate = {
-		set_variable = ca_cos_golpe_frustrado
-	}
-
-	# La ley prevalece: Carrillo al destierro
-	option = {
-		name = ca_costa_rica_events.330.a
-		default_option = yes
-		set_variable = ca_cos_carrillo_desterrado
-		global_var:cafm_hc_carrillo ?= { exile_character = yes }
-		add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
-		if = {
-			limit = { exists = c:UCA }
-			change_relations = { country = c:UCA value = 20 }
-		}
-		ai_chance = { base = 70 }
-	}
-
-	# Perdonar a los conspiradores para calmar a los cuarteles
-	option = {
-		name = ca_costa_rica_events.330.b
-		add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
-		add_radicals = { value = 0.05 interest_group = ig:ig_intelligentsia }
-		ai_chance = { base = 30 }
-	}
-}
-
-# .340 El desembarco de Caldera (7 de abril de 1842)
-ca_costa_rica_events.340 = {
-	type = country_event
-	placement = root
-
-	title = ca_costa_rica_events.340.t
-	desc = ca_costa_rica_events.340.d
-	flavor = ca_costa_rica_events.340.f
-
-	event_image = {
-		video = "unspecific_military_parade"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
-
-	duration = 3
-
-	trigger = {
-		always = no # Lo dispara je_ca_cos_regreso_aguila
-	}
-
-	immediate = {
-		set_variable = ca_cos_caldera_resuelto
-	}
-
-	option = {
-		name = ca_costa_rica_events.340.a
-		default_option = yes
-		# Villasenor sale con 400 hombres; el Jocote se decide en cuatro dias
-		if = {
-			limit = { NOT = { has_global_variable = cafm_hc_villasenor } }
-			cafm_spawn_or_transfer = { KEY = villasenor TEMPLATE = cafm_vicente_villasenor RULER = no }
-		}
-		trigger_event = { id = ca_costa_rica_events.341 days = 4 }
-	}
-}
-
-# .341 El Pacto del Jocote (11 de abril de 1842)
-# La soberania decide si el ejercito sigue a Carrillo o se pasa a Morazan.
-ca_costa_rica_events.341 = {
-	type = country_event
-	placement = root
-
-	title = ca_costa_rica_events.341.t
-	desc = ca_costa_rica_events.341.d
-	flavor = ca_costa_rica_events.341.f
-
-	event_image = {
-		video = "unspecific_military_parade"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
-
-	duration = 3
-
-	trigger = {
-		always = no # Solo desde el evento 340
-	}
-
-	# Historica (soberania < 60): Villasenor se une a Morazan sin combatir
-	option = {
-		name = ca_costa_rica_events.341.a
-		default_option = yes
-		trigger = { NOT = { ca_cos_soberania_min_trigger = { VALUE = 60 } } }
-		set_variable = ca_cos_morazan_victorioso
-		ai_chance = { base = 1 } # F21
-	}
-
-	# Alternativa (soberania >= 60): Villasenor se mantiene leal
-	option = {
-		name = ca_costa_rica_events.341.b
-		trigger = { ca_cos_soberania_min_trigger = { VALUE = 60 } }
-		set_variable = ca_cos_morazan_derrotado
-		add_modifier = { name = ca_frontier_tensions months = 12 }
-		ai_chance = { base = 1 } # F21
-	}
-}
-
 # .350 La revuelta de septiembre (11-15 de septiembre de 1842)
-ca_costa_rica_events.350 = {
+ca_costa_rica_events.506 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.350.t
-	desc = ca_costa_rica_events.350.d
-	flavor = ca_costa_rica_events.350.f
+	title = ca_costa_rica_events.506.t
+	desc = ca_costa_rica_events.506.d
+	flavor = ca_costa_rica_events.506.f
 
 	event_image = {
 		video = "southamerica_war_civilians"
@@ -3045,7 +2855,7 @@ ca_costa_rica_events.350 = {
 
 	# Historica: fusilamiento en San Jose, 15 de septiembre, con Villasenor
 	option = {
-		name = ca_costa_rica_events.350.a
+		name = ca_costa_rica_events.506.a
 		default_option = yes
 		set_variable = ca_cos_morazan_fusilado
 		if = {
@@ -3063,7 +2873,7 @@ ca_costa_rica_events.350 = {
 
 	# Alternativa: destierro del Aguila
 	option = {
-		name = ca_costa_rica_events.350.b
+		name = ca_costa_rica_events.506.b
 		set_variable = ca_cos_morazan_exiliado
 		if = {
 			limit = { ruler ?= { has_variable = is_morazan } }
@@ -3077,18 +2887,18 @@ ca_costa_rica_events.350 = {
 	# Pinto Soares asume la jefatura (11-27 de septiembre)
 	after = {
 		cafm_spawn_or_transfer = { KEY = pinto_soares TEMPLATE = cafm_antonio_pinto_soares RULER = yes }
-		trigger_event = { id = ca_costa_rica_events.351 days = 16 }
+		trigger_event = { id = ca_costa_rica_events.507 days = 16 }
 	}
 }
 
 # .351 La eleccion de Alfaro (27 de septiembre de 1842)
-ca_costa_rica_events.351 = {
+ca_costa_rica_events.507 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.351.t
-	desc = ca_costa_rica_events.351.d
-	flavor = ca_costa_rica_events.351.f
+	title = ca_costa_rica_events.507.t
+	desc = ca_costa_rica_events.507.d
+	flavor = ca_costa_rica_events.507.f
 	event_image = { video = "southamerica_election" } # CAFM P14
 
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
@@ -3096,7 +2906,7 @@ ca_costa_rica_events.351 = {
 	duration = 3
 
 	trigger = {
-		always = no # Solo desde el evento 350
+		always = no # Solo desde .506
 	}
 
 	immediate = {
@@ -3104,7 +2914,7 @@ ca_costa_rica_events.351 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.351.a
+		name = ca_costa_rica_events.507.a
 		default_option = yes
 		cafm_spawn_or_transfer = { KEY = alfaro_zamora TEMPLATE = cos_jose_maria_alfaro_character_template RULER = yes }
 		# Pinto Soares restablecio las relaciones con el resto de Centroamerica
@@ -3113,7 +2923,12 @@ ca_costa_rica_events.351 = {
 		c:HON ?= { change_relations = { country = ROOT value = 20 } }
 		c:NIC ?= { change_relations = { country = ROOT value = 20 } }
 		set_variable = ca_cos_gobierno_alfaro
+		# CAFM 6 dic (k6 a): con la soberania en 25 o menos, las ciudades se separan tras el Aguila
 		if = {
+			limit = { has_variable = ca_cos_liga_tras_morazan }
+			trigger_event = { id = ca_costa_rica_events.501 days = 30 popup = yes }
+		}
+		else_if = {
 			limit = { NOT = { has_journal_entry = je_ca_cos_republica } }
 			add_journal_entry = { type = je_ca_cos_republica }
 		}
@@ -3123,13 +2938,13 @@ ca_costa_rica_events.351 = {
 # -------------------------------------------------------------------------
 # .360 El Pacto de la Confederacion (reunificacion por pacto)
 # -------------------------------------------------------------------------
-ca_costa_rica_events.360 = {
+ca_costa_rica_events.600 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.360.t
-	desc = ca_costa_rica_events.360.d
-	flavor = ca_costa_rica_events.360.f
+	title = ca_costa_rica_events.600.t
+	desc = ca_costa_rica_events.600.d
+	flavor = ca_costa_rica_events.600.f
 
 	event_image = {
 		video = "africa_diplomats_negotiating"
@@ -3144,7 +2959,7 @@ ca_costa_rica_events.360 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.360.a
+		name = ca_costa_rica_events.600.a
 		default_option = yes
 		ca_cos_annex_liga_effect = yes
 		change_tag = CCR
@@ -3153,17 +2968,16 @@ ca_costa_rica_events.360 = {
 	}
 }
 
-
 # -------------------------------------------------------------------------
 # .361 La unidad por las armas (reunificacion por conquista)
 # -------------------------------------------------------------------------
-ca_costa_rica_events.361 = {
+ca_costa_rica_events.601 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.361.t
-	desc = ca_costa_rica_events.361.d
-	flavor = ca_costa_rica_events.361.f
+	title = ca_costa_rica_events.601.t
+	desc = ca_costa_rica_events.601.d
+	flavor = ca_costa_rica_events.601.f
 
 	event_image = {
 		video = "unspecific_military_parade"
@@ -3178,7 +2992,7 @@ ca_costa_rica_events.361 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.361.a
+		name = ca_costa_rica_events.601.a
 		default_option = yes
 		set_variable = ca_cos_unitaria
 		remove_variable = ca_cos_balcanizada
@@ -3197,17 +3011,16 @@ ca_costa_rica_events.361 = {
 	}
 }
 
-
 # -------------------------------------------------------------------------
 # .362 Las ciudades soberanas (la fragmentacion se vuelve permanente)
 # -------------------------------------------------------------------------
-ca_costa_rica_events.362 = {
+ca_costa_rica_events.602 = {
 	type = country_event
 	placement = root
 
-	title = ca_costa_rica_events.362.t
-	desc = ca_costa_rica_events.362.d
-	flavor = ca_costa_rica_events.362.f
+	title = ca_costa_rica_events.602.t
+	desc = ca_costa_rica_events.602.d
+	flavor = ca_costa_rica_events.602.f
 
 	event_image = {
 		video = "unspecific_politicians_arguing"
@@ -3222,8 +3035,1011 @@ ca_costa_rica_events.362 = {
 	}
 
 	option = {
-		name = ca_costa_rica_events.362.a
+		name = ca_costa_rica_events.602.a
 		default_option = yes
 		set_variable = ca_cos_liga_permanente
+	}
+}
+
+# =========================================================================
+# FASE 6: La Republica de los cafetaleros (1842 - 1850) - rediseno CAFM
+# Fuentes: TSE, Historia de las elecciones presidenciales (2008), pp. 10-13;
+# Corella Ovares, "No queremos que nos vendan al Ecuador", Revista de
+# Historia (UNA) 80 (2019), pp. 77-94; ver CAFM_FASE_1842_1850.md.
+#
+# Todos los eventos los dispara je_ca_cos_republica (on_weekly_pulse ->
+# ca_cos_republica_beats_effect), en orden historico:
+#   .25   3 may 1843   La Universidad de Santo Tomas
+#   .26   1843         El Monarch de Le Lacheur (cafe directo a Londres)
+#   .27   9 abr 1844   La Constitucion de 1844
+#   .22   2-4 jun 1844 El primer sufragio directo (Oreamuno 1541, Alfaro 486)
+#   .221  dic 1844     El jefe que no quiso gobernar (Oreamuno -> Gallegos)
+#   .222  may 1845     La muerte de Carrillo en El Salvador
+#   .223  7 jun 1846   La caida de Gallegos (Alfaro provisorio)
+#   .224  ene 1847     La Constitucion de 1847
+#   .23   11 abr 1847  Los electores de 1847 (Castro 99, Alfaro 52)
+#   .231  31 ago 1848  La Republica de Costa Rica
+#   .232  sep 1848     La bandera de Pacifica Fernandez
+#   .233  nov 1848     La reforma de 1848 (el sufragio mas restringido)
+#   .234  15 nov 1849  La renuncia de Castro (el general Jose Manuel Quiros)
+#   .24   2-9 dic 1849 Los electores de 1849 (Mora 49, Moya 32, Bonilla 9)
+#   .235  4 jun 1850   "No queremos que nos vendan al Ecuador"
+# =========================================================================
+
+# Evento 25: La Universidad de Santo Tomas (3 de mayo de 1843)
+ca_costa_rica_events.700 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.700.t
+    desc = ca_costa_rica_events.700.d
+    flavor = ca_costa_rica_events.700.f
+    event_image = { video = "middleeast_engineer_blueprint" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_universidad_fired }
+
+    # Historica: decreto 11 de Alfaro, a iniciativa de Castro Madriz
+    option = {
+        name = ca_costa_rica_events.700.a
+        default_option = yes
+        set_variable = ca_cos_universidad_santo_tomas
+        add_modifier = { name = ca_cos_education_reform years = 10 }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+        ai_chance = { base = 90 }
+    }
+
+    # Aplazarla: el tesoro no da para catedras
+    option = {
+        name = ca_costa_rica_events.700.b
+        add_radicals = { value = 0.03 interest_group = ig:ig_intelligentsia }
+        ai_chance = { base = 10 }
+    }
+}
+
+# Evento 26: El Monarch de Le Lacheur (1843)
+ca_costa_rica_events.701 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.701.t
+    desc = ca_costa_rica_events.701.d
+    flavor = ca_costa_rica_events.701.f
+    event_image = { video = "unspecific_steam_ship" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_trade.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_monarch_fired }
+
+    # Historica: el cafe va directo a Londres a credito del capitan
+    option = {
+        name = ca_costa_rica_events.701.a
+        default_option = yes
+        set_variable = ca_cos_cafe_a_londres
+        add_modifier = { name = ca_cos_cafe_londres years = 10 }
+        c:GBR ?= { change_relations = { country = ROOT value = 20 } }
+        ai_chance = { base = 85 }
+    }
+
+    # Seguir vendiendo por Valparaiso
+    option = {
+        name = ca_costa_rica_events.701.b
+        c:CHL ?= { change_relations = { country = ROOT value = 10 } }
+        ai_chance = { base = 15 }
+    }
+}
+
+# Evento 27: La Constitucion de 1844 (9 de abril de 1844)
+ca_costa_rica_events.702 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.702.t
+    desc = ca_costa_rica_events.702.d
+    flavor = ca_costa_rica_events.702.f
+    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_constitucion_1844_fired }
+
+    # Historica: el Estado Libre se da una nueva constitucion con voto directo
+    option = {
+        name = ca_costa_rica_events.702.a
+        default_option = yes
+        if = {
+            limit = { NOT = { has_law = law_type:law_oligarchy } }
+            activate_law = law_type:law_oligarchy
+        }
+        active_law:lawgroup_distribution_of_power ?= {
+            add_amendment = {
+                type = amendment_free_costa_rica_reform
+                sponsor = PREV.ig:ig_intelligentsia
+            }
+        }
+        ai_chance = { base = 90 }
+    }
+
+    # Mantener la Ley Fundamental de 1825
+    option = {
+        name = ca_costa_rica_events.702.b
+        ai_chance = { base = 10 }
+    }
+}
+
+# Evento 22: El primer sufragio directo (2-4 de junio de 1844)
+ca_costa_rica_events.703 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.703.t
+    desc = ca_costa_rica_events.703.d
+    flavor = ca_costa_rica_events.703.f
+    event_image = { video = "southamerica_election" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_election.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = {
+        set_variable = cos_elec_1844_fired
+        # F15 (E3): la Ley de Bases sin derogar empuja a los terratenientes; el fusilamiento de Morazan, a los antimorazanistas
+        if = {
+            limit = {
+                has_variable = ca_cos_bases_garantias
+                NOT = { has_variable = ca_cos_bases_derogadas }
+            }
+            ig:ig_landowners ?= { party ?= { add_momentum = momentum_medium } }
+        }
+        if = {
+            limit = { has_variable = ca_cos_morazan_fusilado }
+            ig:ig_intelligentsia ?= { party ?= { add_momentum = momentum_small_decrease } }
+        }
+    }
+
+    # Historica: Oreamuno, 1,541 votos
+    option = {
+        name = ca_costa_rica_events.703.a
+        default_option = yes
+        set_variable = ca_cos_gobierno_oreamuno
+        add_loyalists = { value = 0.05 interest_group = ig:ig_landowners }
+        ai_chance = {
+            base = 80
+            modifier = { trigger = { has_variable = ca_cos_morazan_fusilado } add = 20 }
+        }
+    }
+
+    # Alfaro sigue en el poder (486 votos en la historia)
+    option = {
+        name = ca_costa_rica_events.703.b
+        set_variable = ca_cos_gobierno_alfaro
+        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+        ai_chance = {
+            base = 15
+            modifier = { trigger = { has_variable = ca_cos_alfaro_1842 } add = 30 }
+            modifier = { trigger = { has_variable = ca_cos_morazan_fusilado } add = -10 }
+        }
+    }
+
+    # El viejo Juan Mora Fernandez (97 votos en la historia)
+    option = {
+        name = ca_costa_rica_events.703.c
+        cafm_spawn_or_transfer = { KEY = juan_mora_fernandez TEMPLATE = cafm_juan_mora_fernandez RULER = yes }
+        ai_chance = { base = 5 }
+    }
+}
+
+# Evento 221: El jefe que no quiso gobernar (diciembre de 1844)
+ca_costa_rica_events.704 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.704.t
+    desc = ca_costa_rica_events.704.d
+    flavor = ca_costa_rica_events.704.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica (si gano Oreamuno)
+    immediate = { set_variable = ca_cos_oreamuno_renuncia_fired }
+
+    # Historica: Oreamuno se va a Cartago; Moya interino y luego Gallegos (1845)
+    option = {
+        name = ca_costa_rica_events.704.a
+        default_option = yes
+        remove_variable = ca_cos_gobierno_oreamuno
+        set_variable = ca_cos_gobierno_gallegos
+        cafm_spawn_or_transfer = { KEY = gallegos TEMPLATE = cafm_jose_rafael_gallegos RULER = yes }
+        ai_chance = { base = 80 }
+    }
+
+    # Obligar a Oreamuno a gobernar
+    option = {
+        name = ca_costa_rica_events.704.b
+        cafm_spawn_or_transfer = { KEY = oreamuno TEMPLATE = cafm_francisco_maria_oreamuno RULER = yes }
+        add_radicals = { value = 0.03 interest_group = ig:ig_landowners }
+        ai_chance = { base = 20 }
+    }
+}
+
+# Evento 222: La muerte de Carrillo (mayo de 1845)
+ca_costa_rica_events.705 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.705.t
+    desc = ca_costa_rica_events.705.d
+    flavor = ca_costa_rica_events.705.f
+    event_image = { video = "southamerica_public_figure_assassination" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_skull.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica (si Carrillo esta en el exilio)
+    immediate = {
+        set_variable = ca_cos_muerte_carrillo_fired
+        global_var:cafm_hc_carrillo ?= { kill_character = yes }
+    }
+
+    # Silencio oficial
+    option = {
+        name = ca_costa_rica_events.705.a
+        default_option = yes
+        ai_chance = { base = 60 }
+    }
+
+    # Honras al Arquitecto del Estado
+    option = {
+        name = ca_costa_rica_events.705.b
+        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+        add_radicals = { value = 0.03 interest_group = ig:ig_intelligentsia }
+        ai_chance = { base = 40 }
+    }
+}
+
+# Evento 223: La caida de Gallegos (7 de junio de 1846)
+ca_costa_rica_events.706 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.706.t
+    desc = ca_costa_rica_events.706.d
+    flavor = ca_costa_rica_events.706.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_protest.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_caida_gallegos_fired }
+
+    # Historica: los cuarteles deponen a Gallegos; Alfaro, jefe provisorio
+    option = {
+        name = ca_costa_rica_events.706.a
+        default_option = yes
+        remove_variable = ca_cos_gobierno_gallegos
+        remove_variable = ca_cos_gobierno_oreamuno
+        set_variable = ca_cos_gobierno_alfaro
+        cafm_spawn_or_transfer = { KEY = alfaro_zamora TEMPLATE = cos_jose_maria_alfaro_character_template RULER = yes }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 80 }
+    }
+
+    # Resistir: el gobierno legal se sostiene
+    option = {
+        name = ca_costa_rica_events.706.b
+        add_radicals = { value = 0.10 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 20 }
+    }
+}
+
+# Evento 224: La Constitucion de 1847 (enero de 1847)
+ca_costa_rica_events.707 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.707.t
+    desc = ca_costa_rica_events.707.d
+    flavor = ca_costa_rica_events.707.f
+    event_image = { video = "asia_politician_parliament_motion" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_constitucion_1847_fired }
+
+    option = {
+        name = ca_costa_rica_events.707.a
+        default_option = yes
+        set_variable = ca_cos_constitucion_1847
+        add_modifier = { name = ca_cos_estabilidad_carrillista years = 2 }
+        ai_chance = { base = 90 }
+    }
+
+    option = {
+        name = ca_costa_rica_events.707.b
+        ai_chance = { base = 10 }
+    }
+}
+
+# Evento 23: Los electores de 1847 (11 de abril de 1847)
+ca_costa_rica_events.708 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.708.t
+    desc = ca_costa_rica_events.708.d
+    flavor = ca_costa_rica_events.708.f
+    event_image = { video = "southamerica_election" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_election.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = cos_elec_1847_fired }
+
+    # Historica: Castro Madriz, 99 votos; Mora Porras, vicepresidente
+    option = {
+        name = ca_costa_rica_events.708.a
+        default_option = yes
+        remove_variable = ca_cos_gobierno_alfaro
+        set_variable = ca_cos_gobierno_castro
+        cafm_spawn_or_transfer = { KEY = castro_madriz TEMPLATE = cos_castro_character_template RULER = yes }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+        ai_chance = { base = 80 }
+    }
+
+    # Alfaro (52 votos en la historia)
+    option = {
+        name = ca_costa_rica_events.708.b
+        set_variable = ca_cos_gobierno_alfaro
+        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 20 }
+    }
+}
+
+# Evento 231: La Republica de Costa Rica (31 de agosto de 1848)
+ca_costa_rica_events.709 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.709.t
+    desc = ca_costa_rica_events.709.d
+    flavor = ca_costa_rica_events.709.f
+    event_image = { video = "unspecific_ruler_speaking_to_people" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica (si gobierna Castro)
+    immediate = { set_variable = ca_cos_republica_fired }
+
+    # Historica: Costa Rica, republica soberana. Activa la enmienda de la
+    # 1.a Republica (bandera COS_1848 y gobierno gov_ca_cos_primera_republica)
+    option = {
+        name = ca_costa_rica_events.709.a
+        default_option = yes
+        set_variable = ca_cos_republica_1848
+        if = {
+            limit = { NOT = { has_law = law_type:law_parliamentary_republic } }
+            activate_law = law_type:law_parliamentary_republic
+        }
+        active_law:lawgroup_governance_principles ?= {
+            add_amendment = {
+                type = amendment_costa_rica_1st_republic
+                sponsor = PREV.ig:ig_intelligentsia
+            }
+        }
+        add_modifier = { name = ca_cos_prestige_gain months = 60 }
+        ai_chance = { base = 90 }
+    }
+
+    # Seguir siendo un Estado, por si la Union renace
+    option = {
+        name = ca_costa_rica_events.709.b
+        ai_chance = { base = 10 }
+    }
+}
+
+# Evento 232: La bandera de Pacifica Fernandez (septiembre de 1848)
+ca_costa_rica_events.710 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.710.t
+    desc = ca_costa_rica_events.710.d
+    flavor = ca_costa_rica_events.710.f
+    event_image = { video = "europenorthamerica_springtime_of_nations" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica (si se proclamo la Republica)
+    immediate = { set_variable = ca_cos_bandera_1848_fired }
+
+    option = {
+        name = ca_costa_rica_events.710.a
+        default_option = yes
+        add_modifier = { name = ca_cos_prestige_gain_small months = 60 }
+        add_loyalists = { value = 0.03 culture = cu:costa_rican }
+    }
+}
+
+# Evento 233: La reforma de 1848 (noviembre de 1848)
+ca_costa_rica_events.711 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.711.t
+    desc = ca_costa_rica_events.711.d
+    flavor = ca_costa_rica_events.711.f
+    event_image = { video = "unspecific_signed_contract" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_reforma_1848_fired }
+
+    # Historica: el sufragio mas restringido de la historia del pais
+    option = {
+        name = ca_costa_rica_events.711.a
+        default_option = yes
+        if = {
+            limit = { NOT = { has_law = law_type:law_oligarchy } }
+            activate_law = law_type:law_oligarchy
+        }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_landowners }
+        add_radicals = { value = 0.05 interest_group = ig:ig_petty_bourgeoisie }
+        ai_chance = { base = 80 }
+    }
+
+    # Ampliar el voto a los propietarios
+    option = {
+        name = ca_costa_rica_events.711.b
+        if = {
+            limit = { NOT = { has_law = law_type:law_wealth_voting } }
+            activate_law = law_type:law_wealth_voting
+        }
+        add_radicals = { value = 0.05 interest_group = ig:ig_landowners }
+        ai_chance = { base = 20 }
+    }
+}
+
+# Evento 234: La renuncia de Castro (15-16 de noviembre de 1849)
+ca_costa_rica_events.712 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.712.t
+    desc = ca_costa_rica_events.712.d
+    flavor = ca_costa_rica_events.712.f
+    event_image = { video = "unspecific_politicians_arguing" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_protest.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica (si gobierna Castro)
+    immediate = {
+        set_variable = ca_cos_renuncia_castro_fired
+        if = {
+            limit = { NOT = { has_global_variable = cafm_hc_jose_manuel_quiros } }
+            cafm_spawn_or_transfer = { KEY = jose_manuel_quiros TEMPLATE = cafm_jose_manuel_quiros RULER = no }
+        }
+    }
+
+    # Historica: el general Jose Manuel Quiros lo desconoce y Castro renuncia
+    option = {
+        name = ca_costa_rica_events.712.a
+        default_option = yes
+        remove_variable = ca_cos_gobierno_castro
+        set_variable = ca_cos_castro_depuesto
+        ruler = { exile_character = yes }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 80 }
+    }
+
+    # Resistir: Quiros al destierro
+    option = {
+        name = ca_costa_rica_events.712.b
+        global_var:cafm_hc_jose_manuel_quiros ?= { exile_character = yes }
+        add_radicals = { value = 0.10 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 20 }
+    }
+}
+
+# Evento 24: Los electores de 1849 (2-9 de diciembre de 1849)
+ca_costa_rica_events.713 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.713.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = ca_costa_rica_events.713.d_sin_interino
+                trigger = { NOT = { has_variable = ca_cos_castro_depuesto } }
+            }
+            triggered_desc = { desc = ca_costa_rica_events.713.d }
+        }
+    }
+    flavor = ca_costa_rica_events.713.f
+    event_image = { video = "southamerica_election" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_election.dds"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = cos_elec_1849_fired }
+
+    # Historica: Juan Rafael Mora Porras, 49 votos
+    option = {
+        name = ca_costa_rica_events.713.a
+        default_option = yes
+        cafm_spawn_or_transfer = { KEY = juan_rafael_mora TEMPLATE = cos_juan_rafael_mora_character_template RULER = yes }
+        add_loyalists = { value = 0.05 interest_group = ig:ig_landowners }
+        ai_chance = { base = 75 }
+    }
+
+    # Rafael Moya (32 votos en la historia)
+    option = {
+        name = ca_costa_rica_events.713.b
+        cafm_spawn_or_transfer = { KEY = rafael_moya TEMPLATE = cafm_rafael_moya RULER = yes }
+        ai_chance = { base = 20 }
+    }
+
+    # Manuel Antonio Bonilla, el carrillista (9 votos en la historia)
+    option = {
+        name = ca_costa_rica_events.713.c
+        cafm_spawn_or_transfer = { KEY = bonilla_nava TEMPLATE = cafm_manuel_antonio_bonilla RULER = yes }
+        ai_chance = { base = 5 }
+    }
+}
+
+# Evento 235: "No queremos que nos vendan al Ecuador" (4 de junio de 1850)
+ca_costa_rica_events.714 = {
+    type = country_event
+    placement = root
+    title = ca_costa_rica_events.714.t
+    desc = ca_costa_rica_events.714.d
+    flavor = ca_costa_rica_events.714.f
+    event_image = { video = "africa_public_protest" } # CAFM P14
+    icon = "gfx/interface/icons/event_icons/event_protest.dds"
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+    duration = 3
+    trigger = { always = no } # Lo dispara je_ca_cos_republica
+    immediate = { set_variable = ca_cos_quiros_1850_fired }
+
+    # Historica: el intento fracasa; apenas se reunen veinte hombres
+    option = {
+        name = ca_costa_rica_events.714.a
+        default_option = yes
+        add_loyalists = { value = 0.05 culture = cu:costa_rican }
+        add_radicals = { value = 0.05 interest_group = ig:ig_armed_forces }
+        ai_chance = { base = 70 }
+    }
+
+    # Desmentir el rumor y purgar el alto mando
+    option = {
+        name = ca_costa_rica_events.714.b
+        global_var:cafm_hc_jose_manuel_quiros ?= { exile_character = yes }
+        add_modifier = { name = ca_authority_boost months = 12 }
+        ai_chance = { base = 30 }
+    }
+}
+
+ca_costa_rica_events.1001 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1001.t
+	desc = ca_costa_rica_events.1001.d
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		ca_walker_controls_nicaragua = yes
+		NOT = { has_war_with = c:NIC }
+	}
+	option = {
+		name = ca_costa_rica_events.1001.a
+		default_option = yes
+		ca_gn_declare_war = yes
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_costa_rica_events.1001.b
+		add_modifier = { name = ca_nationalist_fervor_military_modifier months = 12 }
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_costa_rica_events.1002 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1002.t
+	desc = ca_costa_rica_events.1002.d
+	event_image = { video = "europenorthamerica_before_the_battle" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_war_with = c:NIC
+		ca_walker_controls_nicaragua = yes
+	}
+	option = {
+		name = ca_costa_rica_events.1002.a
+		default_option = yes
+		add_modifier = { name = ca_nationalist_fervor_military_modifier months = 12 }
+		ca_gn_progress_add = { VALUE = 5 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1003 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1003.t
+	desc = ca_costa_rica_events.1003.d
+	event_image = { video = "europenorthamerica_before_the_battle" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_war_with = c:NIC
+		ca_walker_controls_nicaragua = yes
+	}
+	option = {
+		name = ca_costa_rica_events.1003.a
+		default_option = yes
+		add_modifier = { name = nic_heroe_nacional years = 5 }
+		ca_gn_progress_add = { VALUE = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1004 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1004.t
+	desc = ca_costa_rica_events.1004.d
+	event_image = { video = "unspecific_sick_in_hospital" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		any_scope_state = { state_region = s:STATE_COSTA_RICA }
+	}
+	immediate = {
+		s:STATE_COSTA_RICA = { start_harvest_condition_with_params = { type = disease_outbreak intensity = 4 duration = 16 } }
+	}
+	option = {
+		name = ca_costa_rica_events.1004.a
+		default_option = yes
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		add_modifier = { name = ca_generic_cholera_mod months = 12 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1005 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1005.t
+	desc = ca_costa_rica_events.1005.d
+	event_image = { video = "unspecific_steam_ship" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_war_with = c:NIC
+		ca_walker_controls_nicaragua = yes
+	}
+	option = {
+		name = ca_costa_rica_events.1005.a
+		default_option = yes
+		add_treasury = ca_money_medium
+		ca_gn_progress_add = { VALUE = 15 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1006 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1006.t
+	desc = ca_costa_rica_events.1006.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:NIC
+		NOT = { has_war_with = c:NIC }
+	}
+	option = {
+		name = ca_costa_rica_events.1006.a
+		default_option = yes
+		ca_canas_jerez = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1007 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1007.t
+	desc = ca_costa_rica_events.1007.d
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_juan_rafael_mora
+		OR = {
+			has_global_variable = ca_world_historic
+			ruler ?= { this = global_var:cafm_hc_juan_rafael_mora }
+		}
+		NOT = { has_global_variable = ca_mora_overthrown }
+	}
+	option = {
+		name = ca_costa_rica_events.1007.a
+		default_option = yes
+		ca_mora_overthrow = yes
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_costa_rica_events.1007.b
+		trigger = {
+			is_ai = no
+		}
+		add_modifier = { name = ca_state_of_siege months = 24 }
+		add_radicals = { value = medium_radicals strata = upper }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_costa_rica_events.1008 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1008.t
+	desc = ca_costa_rica_events.1008.d
+	flavor = ca_costa_rica_events.1008.f
+	event_image = { video = "southamerica_public_figure_assassination" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = ca_mora_overthrown
+	}
+	option = {
+		name = ca_costa_rica_events.1008.a
+		default_option = yes
+		ca_mora_executed = yes
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_costa_rica_events.1008.b
+		add_radicals = { value = small_radicals strata = upper }
+		add_modifier = { name = ca_civilian_supremacy months = 60 }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_costa_rica_events.1011 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1011.t
+	desc = ca_costa_rica_events.1011.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	immediate = {
+		ca_rl_open = yes
+	}
+	option = {
+		name = ca_costa_rica_events.1011.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = tomas_guardia TEMPLATE = cos_tomas_guardia_character_template RULER = yes }
+		add_modifier = { name = ca_p11_coup_regime years = 5 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1012 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1012.t
+	desc = ca_costa_rica_events.1012.d
+	event_image = { video = "middleeast_engineer_blueprint" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { has_variable = ca_cos_railway_contract }
+	}
+	option = {
+		name = ca_costa_rica_events.1012.a
+		default_option = yes
+		set_variable = ca_cos_railway_contract
+		ca_era_add_company = { C = company_northern_railway }
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		add_modifier = { name = ca_national_railway_mod years = 10 }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_costa_rica_events.1012.b
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_costa_rica_events.1013 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1013.t
+	desc = ca_costa_rica_events.1013.d
+	event_image = { video = "africa_construction_colony" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_variable = ca_cos_railway_contract
+	}
+	option = {
+		name = ca_costa_rica_events.1013.a
+		default_option = yes
+		set_variable = ca_rl_meta_propia
+		add_modifier = { name = ca_banana_concession_mod years = 20 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1021 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1021.t
+	desc = ca_costa_rica_events.1021.d
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_costa_rica_events.1021.a
+		default_option = yes
+		add_modifier = { name = ca_banana_concession_mod years = 20 }
+		add_modifier = { name = ca_foreign_monopoly_modifier years = 10 }
+		ca_us_pressure_add = { VALUE = 10 }
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = ca_costa_rica_events.1021.b
+		ig:ig_industrialists ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 20 }
+	}
+}
+
+ca_costa_rica_events.1022 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1022.t
+	desc = ca_costa_rica_events.1022.d
+	event_image = { video = "unspecific_devastation" }
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		any_scope_state = { state_region = s:STATE_COSTA_RICA }
+	}
+	immediate = {
+		set_variable = { name = ca_g16_93_cd days = 1825 }
+		s:STATE_COSTA_RICA = { start_harvest_condition_with_params = { type = earthquake intensity = 4 duration = 8 } }
+	}
+	option = {
+		name = ca_costa_rica_events.1022.a
+		default_option = yes
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_costa_rica_events.1022.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_COSTA_RICA }
+			add_devastation = 15
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+ca_costa_rica_events.1031 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1031.t
+	desc = ca_costa_rica_events.1031.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_costa_rica_events.1031.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = tinoco TEMPLATE = cafm_federico_tinoco RULER = yes }
+		add_modifier = { name = ca_p11_coup_regime years = 3 }
+		change_relations = { country = c:USA value = -20 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1032 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1032.t
+	desc = ca_costa_rica_events.1032.d
+	event_image = { video = "africa_public_protest" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_tinoco
+		OR = {
+			has_global_variable = ca_world_historic
+			ruler ?= { this = global_var:cafm_hc_tinoco }
+		}
+	}
+	option = {
+		name = ca_costa_rica_events.1032.a
+		default_option = yes
+		if = { limit = { has_global_variable = cafm_hc_tinoco } global_var:cafm_hc_tinoco = { exile_character = { exile_pool = ca_exile_pool } } }
+		add_modifier = { name = ca_new_constitution_mod years = 5 }
+		add_modifier = { name = ca_civilian_supremacy years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_costa_rica_events.1033 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1033.t
+	desc = ca_costa_rica_events.1033.d
+	event_image = { video = "africa_public_protest" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_modifier = ca_banana_concession_mod
+	}
+	option = {
+		name = ca_costa_rica_events.1033.a
+		default_option = yes
+		add_modifier = { name = ca_peasant_concessions years = 5 }
+		ig:ig_trade_unions ?= { add_modifier = { name = ca_ig_approval_up months = 36 } }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_costa_rica_events.1033.b
+		add_modifier = { name = ca_p11_martial_law months = 12 }
+		add_radicals = { value = medium_radicals strata = lower }
+		ai_chance = { base = 30 }
+	}
+}
+
+ca_costa_rica_events.1061 = {
+	type = country_event
+	placement = root
+	title = ca_costa_rica_events.1061.t
+	desc = ca_costa_rica_events.1061.d
+	event_image = { video = "africa_construction_colony" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_variable = ca_cos_railway_contract
+	}
+	option = {
+		name = ca_costa_rica_events.1061.a
+		default_option = yes
+		add_modifier = { name = ca_european_colony years = 10 }
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_costa_rica_events.1061.b
+		add_modifier = { name = ca_european_colony years = 5 }
+		add_radicals = { value = small_radicals strata = lower }
+		ai_chance = { base = 30 }
 	}
 }

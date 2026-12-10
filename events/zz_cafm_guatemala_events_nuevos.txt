@@ -402,6 +402,13 @@ ca_guatemala_events.13 = {
 		name = ca_guatemala_events.13.a
 		default_option = yes
 		set_variable = gua_carrera_en_la_capital
+		# CAFM 3 dic: la guerrilla de la Montana hace de Carrera un bandido social (habilita la orden de guerrilla de vanilla)
+		global_var:cafm_hc_carrera ?= {
+			if = {
+				limit = { NOT = { has_trait = social_bandit } }
+				add_trait = social_bandit
+			}
+		}
 		set_variable = gua_galvez_fallen
 		set_variable = gua_elec_1837_fired
 		ig:ig_rural_folk ?= { add_modifier = { name = ca_ig_approval_up_massive months = 36 } }

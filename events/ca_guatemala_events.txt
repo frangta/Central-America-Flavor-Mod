@@ -226,4 +226,632 @@ ca_guatemala_events.8 = {
         ig:ig_intelligentsia ?= { party = { add_momentum = momentum_large } }
     	ai_chance = { base = 10 } # F21
     }
-} 
+} 
+
+ca_guatemala_events.1001 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1001.t
+	desc = ca_guatemala_events.1001.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { has_global_variable = cafm_dead_carrera }
+	}
+	option = {
+		name = ca_guatemala_events.1001.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = carrera TEMPLATE = gua_rafael_carrera_character_template RULER = yes }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_guatemala_events.1001.b
+		trigger = {
+			is_ai = no
+		}
+		add_radicals = { value = small_radicals strata = lower }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_guatemala_events.1002 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1002.t
+	desc = ca_guatemala_events.1002.d
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_religion.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_guatemala_events.1002.a
+		default_option = yes
+		add_modifier = { name = ca_concordat years = 20 }
+		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_up months = 60 } }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_guatemala_events.1002.b
+		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down months = 36 } }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_guatemala_events.1003 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1003.t
+	desc = ca_guatemala_events.1003.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_carrera
+		ruler ?= { this = global_var:cafm_hc_carrera }
+	}
+	option = {
+		name = ca_guatemala_events.1003.a
+		default_option = yes
+		add_modifier = { name = ca_p11_coup_regime years = 10 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_guatemala_events.1003.b
+		trigger = {
+			is_ai = no
+		}
+		add_modifier = { name = ca_new_constitution_mod years = 5 }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_guatemala_events.1004 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1004.t
+	desc = ca_guatemala_events.1004.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:GBR
+		c:GBR = { any_scope_state = { state_region = s:STATE_GUATEMALA } }
+	}
+	option = {
+		name = ca_guatemala_events.1004.a
+		default_option = yes
+		set_global_variable = ca_gua_wyke_signed
+		change_relations = { country = c:GBR value = 20 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_guatemala_events.1004.b
+		s:STATE_GUATEMALA = { add_claim = root }
+		change_relations = { country = c:GBR value = -30 }
+		set_global_variable = ca_gua_belize_claimed
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_guatemala_events.1011 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1011.t
+	desc = ca_guatemala_events.1011.d
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { has_global_variable = cafm_dead_carrera }
+	}
+	immediate = {
+		cafm_cast_historical_death = { KEY = carrera }
+		set_global_variable = cafm_dead_carrera
+	}
+	option = {
+		name = ca_guatemala_events.1011.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = cerna TEMPLATE = gua_vicente_cerna_character_template RULER = yes }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_guatemala_events.1011.b
+		trigger = {
+			is_ai = no
+		}
+		add_radicals = { value = small_radicals strata = upper }
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 36 } }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_guatemala_events.1012 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1012.t
+	desc = ca_guatemala_events.1012.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	immediate = {
+		ca_rl_open = yes
+	}
+	option = {
+		name = ca_guatemala_events.1012.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = garcia_granados TEMPLATE = gua_miguel_garcia_granados_character_template RULER = yes }
+		cafm_spawn_or_transfer = { KEY = justo_rufino_barrios TEMPLATE = gua_barrios_character_template RULER = no }
+		add_modifier = { name = gua_restauracion_liberal years = 5 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1013 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1013.t
+	desc = ca_guatemala_events.1013.d
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_religion.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+		NOT = { has_variable = ca_rl_meta_propia }
+	}
+	option = {
+		name = ca_guatemala_events.1013.a
+		default_option = yes
+		set_variable = ca_rl_meta_propia
+		if = { limit = { has_modifier = ca_concordat } remove_modifier = ca_concordat }
+		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down months = 60 } }
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_up months = 36 } }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_guatemala_events.1013.b
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_guatemala_events.1014 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1014.t
+	desc = ca_guatemala_events.1014.d
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_agriculture.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+		NOT = { has_law = law_type:law_ca_mandamientos }
+	}
+	option = {
+		name = ca_guatemala_events.1014.a
+		default_option = yes
+		activate_law = law_type:law_ca_mandamientos
+		add_modifier = { name = gua_trabajo_forzoso years = 10 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_guatemala_events.1014.b
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_down months = 36 } }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_guatemala_events.1015 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1015.t
+	desc = ca_guatemala_events.1015.d
+	event_image = { video = "europenorthamerica_before_the_battle" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_justo_rufino_barrios
+		OR = {
+			has_global_variable = ca_world_historic
+			ruler ?= { this = global_var:cafm_hc_justo_rufino_barrios }
+		}
+	}
+	option = {
+		name = ca_guatemala_events.1015.a
+		default_option = yes
+		ca_barrios_dies = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1021 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1021.t
+	desc = ca_guatemala_events.1021.d
+	event_image = { video = "southamerica_election" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_guatemala_events.1021.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = reina_barrios TEMPLATE = cafm_jose_maria_reina_barrios RULER = yes }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1022 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1022.t
+	desc = ca_guatemala_events.1022.d
+	flavor = ca_guatemala_events.1022.f
+	event_image = { video = "southamerica_public_figure_assassination" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	immediate = {
+		cafm_cast_historical_death = { KEY = reina_barrios }
+		set_global_variable = cafm_dead_reina_barrios
+	}
+	option = {
+		name = ca_guatemala_events.1022.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = estrada_cabrera TEMPLATE = cafm_manuel_estrada_cabrera RULER = yes }
+		add_modifier = { name = ca_press_licensing years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1023 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1023.t
+	desc = ca_guatemala_events.1023.d
+	event_image = { video = "unspecific_devastation" }
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		any_scope_state = { state_region = s:STATE_GUATEMALA }
+	}
+	immediate = {
+		set_variable = { name = ca_g16_93_cd days = 1825 }
+		s:STATE_GUATEMALA = { start_harvest_condition_with_params = { type = earthquake intensity = 4 duration = 8 } }
+	}
+	option = {
+		name = ca_guatemala_events.1023.a
+		default_option = yes
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_GUATEMALA }
+			add_modifier = { name = ca_drought years = 3 }
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ca_guatemala_events.1023.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_GUATEMALA }
+			add_devastation = 20
+		}
+		add_radicals = { value = small_radicals strata = lower }
+		ai_chance = { base = 40 }
+	}
+}
+
+ca_guatemala_events.1024 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1024.t
+	desc = ca_guatemala_events.1024.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_estrada_cabrera
+		ruler ?= { this = global_var:cafm_hc_estrada_cabrera }
+	}
+	option = {
+		name = ca_guatemala_events.1024.a
+		default_option = yes
+		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
+		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1031 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1031.t
+	desc = ca_guatemala_events.1031.d
+	event_image = { video = "unspecific_devastation" }
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		any_scope_state = { state_region = s:STATE_GUATEMALA }
+	}
+	immediate = {
+		set_variable = { name = ca_g16_93_cd days = 1825 }
+		s:STATE_GUATEMALA = { start_harvest_condition_with_params = { type = earthquake intensity = 5 duration = 10 } }
+	}
+	option = {
+		name = ca_guatemala_events.1031.a
+		default_option = yes
+		add_treasury = { value = ca_money_medium multiply = -2 }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ca_guatemala_events.1031.b
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 40 }
+	}
+}
+
+ca_guatemala_events.1032 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1032.t
+	desc = ca_guatemala_events.1032.d
+	event_image = { video = "africa_public_protest" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_estrada_cabrera
+		OR = {
+			has_global_variable = ca_world_historic
+			ruler ?= { this = global_var:cafm_hc_estrada_cabrera }
+		}
+	}
+	option = {
+		name = ca_guatemala_events.1032.a
+		default_option = yes
+		if = { limit = { has_global_variable = cafm_hc_estrada_cabrera } global_var:cafm_hc_estrada_cabrera = { exile_character = { exile_pool = ca_exile_pool } } }
+		add_modifier = { name = ca_new_constitution_mod years = 5 }
+		if = { limit = { has_journal_entry = je_ca_patria_grande } ca_unity_change = { VALUE = 10 } }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1033 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1033.t
+	desc = ca_guatemala_events.1033.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_guatemala_events.1033.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = ubico TEMPLATE = cafm_jorge_ubico RULER = yes }
+		add_modifier = { name = ca_p11_coup_regime years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1034 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1034.t
+	desc = ca_guatemala_events.1034.d
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_agriculture.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_ubico
+		ruler ?= { this = global_var:cafm_hc_ubico }
+	}
+	option = {
+		name = ca_guatemala_events.1034.a
+		default_option = yes
+		add_modifier = { name = gua_trabajo_forzoso years = 10 }
+		add_radicals = { value = small_radicals strata = lower }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_guatemala_events.1051 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1051.t
+	desc = ca_guatemala_events.1051.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		exists = c:GBR
+		c:GBR = { any_scope_state = { state_region = s:STATE_GUATEMALA } }
+	}
+	option = {
+		name = ca_guatemala_events.1051.a
+		default_option = yes
+		s:STATE_GUATEMALA = { add_claim = root }
+		set_global_variable = ca_gua_belize_claimed
+		change_relations = { country = c:GBR value = -20 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_guatemala_events.1051.b
+		change_relations = { country = c:GBR value = 10 }
+		ai_chance = { base = 30 }
+	}
+}
+
+ca_guatemala_events.1052 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1052.t
+	desc = ca_guatemala_events.1052.d
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = ca_gua_wyke_signed
+		exists = c:GBR
+		c:GBR = { any_scope_state = { state_region = s:STATE_GUATEMALA } }
+	}
+	option = {
+		name = ca_guatemala_events.1052.a
+		default_option = yes
+		add_treasury = ca_money_medium
+		change_relations = { country = c:GBR value = 20 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ca_guatemala_events.1052.b
+		s:STATE_GUATEMALA = { add_claim = root }
+		set_global_variable = ca_gua_belize_claimed
+		change_relations = { country = c:GBR value = -20 }
+		ai_chance = { base = 50 }
+	}
+}
+
+ca_guatemala_events.1025 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1025.t
+	desc = ca_guatemala_events.1025.d
+	event_image = { video = "middleeast_engineer_blueprint" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_guatemala_events.1025.a
+		default_option = yes
+		ca_era_add_company = { C = company_irca }
+		add_modifier = { name = ca_national_railway_mod years = 10 }
+		ca_us_pressure_add = { VALUE = 5 }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_guatemala_events.1025.b
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_guatemala_events.1026 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1026.t
+	desc = ca_guatemala_events.1026.d
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_agriculture.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+	}
+	option = {
+		name = ca_guatemala_events.1026.a
+		default_option = yes
+		ca_era_add_company = { C = company_verapaz_coffee }
+		add_modifier = { name = ca_european_colony years = 10 }
+		add_radicals = { value = small_radicals strata = lower }
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = ca_guatemala_events.1026.b
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 20 }
+	}
+}
+
+ca_guatemala_events.1061 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1061.t
+	desc = ca_guatemala_events.1061.d
+	flavor = ca_guatemala_events.1061.f
+	event_image = { video = "unspecific_steam_ship" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		p:x2D4EB6.state ?= { owner = root }
+	}
+	option = {
+		name = ca_guatemala_events.1061.a
+		default_option = yes
+		set_variable = ca_colonia_santo_tomas
+		add_modifier = { name = ca_european_colony years = 20 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_guatemala_events.1061.b
+		ai_chance = { base = 30 }
+	}
+}
+
+ca_guatemala_events.1062 = {
+	type = country_event
+	placement = root
+	title = ca_guatemala_events.1062.t
+	desc = ca_guatemala_events.1062.d
+	event_image = { video = "unspecific_sick_in_hospital" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_variable = ca_colonia_santo_tomas
+	}
+	option = {
+		name = ca_guatemala_events.1062.a
+		default_option = yes
+		remove_variable = ca_colonia_santo_tomas
+		if = { limit = { has_modifier = ca_european_colony } remove_modifier = ca_european_colony }
+		ai_chance = { base = 100 }
+	}
+}

@@ -506,8 +506,8 @@ namespace = ca_central_america
 #ca_central_america.23: Separatism in Los Altos
 #ca_central_america.24: Opposition to secession
 #ca_central_america.25: Acceptance of secession
-#ca_central_america.26: Nicaragua declares independence on Arms * Conecta con je_ca_federalists_vs_separatists_situation
-#ca_central_america.27: Nicaragua declares independence Peaceful *Conecta con je_ca_federalists_vs_separatists_situation
+#ca_central_america.26: Costa Rica declares independence Peaceful (la cuestion de la independencia) *Conecta con je_ca_federalists_vs_separatists_situation
+#ca_central_america.27: Nicaragua declares independence Peaceful (la cuestion de la independencia) *Conecta con je_ca_federalists_vs_separatists_situation
 #ca_central_america.28: Nicaragua apply intervention *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.29: Costa Rica apply intervention *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.30: Honduras apply intervention *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
@@ -528,7 +528,7 @@ namespace = ca_central_america
 #ca_central_america.45: Costa Rica declares independence 15 November de 1838 *Conecta con je_historic_central_america_falls_apart y afecta frca_support_bar de UCA
 #ca_central_america.46: Nicaragua declares independence 30 de abril de 1838 *Conecta con je_historic_central_america_falls_apart y afecta frca_support_bar de UCA
 #ca_central_america.47: Guatemala declares independence 17 de abril de 1839 *Conecta con je_historic_central_america_falls_apart y afecta frca_support_bar de UCA
-#ca_central_america.48: Honduras declares independence 5 de noviembre de 1839 *Conecta con je_historic_central_america_falls_apart y afecta frca_support_bar de UCA
+#ca_central_america.48: Honduras declares independence 26 de octubre de 1838 *Conecta con je_historic_central_america_falls_apart y afecta frca_support_bar de UCA
 #ca_central_america.49: Honduras declares independence Peaceful Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 ####ca_central_america.50: El Salvador Beats to secessionists *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.51: El Salvador falls to secessionists *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
@@ -539,10 +539,10 @@ namespace = ca_central_america
 #ca_central_america.56: Los Altos Beats to secessionists *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.57: Los Altos falls to secessionists *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.58: Los Altos declares independence Peaceful *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
-#ca_central_america.59: Panama Beats to secessionists *Conecta con
-#ca_central_america.60: Panama falls to secessionists *Conecta con
+#ca_central_america.59: Panama se consolida (neutralidad o protector; .177) *Conecta con je_ca_central_american_states
+#ca_central_america.60: The Isthmus returns to New Granada (aviso a UCA o COS) *Conecta con ca_isthmus_return
 #ca_central_america.61: Panama declares independence Peaceful *Conecta con
-#ca_central_america.62: UCA's Panama declares independence Peaceful *Conecta con
+#ca_central_america.62: The Isthmus asks to join Central America *Conecta con ca_pnm_supported
 #ca_central_america.63: Civil war in Nicaragua *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.64: Nicaragua declares independence on Arms *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
 #ca_central_america.65: Civil war in Costa Rica *Conecta con je_ca_federalists_vs_separatists_situation y afecta frca_support_bar de UCA
@@ -578,8 +578,9 @@ namespace = ca_central_america
 #ca_central_america.96: Intervención Extranjera
 #ca_central_america.97: Tensiones Diplomáticas Fronterizas
 #ca_central_america.98: Modernización del Ejército vs. Caudillismo
-#ca_central_america.99:
-#ca_central_america.100:
+#ca_central_america.99: El Salvador declares independence (respuesta de la UCA; historico 1841) *Conecta con je_historic_central_america_falls_apart
+#ca_central_america.100: (libre; el antiguo "ascenso del caudillo" es ahora .88)
+#ca_central_america.177: Panama busca un protector (EE. UU. o Gran Bretana) *Lo lanza .59 b
 # CAFM F5 (grupo 1): la propuesta del periodico (mayo de 1836).
 # Pone la variable global ca_los_altos_question: 1 apoya · 2 censura · 3 rechaza (la lee .120).
 ca_central_america.1 = {
@@ -1143,12 +1144,21 @@ ca_central_america.6 = {
 	duration = 3
 
 	trigger = {
-		c:UCA ?= this
-		NOT = { exists = c:COS }
+		# CAFM 3 dic (b3): la crisis la recibe quien tenga Bocas: la UCA o, si ya existe, Costa Rica
+		OR = {
+			AND = {
+				c:UCA ?= this
+				NOT = { exists = c:COS }
+			}
+			AND = {
+				c:COS ?= this
+				NOT = { has_variable = ca_subditos_corona_fired } # la cadena de Bocas de Costa Rica ya la cubre
+			}
+		}
 		NOT = { has_global_variable = ca_bocas_intro_fired }
 		game_date >= 1836.2.1
 		game_date < 1837.1.1
-		p:x47C5F8.state.owner ?= c:UCA
+		p:x47C5F8.state.owner ?= this
 		exists = c:GBR
 		exists = c:CLM
 		OR = {
@@ -1158,7 +1168,6 @@ ca_central_america.6 = {
 	}
 	immediate = {
 		set_global_variable = ca_bocas_intro_fired
-		set_global_variable = bocas_del_toro_crisis_fired
 		set_global_variable = { name = ca_bocas_control value = 20 } # P4: control efectivo de Bocas
 	}
 	option = {
@@ -1186,7 +1195,7 @@ ca_central_america.6 = {
 		trigger = { gold_reserves >= ca_money_large }
 		add_treasury = { value = ca_money_large multiply = -1 }
 		ca_bocas_control_change = { VALUE = 35 }
-		ca_cohesion_change = { VALUE = -5 }
+		if = { limit = { c:UCA ?= this } ca_cohesion_change = { VALUE = -5 } }
 		c:GBR = { trigger_event = { id = ca_central_america.7 days = 60 } }
 		c:CLM = { trigger_event = { id = ca_central_america.8 days = 320 } }
 		ai_chance = { base = 15 }
@@ -1195,7 +1204,7 @@ ca_central_america.6 = {
 		name = ca_central_america.6.opt_d
 		set_global_variable = ca_bocas_native_pact
 		ca_bocas_control_change = { VALUE = 15 }
-		ca_cohesion_change = { VALUE = -5 }
+		if = { limit = { c:UCA ?= this } ca_cohesion_change = { VALUE = -5 } }
 		c:GBR = { trigger_event = { id = ca_central_america.7 days = 60 } }
 		c:CLM = { trigger_event = { id = ca_central_america.8 days = 320 } }
 		ai_chance = { base = 15 }
@@ -1240,6 +1249,7 @@ ca_central_america.7 = {
 		default_option = yes
 		set_global_variable = ca_bocas_gbr_decided
 		c:UCA ?= { change_relations = { country = root value = 10 } }
+		c:COS ?= { change_relations = { country = root value = 10 } }
 		ai_chance = { base = 80 }
 	}
 	option = {
@@ -1249,6 +1259,7 @@ ca_central_america.7 = {
 			limit = {
 			OR = {
 				p:x47C5F8.state.owner ?= c:UCA
+				p:x47C5F8.state.owner ?= c:COS # CAFM 3 dic (b3)
 				p:x47C5F8.state.owner ?= c:PP1
 			}
 			NOT = { ca_bocas_control_high = yes } # P4: con control alto la usurpacion fracasa
@@ -1259,7 +1270,6 @@ ca_central_america.7 = {
 				provinces = { x47C5F8 }
 			}
 		}
-			set_global_variable = ca_bocas_taken_gbr
 			if = {
 				limit = { c:UCA ?= { has_journal_entry = je_ca_british_debt } }
 				c:UCA = { add_treasury = { value = ca_money_medium } }
@@ -1269,6 +1279,7 @@ ca_central_america.7 = {
 				change_relations = { country = root value = -30 }
 				ca_frca_bar_minor_down = yes
 			}
+			c:COS ?= { change_relations = { country = root value = -30 } }
 		}
 		else = {
 		s:STATE_PANAMA = { add_claim = root }
@@ -1306,6 +1317,7 @@ ca_central_america.8 = {
 			limit = {
 			OR = {
 				p:x47C5F8.state.owner ?= c:UCA
+				p:x47C5F8.state.owner ?= c:COS # CAFM 3 dic (b3)
 				p:x47C5F8.state.owner ?= c:PP1
 			}
 			NOT = { ca_bocas_control_high = yes } # P4: con control alto la usurpacion fracasa
@@ -1318,6 +1330,10 @@ ca_central_america.8 = {
 		}
 			set_global_variable = ca_bocas_taken_clm
 			c:UCA ?= {
+				change_relations = { country = root value = -30 }
+				trigger_event = { id = ca_central_america.12 days = 15 }
+			}
+			c:COS ?= {
 				change_relations = { country = root value = -30 }
 				trigger_event = { id = ca_central_america.12 days = 15 }
 			}
@@ -1335,6 +1351,7 @@ ca_central_america.8 = {
 		name = ca_central_america.8.b
 		set_global_variable = ca_bocas_clm_decided
 		c:UCA ?= { change_relations = { country = root value = -10 } }
+		c:COS ?= { change_relations = { country = root value = -10 } }
 		ai_chance = { base = 20 }
 	}
 }
@@ -1353,26 +1370,33 @@ ca_central_america.9 = {
 	duration = 3
 
 	trigger = {
-		c:UCA ?= this
-		NOT = { exists = c:COS }
+		# CAFM 3 dic (b3): la crisis la recibe quien tenga Bocas: la UCA o, si ya existe, Costa Rica
+		OR = {
+			AND = {
+				c:UCA ?= this
+				NOT = { exists = c:COS }
+			}
+			AND = {
+				c:COS ?= this
+				NOT = { has_variable = ca_subditos_corona_fired } # la cadena de Bocas de Costa Rica ya la cubre
+			}
+		}
 		NOT = { has_variable = ca_bocas_9_fired }
 		game_date >= 1836.5.30
-		p:x47C5F8.state.owner ?= c:UCA
+		p:x47C5F8.state.owner ?= this
 	}
 	option = {
 		name = ca_central_america.9.a
 		default_option = yes
 		set_variable = ca_bocas_9_fired
-		set_global_variable = ca_bocas_galindo
 		p:x47C5F8.state ?= { add_modifier = { name = ca_direct_administration_modifier months = 60 } }
-		ca_frca_bar_minor_up = yes
+		if = { limit = { c:UCA ?= this } ca_frca_bar_minor_up = yes }
 		ai_chance = { base = 60
 		modifier = { trigger = { has_variable = frca_ai_historic } add = 500 } }
 	}
 	option = {
 		name = ca_central_america.9.b
 		set_variable = ca_bocas_9_fired
-		set_global_variable = ca_bocas_galindo
 		create_country = {
 			tag = PP1
 			origin = root
@@ -1397,7 +1421,7 @@ ca_central_america.9 = {
 			}
 		}
 		change_infamy = 5
-		ca_frca_bar_moderate_down = yes
+		if = { limit = { c:UCA ?= this } ca_frca_bar_moderate_down = yes }
 		ai_chance = { base = 40
 		modifier = { trigger = { has_variable = frca_ai_historic } factor = 0 } }
 	}
@@ -1409,7 +1433,21 @@ ca_central_america.10 = {
 	type = country_event
 	placement = root
 	title = ca_central_america.10.t
-	desc = ca_central_america.10.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_central_america.10.d
+				trigger = {
+					has_global_variable = cafm_hc_galindo
+					c:PP1 ?= { ruler ?= global_var:cafm_hc_galindo }
+				}
+			}
+			triggered_desc = {
+				desc = ca_central_america.10.d_generic
+				trigger = { always = yes }
+			}
+		}
+	}
 	flavor = ca_central_america.10.f
 	event_image = { video = "africa_construction_colony" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -1417,12 +1455,15 @@ ca_central_america.10 = {
 	duration = 3
 
 	trigger = {
-		c:UCA ?= this
+		# CAFM 3 dic (b3): la recibe quien tenga a PP1 como subdito: la UCA o Costa Rica
+		OR = {
+			c:UCA ?= this
+			c:COS ?= this
+		}
 		NOT = { has_variable = ca_bocas_10_fired }
 		game_date >= 1837.1.1
-		c:PP1 ?= { is_subject_of = c:UCA }
-		has_global_variable = cafm_hc_galindo
-		c:PP1.ruler ?= global_var:cafm_hc_galindo
+		c:PP1 ?= { is_subject_of = root }
+		# CAFM 3 dic (b1): ya no exige que Galindo sea el gobernante de PP1 (podia no haber aparecido el 30 may 1836 y el evento no salia nunca)
 	}
 	option = {
 		name = ca_central_america.10.a
@@ -1470,7 +1511,10 @@ ca_central_america.11 = {
 			triggered_desc = {
 				desc = ca_central_america.11.d
 				trigger = {
-					c:UCA ?= this
+					OR = {
+						c:UCA ?= this
+						c:COS ?= this
+					}
 				}
 			}
 			triggered_desc = {
@@ -1490,6 +1534,7 @@ ca_central_america.11 = {
 	trigger = {
 		OR = {
 			c:UCA ?= this
+			c:COS ?= this # CAFM 3 dic (b3): Costa Rica si tiene Bocas
 			c:GBR ?= this
 			c:CLM ?= this
 			c:USA ?= this
@@ -1501,31 +1546,37 @@ ca_central_america.11 = {
 		name = ca_central_america.11.uca_a
 		default_option = yes
 		trigger = {
-			c:UCA ?= this
+			OR = {
+				c:UCA ?= this
+				c:COS ?= this
+			}
 		}
 		set_variable = ca_bocas_11_fired
 		c:PP1 ?= {
 			if = {
-				limit = { is_subject_of = c:UCA }
-				c:UCA = { remove_diplomatic_pact = { country = c:PP1 type = ca_dependency } }
+				limit = { is_subject_of = root }
+				root = { remove_diplomatic_pact = { country = c:PP1 type = ca_dependency } }
 				make_independent = yes
 			}
 		}
-		s:STATE_PANAMA = { add_claim = c:UCA }
+		s:STATE_PANAMA = { add_claim = root }
 		ai_chance = { base = 50
 		modifier = { trigger = { has_variable = frca_ai_historic } add = 500 } }
 	}
 	option = {
 		name = ca_central_america.11.uca_b
 		trigger = {
-			c:UCA ?= this
+			OR = {
+				c:UCA ?= this
+				c:COS ?= this
+			}
 		}
 		set_variable = ca_bocas_11_fired
 		if = {
 			limit = { var:ca_bocas_aid >= 2 }
 			set_global_variable = ca_bocas_secured
 			c:PP1 ?= { add_modifier = { name = ca_bocas_federal_protection months = 60 } }
-			ca_frca_bar_minor_up = yes
+			if = { limit = { c:UCA ?= this } ca_frca_bar_minor_up = yes }
 		}
 		else = {
 			custom_tooltip = ca_central_america.11.weak_tt
@@ -1556,17 +1607,13 @@ ca_central_america.11 = {
 				NOT = { is_subject_of = c:CLM }
 			}
 			}
-			c:PP1 = {
-				if = {
-					limit = { is_subject_of = c:UCA }
-					c:UCA = { remove_diplomatic_pact = { country = c:PP1 type = ca_dependency } }
-				}
-			}
+			ca_bocas_pp1_free = yes # CAFM 3 dic (b3): UCA o Costa Rica
 			create_diplomatic_pact = {
 				country = c:PP1
 				type = protectorate
 			}
 			c:UCA ?= { change_relations = { country = root value = -30 } }
+			c:COS ?= { change_relations = { country = root value = -30 } }
 		}
 		else = {
 			custom_tooltip = ca_central_america.11.too_late_tt
@@ -1594,6 +1641,10 @@ ca_central_america.11 = {
 				change_relations = { country = root value = -30 }
 				trigger_event = { id = ca_central_america.12 days = 15 }
 			}
+			c:COS ?= {
+				change_relations = { country = root value = -30 }
+				trigger_event = { id = ca_central_america.12 days = 15 }
+			}
 		}
 		else = {
 			custom_tooltip = ca_central_america.11.too_late_tt
@@ -1609,6 +1660,7 @@ ca_central_america.11 = {
 		set_variable = ca_bocas_11_fired
 		c:PP1 ?= { change_relations = { country = root value = 30 } }
 		c:UCA ?= { change_relations = { country = root value = 20 } }
+		c:COS ?= { change_relations = { country = root value = 20 } }
 		ai_chance = { base = 20 }
 	}
 	option = {
@@ -1626,7 +1678,6 @@ ca_central_america.11 = {
 		}
 		set_variable = ca_bocas_11_fired
 		c:PP1 ?= { change_relations = { country = root value = 40 } }
-		set_global_variable = ca_bocas_usa_treaty
 		ai_chance = { base = 20 }
 	}
 }
@@ -1645,8 +1696,17 @@ ca_central_america.12 = {
 	duration = 3
 
 	trigger = {
-		c:UCA ?= this
-		NOT = { exists = c:COS }
+		# CAFM 3 dic (b3): la recibe quien tenia Bocas: la UCA o, si ya existe, Costa Rica
+		OR = {
+			AND = {
+				c:UCA ?= this
+				NOT = { exists = c:COS }
+			}
+			AND = {
+				c:COS ?= this
+				NOT = { has_variable = ca_subditos_corona_fired } # la cadena de Bocas de Costa Rica ya la cubre
+			}
+		}
 		NOT = { has_variable = ca_bocas_12_fired }
 		p:x47C5F8.state.owner ?= c:CLM
 	}
@@ -1654,17 +1714,20 @@ ca_central_america.12 = {
 		name = ca_central_america.12.a
 		default_option = yes
 		set_variable = ca_bocas_12_fired
-		s:STATE_PANAMA = { add_claim = c:UCA }
+		s:STATE_PANAMA = { add_claim = root }
 		add_modifier = { name = ca_humiliated_federation_modifier months = 24 }
-		ca_frca_bar_minor_down = yes
-		ca_frca_loyalty_down = { TAG = cos }
+		if = {
+			limit = { c:UCA ?= this }
+			ca_frca_bar_minor_down = yes
+			ca_frca_loyalty_down = { TAG = cos }
+		}
 		ai_chance = { base = 70
 		modifier = { trigger = { has_variable = frca_ai_historic } add = 500 } }
 	}
 	option = {
 		name = ca_central_america.12.b
 		set_variable = ca_bocas_12_fired
-		s:STATE_PANAMA = { add_claim = c:UCA }
+		s:STATE_PANAMA = { add_claim = root }
 		create_diplomatic_play = {
 			name = ca_bocas_recovery_play
 			target_state = s:STATE_PANAMA.region_state:CLM
@@ -1712,53 +1775,8 @@ ca_central_america.13 = {
 		ca_dissolution_vainilla = yes
 		}
 		
-		# --- LOS ALTOS (ALT) sin Soconusco ---
-		if = {
-		    limit = {
-		        NOT = { has_variable = quetzaltenango_integrate_soconusco }
-		        NOT = { exists = c:ALT }
-		        #p:x42124E = { owner = UCA }
-		    }
-		    create_country = {
-		        tag = ALT
-		        origin = ROOT
-		        province = p:x42124E
-		        province = p:x78C465
-		        province = p:xD9BEFE
-		        province = p:xBD8628                
-		        on_created = {
-		            ca_liberate_losaltos_effect = yes
-					set_variable = { name = ca_secession_country }
-		        }
-		    }
-			c:ALT = { make_independent = yes }
-		}
-		
-		
-		
-		# --- LOS ALTOS (ALT) con Soconusco ---
-		if = {
-		    limit = {
-		        has_variable = quetzaltenango_integrate_soconusco
-		        NOT = { exists = c:ALT }
-		        exists = s:STATE_CHIAPAS.region_state:UCA
-		        NOT = { scope:capital_region_scope = s:STATE_CHIAPAS }
-		    }
-		    create_country = {
-		        tag = ALT
-		        origin = ROOT
-		        state = s:STATE_CHIAPAS.region_state:UCA
-		        province = p:x42124E
-		        province = p:x78C465
-		        province = p:xD9BEFE
-		        province = p:xBD8628                
-		        on_created = {
-		            ca_liberate_losaltos_effect = yes
-					set_variable = { name = ca_secession_country }
-		        }
-		    }
-			c:ALT = { make_independent = yes }
-		}
+		# CAFM 3 dic: Los Altos ya no se crea aqui. Solo nace por su propia cadena (.2/.3 como miembro, .4 como rebelion;
+		# grupo 1). Si existe como miembro, ca_all_indepedient lo libera. Se quitaron las dos ramas (con y sin Soconusco).
 
         # --- SOCONUSCO (CIP) ---
         if = {
@@ -1766,6 +1784,12 @@ ca_central_america.13 = {
 				NOT = { exists = c:CIP }
                 exists = s:STATE_CHIAPAS.region_state:UCA
                 NOT = { scope:capital_region_scope = s:STATE_CHIAPAS }
+				# CAFM 3 dic: create_country quitaria las provincias a quien las tenga (Mexico); solo si son todas de la UCA
+				p:x1030C0 = { owner = root }
+				p:x4DBDE9 = { owner = root }
+				p:xD03040 = { owner = root }
+				p:xA087F6 = { owner = root }
+				p:x8E26C5 = { owner = root }
             }
             s:STATE_CHIAPAS = {
                 add_homeland = cu:chiapanecan
@@ -1782,75 +1806,50 @@ ca_central_america.13 = {
                 on_created = {                   
 					set_variable = is_soconosco
 					set_variable = { name = ca_secession_country }
+					set_variable = { name = ca_dissolution13_country } # CAFM 3 dic (.13 punto 2): marca propia, solo los paises creados aqui
                 }
             }
 			c:CIP = { make_independent = yes }
         }   
             
-        # --- GUATEMALA (GUA) sin Soconusco ---
+        # --- GUATEMALA (GUA) ---
+        # CAFM 3 dic: se quito la rama "con Soconusco" (codigo muerto: guatemala_integrate_soconusco solo existe
+        # cuando Guatemala ya es independiente) y `scope:scope_GUA`, que no se guardaba nunca.
         if = {
             limit = {
                 exists = s:STATE_GUATEMALA.region_state:UCA
                 NOT = { scope:capital_region_scope = s:STATE_GUATEMALA }
-                NOT = { has_variable = guatemala_integrate_soconusco }
             }
             s:STATE_GUATEMALA = {
                 add_homeland = cu:guatemalan
-                remove_homeland = cu:central_american   
-            }            
-            create_country = {
-                tag = GUA
-                origin = ROOT
-                state = s:STATE_GUATEMALA.region_state:UCA
-                province = p:x31E49A
-				province = p:x40B001 
-				province = p:xCE98DE
-                on_created = {
-                    add_primary_culture = cu:guatemalan
-                    remove_primary_culture = cu:central_american
-                    ca_liberate_guatemala_effect = yes
-					set_variable = { name = ca_secession_country }
-                }
-            }
-			c:GUA = { make_independent = yes }
-        }
-
-        # --- GUATEMALA (GUA) con Soconusco ---
-        if = {
-            limit = {
-                exists = s:STATE_GUATEMALA.region_state:UCA
-                NOT = { scope:capital_region_scope = s:STATE_GUATEMALA }
-                has_variable = guatemala_integrate_soconusco
-            }
-            s:STATE_GUATEMALA = {
-                add_homeland = cu:guatemalan
-                remove_homeland = cu:central_american   
+                remove_homeland = cu:central_american
             }
             create_country = {
                 tag = GUA
                 origin = ROOT
                 state = s:STATE_GUATEMALA.region_state:UCA
-				province = p:x31E49A
-				province = p:x40B001 
-				province = p:xCE98DE
                 on_created = {
                     add_primary_culture = cu:guatemalan
                     remove_primary_culture = cu:central_american
                     ca_liberate_guatemala_effect = yes
 					set_variable = { name = ca_secession_country }
+					set_variable = { name = ca_dissolution13_country } # CAFM 3 dic (.13 punto 2): marca propia, solo los paises creados aqui
                 }
             }
 			c:GUA = { make_independent = yes }
-            # Traspaso oficial de Soconusco a GUA
-            if = {
-                limit = { exists = s:STATE_CHIAPAS.region_state:GUA }
-                s:STATE_CHIAPAS = { 
-                    set_owner_of_provinces = {
-                        country = scope:scope_GUA
-                        provinces = { x1030C0 x4DBDE9 xD03040 xA087F6 x8E26C5 }
-                    }
-                }
-            }
+			# CAFM 3 dic: las tres provincias guatemaltecas del estado de Chiapas, solo las que tenga la UCA
+			if = {
+				limit = { p:x31E49A = { owner = root } }
+				s:STATE_CHIAPAS = { set_owner_of_provinces = { country = c:GUA provinces = { x31E49A } } }
+			}
+			if = {
+				limit = { p:x40B001 = { owner = root } }
+				s:STATE_CHIAPAS = { set_owner_of_provinces = { country = c:GUA provinces = { x40B001 } } }
+			}
+			if = {
+				limit = { p:xCE98DE = { owner = root } }
+				s:STATE_CHIAPAS = { set_owner_of_provinces = { country = c:GUA provinces = { xCE98DE } } }
+			}
         }
 
 
@@ -1873,6 +1872,7 @@ ca_central_america.13 = {
                     remove_primary_culture = cu:central_american
                     ca_liberate_honduras_effect = yes
 					set_variable = { name = ca_secession_country }
+					set_variable = { name = ca_dissolution13_country } # CAFM 3 dic (.13 punto 2): marca propia, solo los paises creados aqui
                 }
             }
 			c:HON = { make_independent = yes }
@@ -1892,21 +1892,30 @@ ca_central_america.13 = {
                 tag = COS
                 origin = ROOT
                 state = s:STATE_COSTA_RICA.region_state:UCA
-				province = p:x47C5F8
                 on_created = {
                     add_primary_culture = cu:costa_rican
                     remove_primary_culture = cu:central_american
                     ca_liberate_costarica_effect = yes
 					set_variable = { name = ca_secession_country }
-					c:COS ?= {
-			        create_diplomatic_pact = {
-			        country = c:RDT
-			        type = ca_autonomous_province
-			        }
-		            }
+					set_variable = { name = ca_dissolution13_country } # CAFM 3 dic (.13 punto 2): marca propia, solo los paises creados aqui
+					# CAFM 3 dic (.13 punto 4): solo si Talamanca existe todavia (si ya fue anexada, el pacto daba error)
+					if = {
+						limit = { exists = c:RDT }
+						c:COS ?= {
+							create_diplomatic_pact = {
+								country = c:RDT
+								type = ca_autonomous_province
+							}
+						}
+					}
                 }
             }
 			c:COS = { make_independent = yes }
+			# CAFM 3 dic: Bocas del Toro (p:x47C5F8) pasa a Costa Rica solo si es de la UCA (antes se la quitaba a quien la tuviera)
+			if = {
+				limit = { p:x47C5F8 = { owner = root } }
+				s:STATE_PANAMA = { set_owner_of_provinces = { country = c:COS provinces = { x47C5F8 } } }
+			}
         }
 
         # --- EL SALVADOR (ELS) ---
@@ -1928,6 +1937,7 @@ ca_central_america.13 = {
                     remove_primary_culture = cu:central_american
                     ca_liberate_elsalvador_effect = yes
 					set_variable = { name = ca_secession_country }
+					set_variable = { name = ca_dissolution13_country } # CAFM 3 dic (.13 punto 2): marca propia, solo los paises creados aqui
                 }
             }
 			c:ELS = { make_independent = yes }
@@ -1952,6 +1962,7 @@ ca_central_america.13 = {
                     remove_primary_culture = cu:central_american
                     ca_liberate_nicaragua_effect = yes
 					set_variable = { name = ca_secession_country }
+					set_variable = { name = ca_dissolution13_country } # CAFM 3 dic (.13 punto 2): marca propia, solo los paises creados aqui
                 }
             }
 			c:NIC = { make_independent = yes }
@@ -2062,7 +2073,7 @@ ca_central_america.13 = {
         }
         
         every_country = {
-            limit = { has_variable = ca_secession_country }
+            limit = { has_variable = ca_dissolution13_country }
 			change_relations = {
 				country = ROOT
 				value = 20
@@ -2076,7 +2087,10 @@ ca_central_america.13 = {
             }
         }
 		ca_remove_setup_ig_ideologies_post_uca = yes
-    	ai_chance = { base = 90 } # F21
+    	ai_chance = {
+			base = 90 # F21
+			modifier = { trigger = { ca_frca_ai_historic = yes } add = 1000 } # CAFM 3 dic
+		}
     }
 
     # ========================================================
@@ -2085,7 +2099,6 @@ ca_central_america.13 = {
     option = { 
         name = ca_central_america.13.b
         add_journal_entry = { type = je_ca_patria_grande } # F12: antes el diario vanilla je_reunify_central_america
-        hidden_effect = { ca_remove_ideological_strongholds_effect = yes }
 		if = { limit = { scope:capital_region_scope = s:STATE_NICARAGUA } change_tag= NIC }
         if = { limit = { scope:capital_region_scope = s:STATE_SAN_SALVADOR } change_tag= ELS }
         if = { limit = { scope:capital_region_scope = s:STATE_COSTA_RICA } change_tag= COS }
@@ -2094,19 +2107,21 @@ ca_central_america.13 = {
         
         # Odio, guerra y reclamos sobre los separatistas
              every_country = {
-                limit = { has_variable = ca_secession_country }
+                limit = { has_variable = ca_dissolution13_country }
                 change_relations = { country = ROOT value = -50 }
                 # La Región Estatal reclama para la UCA (ROOT)
 				capital = {
-				        state_region = {
-				        	add_claim = ROOT
-				        	add_devastation = 25
-				        }
+					add_devastation = 25 # CAFM 3 dic: la devastacion va en el estado, no en la region
+					state_region = { add_claim = ROOT }
                 }
                 
 
             }
-    	ai_chance = { base = 10 } # F21
+		ca_remove_setup_ig_ideologies_post_uca = yes # CAFM 3 dic: la A ya lo hacia; el pais ya no es la UCA en ninguna de las dos
+    	ai_chance = {
+			base = 10 # F21
+			modifier = { trigger = { ca_frca_ai_historic = yes } add = -1000 } # CAFM 3 dic: la IA historica acepta la disolucion
+		}
     }
 }
 ## The Livingston Penal Code
@@ -2193,15 +2208,27 @@ ca_central_america.15 = {
 				save_scope_as = ca_cholera_gua
 			}
 		}
+		# CAFM 6 dic: el colera tambien como condicion de cosecha de vanilla (se ve en el mapa)
+		if = {
+			limit = { exists = scope:ca_cholera_gua }
+			scope:ca_cholera_gua.state_region = { start_harvest_condition_with_params = { type = disease_outbreak intensity = 3 duration = 12 } }
+		}
 	}
 	option = {
 		name = ca_central_america.15.a
 		default_option = yes
 		scope:ca_cholera_gua = {
-			add_modifier = { name = uca_cholera days = 365 }
+			add_modifier = { name = uca_cholera days = 180 }
 			add_modifier = { name = uca_quarantine days = 370 }
 		}
-		set_global_variable = ca_carrera_revolt_seed
+		# CAFM i1: si la federacion rechazo los Codigos Livingston (.14 b), el colera no siembra
+		# la revuelta de Carrera (la Reaccion catolica de los campesinos no arranca por esta via)
+		if = {
+			limit = {
+				NOT = { c:UCA ?= { has_variable = ca_livingston_rejected } }
+			}
+			set_global_variable = ca_carrera_revolt_seed
+		}
 		if = {
 			limit = { c:UCA ?= this }
 			ca_frca_loyalty_down = { TAG = gua }
@@ -2217,7 +2244,7 @@ ca_central_america.15 = {
 	option = {
 		name = ca_central_america.15.b
 		scope:ca_cholera_gua = {
-			add_modifier = { name = uca_cholera days = 365 }
+			add_modifier = { name = uca_cholera days = 180 }
 			add_radicals_in_state = { value = 0.15 pop_type = peasants }
 		}
 		ai_chance = { base = 30
@@ -2226,7 +2253,7 @@ ca_central_america.15 = {
 	option = {
 		name = ca_central_america.15.c
 		scope:ca_cholera_gua = {
-			add_modifier = { name = uca_cholera days = 365 }
+			add_modifier = { name = uca_cholera days = 180 }
 			add_modifier = { name = ca_cholera_clergy days = 365 }
 		}
 		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
@@ -2250,6 +2277,7 @@ ca_central_america.16 = {
 	duration = 3
 
 	trigger = {
+		ca_is_ca_national_country = yes # CAFM i2: solo paises centroamericanos
 		game_date >= 1836.1.1
 		game_date < 1880.1.1
 		has_law = law_type:law_no_health_system
@@ -2267,6 +2295,11 @@ ca_central_america.16 = {
 			}
 			save_scope_as = ca_cholera_state
 		}
+		# CAFM 6 dic: el colera tambien como condicion de cosecha de vanilla (se ve en el mapa)
+		if = {
+			limit = { exists = scope:ca_cholera_state }
+			scope:ca_cholera_state.state_region = { start_harvest_condition_with_params = { type = disease_outbreak intensity = 3 duration = 12 } }
+		}
 	}
 	option = {
 		name = ca_central_america.16.a
@@ -2274,7 +2307,7 @@ ca_central_america.16 = {
 		ca_generic_cholera_cooldown = yes
 		scope:ca_cholera_state = {
 			set_variable = { name = ca_generic_cholera days = 365 }
-			add_modifier = { name = ca_generic_cholera_mod days = 365 }
+			add_modifier = { name = ca_generic_cholera_mod days = 180 }
 			add_modifier = { name = uca_quarantine days = 370 }
 		}
 		ai_chance = { base = 50 }
@@ -2284,7 +2317,7 @@ ca_central_america.16 = {
 		ca_generic_cholera_cooldown = yes
 		scope:ca_cholera_state = {
 			set_variable = { name = ca_generic_cholera days = 365 }
-			add_modifier = { name = ca_generic_cholera_mod days = 365 }
+			add_modifier = { name = ca_generic_cholera_mod days = 180 }
 			add_radicals_in_state = { value = 0.1 pop_type = peasants }
 		}
 		ai_chance = { base = 50 }
@@ -2306,6 +2339,7 @@ ca_central_america.17 = {
 	cooldown = { months = 4 }
 
 	trigger = {
+		ca_is_ca_national_country = yes # CAFM i2: solo paises centroamericanos
 		any_scope_state = {
 				region = sr:region_central_america
 				has_variable = ca_generic_cholera
@@ -2335,13 +2369,18 @@ ca_central_america.17 = {
 				save_scope_as = ca_cholera_spread
 			}
 		}
+		# CAFM 6 dic: el colera tambien como condicion de cosecha de vanilla (se ve en el mapa)
+		if = {
+			limit = { exists = scope:ca_cholera_spread }
+			scope:ca_cholera_spread.state_region = { start_harvest_condition_with_params = { type = disease_outbreak intensity = 3 duration = 12 } }
+		}
 	}
 	option = {
 		name = ca_central_america.17.a
 		default_option = yes
 		scope:ca_cholera_spread = {
 			set_variable = { name = ca_generic_cholera days = 365 }
-			add_modifier = { name = ca_generic_cholera_mod days = 365 }
+			add_modifier = { name = ca_generic_cholera_mod days = 180 }
 		}
 		ai_chance = { base = 50 }
 	}
@@ -2349,7 +2388,7 @@ ca_central_america.17 = {
 		name = ca_central_america.17.b
 		scope:ca_cholera_spread = {
 			set_variable = { name = ca_generic_cholera days = 365 }
-			add_modifier = { name = ca_generic_cholera_mod days = 365 }
+			add_modifier = { name = ca_generic_cholera_mod days = 180 }
 		}
 		every_scope_state = {
 			limit = {
@@ -2364,7 +2403,7 @@ ca_central_america.17 = {
 
 
 ## Separatism in Costa Rica
-# CAFM F6 (grupo 4): separatismo en Costa Rica (paso 1). Fecha historica 1838.9.15; paso 2 1838.11.15.
+# CAFM F6 (grupo 4): separatismo en Costa Rica (paso 1). Fecha historica 1838.9.14; paso 2 1838.11.14 (Asamblea, 14 nov 1838).
 # V1 (la UCA): el estado sigue siendo provincia de la UCA; se crea como subdito de la IA.
 # V2 (el estado): ya es miembro (jugador o IA); no sale si eligio apoyar a los separatistas.
 ca_central_america.18 = {
@@ -2403,15 +2442,15 @@ ca_central_america.18 = {
 					# Historico (IA 80 %): en su fecha, sin exigir lealtad baja
 					AND = {
 						ca_frca_ai_historic = yes
-						game_date >= 1838.9.15
+						game_date >= 1838.9.14
 					}
 					# Dinamico (jugador o IA 20 %): fecha, lealtad <= 1 y ventana hasta el paso 2
 					AND = {
 						NOT = { ca_frca_ai_historic = yes }
 						NOT = { c:UCA ?= { has_variable = frca_press_watch } } # F9: prensa vigilada
-						game_date >= 1838.9.15
+						game_date >= 1838.9.14
 						OR = {
-							game_date < 1838.11.15
+							game_date < 1838.11.14
 							c:UCA ?= { has_variable = frca_sep_negotiated_cos }
 						}
 						NOT = { c:UCA ?= { has_variable = frca_sep_cooldown_cos } }
@@ -2429,15 +2468,15 @@ ca_central_america.18 = {
 					# Historico (IA 80 %): en su fecha, sin exigir lealtad baja
 					AND = {
 						ca_frca_ai_historic = yes
-						game_date >= 1838.9.15
+						game_date >= 1838.9.14
 					}
 					# Dinamico (jugador o IA 20 %): fecha, lealtad <= 1 y ventana hasta el paso 2
 					AND = {
 						NOT = { ca_frca_ai_historic = yes }
 						NOT = { c:UCA ?= { has_variable = frca_press_watch } } # F9: prensa vigilada
-						game_date >= 1838.9.15
+						game_date >= 1838.9.14
 						OR = {
-							game_date < 1838.11.15
+							game_date < 1838.11.14
 							c:UCA ?= { has_variable = frca_sep_negotiated_cos }
 						}
 						NOT = { c:UCA ?= { has_variable = frca_sep_cooldown_cos } }
@@ -3160,7 +3199,7 @@ ca_central_america.21 = {
 }
 
 ## Separatism in El Salvador
-# CAFM F6 (grupo 4): separatismo en El Salvador (paso 1). Fecha historica 1840.11.30; paso 2 1841.1.30.
+# CAFM F6 (grupo 4): separatismo en El Salvador (paso 1). Fecha historica 1840.12.2; paso 2 1841.2.2 (Asamblea Constituyente, 2 feb 1841).
 # V1 (la UCA): el estado sigue siendo provincia de la UCA; se crea como subdito de la IA.
 # V2 (el estado): ya es miembro (jugador o IA); no sale si eligio apoyar a los separatistas.
 ca_central_america.22 = {
@@ -3201,19 +3240,20 @@ ca_central_america.22 = {
 					# Historico (IA 80 %): en su fecha, sin exigir lealtad baja
 					AND = {
 						ca_frca_ai_historic = yes
-						game_date >= 1840.11.30
+						game_date >= 1840.12.2
 					}
 					# Dinamico (jugador o IA 20 %): fecha, lealtad <= 1 y ventana hasta el paso 2
 					AND = {
 						NOT = { ca_frca_ai_historic = yes }
 						NOT = { c:UCA ?= { has_variable = frca_press_watch } } # F9: prensa vigilada
-						game_date >= 1840.11.30
+						game_date >= 1840.12.2
 						OR = {
-							game_date < 1841.1.30
+							game_date < 1841.2.2
 							c:UCA ?= { has_variable = frca_sep_negotiated_els }
 						}
 						NOT = { c:UCA ?= { has_variable = frca_sep_cooldown_els } }
 						ca_frca_loyalty_le = { TAG = els VALUE = 1 }
+						NOT = { ca_frca_phase_ge = { VALUE = 4 } } # CAFM 3 dic (d4): igual que los otros cuatro estados
 					}
 				}
 			}
@@ -3226,19 +3266,20 @@ ca_central_america.22 = {
 					# Historico (IA 80 %): en su fecha, sin exigir lealtad baja
 					AND = {
 						ca_frca_ai_historic = yes
-						game_date >= 1840.11.30
+						game_date >= 1840.12.2
 					}
 					# Dinamico (jugador o IA 20 %): fecha, lealtad <= 1 y ventana hasta el paso 2
 					AND = {
 						NOT = { ca_frca_ai_historic = yes }
 						NOT = { c:UCA ?= { has_variable = frca_press_watch } } # F9: prensa vigilada
-						game_date >= 1840.11.30
+						game_date >= 1840.12.2
 						OR = {
-							game_date < 1841.1.30
+							game_date < 1841.2.2
 							c:UCA ?= { has_variable = frca_sep_negotiated_els }
 						}
 						NOT = { c:UCA ?= { has_variable = frca_sep_cooldown_els } }
 						ca_frca_loyalty_le = { TAG = els VALUE = 1 }
+						NOT = { ca_frca_phase_ge = { VALUE = 4 } } # CAFM 3 dic (d4): igual que los otros cuatro estados
 					}
 				}
 			}
@@ -3571,7 +3612,6 @@ ca_central_america.25 = {
 		scope:secession_country = {
 			change_relations = { country = c:UCA value = -30 }
 			set_variable = opposition_crisis_var
-			set_variable = ca_intervention_allowed
 		}
 		ca_frca_bar_minor_up = yes
 		ai_chance = {
@@ -3823,16 +3863,16 @@ ca_central_america.28 = {
 		default_option = yes
 		if = {
 			limit = { c:NIC ?= { has_variable = nic_pidio_federacion } }
-			add_treasury = -5000 # F15 (E1): Nicaragua pidio la tutela federal
+			add_treasury = { value = ca_money_k multiply = -5 } # F15 (E1): Nicaragua pidio la tutela federal
 		}
 		else = {
-			add_treasury = -10000
+			add_treasury = { value = ca_money_k multiply = -10 }
 		}
 		trigger_event = { id = ca_central_america.37 days = 30 popup = yes }
 		ai_chance = {
 			base = 60
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = 10 }
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -60 }
 		}
 	}
@@ -3840,7 +3880,7 @@ ca_central_america.28 = {
 	# b. Enviar dinero y armas
 	option = {
 		name = ca_central_america.28.b
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		scope:ca_target = {
 			add_modifier = { name = ca_federal_intervention_boost months = 12 }
 			cafm_catalyst_fire = { TYPE = catalyst_ca_federal_aid_accepted TARGET = c:UCA }
@@ -3849,7 +3889,7 @@ ca_central_america.28 = {
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = -15 }
-			modifier = { trigger = { gold_reserves < 5000 } add = -20 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -20 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -25 }
 		}
 	}
@@ -3910,12 +3950,12 @@ ca_central_america.29 = {
 	option = {
 		name = ca_central_america.29.a
 		default_option = yes
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		trigger_event = { id = ca_central_america.35 days = 30 popup = yes }
 		ai_chance = {
 			base = 60
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = 10 }
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -60 }
 		}
 	}
@@ -3923,7 +3963,7 @@ ca_central_america.29 = {
 	# b. Enviar dinero y armas
 	option = {
 		name = ca_central_america.29.b
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		scope:ca_target = {
 			add_modifier = { name = ca_federal_intervention_boost months = 12 }
 			cafm_catalyst_fire = { TYPE = catalyst_ca_federal_aid_accepted TARGET = c:UCA }
@@ -3932,7 +3972,7 @@ ca_central_america.29 = {
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = -15 }
-			modifier = { trigger = { gold_reserves < 5000 } add = -20 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -20 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -25 }
 		}
 	}
@@ -3993,12 +4033,12 @@ ca_central_america.30 = {
 	option = {
 		name = ca_central_america.30.a
 		default_option = yes
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		trigger_event = { id = ca_central_america.36 days = 30 popup = yes }
 		ai_chance = {
 			base = 60
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = 10 }
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -60 }
 		}
 	}
@@ -4006,7 +4046,7 @@ ca_central_america.30 = {
 	# b. Enviar dinero y armas
 	option = {
 		name = ca_central_america.30.b
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		scope:ca_target = {
 			add_modifier = { name = ca_federal_intervention_boost months = 12 }
 			cafm_catalyst_fire = { TYPE = catalyst_ca_federal_aid_accepted TARGET = c:UCA }
@@ -4015,7 +4055,7 @@ ca_central_america.30 = {
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = -15 }
-			modifier = { trigger = { gold_reserves < 5000 } add = -20 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -20 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -25 }
 		}
 	}
@@ -4076,12 +4116,12 @@ ca_central_america.31 = {
 	option = {
 		name = ca_central_america.31.a
 		default_option = yes
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		trigger_event = { id = ca_central_america.38 days = 30 popup = yes }
 		ai_chance = {
 			base = 60
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = 10 }
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = 1000 }
 		}
 	}
@@ -4089,7 +4129,7 @@ ca_central_america.31 = {
 	# b. Enviar dinero y armas
 	option = {
 		name = ca_central_america.31.b
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		scope:ca_target = {
 			add_modifier = { name = ca_federal_intervention_boost months = 12 }
 			cafm_catalyst_fire = { TYPE = catalyst_ca_federal_aid_accepted TARGET = c:UCA }
@@ -4098,7 +4138,7 @@ ca_central_america.31 = {
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = -15 }
-			modifier = { trigger = { gold_reserves < 5000 } add = -20 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -20 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -25 }
 		}
 	}
@@ -4159,12 +4199,12 @@ ca_central_america.32 = {
 	option = {
 		name = ca_central_america.32.a
 		default_option = yes
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		trigger_event = { id = ca_central_america.39 days = 30 popup = yes }
 		ai_chance = {
 			base = 60
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = 10 }
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = 1000 }
 		}
 	}
@@ -4172,7 +4212,7 @@ ca_central_america.32 = {
 	# b. Enviar dinero y armas
 	option = {
 		name = ca_central_america.32.b
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		scope:ca_target = {
 			add_modifier = { name = ca_federal_intervention_boost months = 12 }
 			cafm_catalyst_fire = { TYPE = catalyst_ca_federal_aid_accepted TARGET = c:UCA }
@@ -4181,7 +4221,7 @@ ca_central_america.32 = {
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = -15 }
-			modifier = { trigger = { gold_reserves < 5000 } add = -20 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -20 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -25 }
 		}
 	}
@@ -4242,12 +4282,12 @@ ca_central_america.33 = {
 	option = {
 		name = ca_central_america.33.a
 		default_option = yes
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		trigger_event = { id = ca_central_america.40 days = 30 popup = yes }
 		ai_chance = {
 			base = 60
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = 10 }
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = 1000 }
 		}
 	}
@@ -4255,7 +4295,7 @@ ca_central_america.33 = {
 	# b. Enviar dinero y armas
 	option = {
 		name = ca_central_america.33.b
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		scope:ca_target = {
 			add_modifier = { name = ca_federal_intervention_boost months = 12 }
 			cafm_catalyst_fire = { TYPE = catalyst_ca_federal_aid_accepted TARGET = c:UCA }
@@ -4264,7 +4304,7 @@ ca_central_america.33 = {
 		ai_chance = {
 			base = 25
 			modifier = { trigger = { ca_frca_route_centralist = yes } add = -15 }
-			modifier = { trigger = { gold_reserves < 5000 } add = -20 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -20 }
 			modifier = { trigger = { ca_frca_ai_historic = yes } add = -25 }
 		}
 	}
@@ -4335,7 +4375,7 @@ ca_central_america.34 = {
 ## UCA Accept the intervention in Costa Rica 
 # CAFM F7 (grupo 7): resultado de la intervencion federal en Costa Rica.
 # Exito: 50 % + 10 % por nivel de lealtad +- ejercito y ajuste del estado (ca_intervention_success_chance).
-# Con la IA historica se fuerza el resultado real.
+# Con la IA historica no se llega a este evento (Costa Rica no tiene guerra civil por fecha); se tira el dado.
 ca_central_america.35 = {
 	type = country_event
 	placement = root
@@ -4377,14 +4417,14 @@ ca_central_america.35 = {
 		trigger = { has_variable = frca_interv_success }
 		ca_frca_loyalty_change = { TAG = cos VALUE = 2 }
 		ca_frca_bar_moderate_up = yes
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		set_variable = { name = frca_loyalty_min2_cos days = 365 }
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
-		scope:ca_target = { set_variable = cos_carrillo_deposed }
+		scope:ca_target = { set_variable = cos_carrillo_deposed remove_variable = cos_carrillo_strengthened }
 		custom_tooltip = ca_central_america.35.ok_tt
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Retirar las tropas
@@ -4394,7 +4434,7 @@ ca_central_america.35 = {
 		ca_frca_loyalty_change = { TAG = cos VALUE = 1 }
 		ca_frca_bar_moderate_up = yes
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
-		scope:ca_target = { set_variable = cos_carrillo_deposed }
+		scope:ca_target = { set_variable = cos_carrillo_deposed remove_variable = cos_carrillo_strengthened }
 		custom_tooltip = ca_central_america.35.ok_tt
 		ai_chance = { base = 40 }
 	}
@@ -4407,7 +4447,7 @@ ca_central_america.35 = {
 		trigger = { NOT = { has_variable = frca_interv_success } }
 		ca_frca_loyalty_down = { TAG = cos }
 		ca_frca_bar_minor_down = yes
-		scope:ca_target = { set_variable = cos_carrillo_strengthened }
+		scope:ca_target = { set_variable = cos_carrillo_strengthened remove_variable = cos_carrillo_deposed }
 		ai_chance = { base = 60 }
 	}
 	# b. Enviar refuerzos: otra tirada; si vuelve a fallar, crisis y guerra civil del estado
@@ -4417,7 +4457,7 @@ ca_central_america.35 = {
 			NOT = { has_variable = frca_interv_success }
 			NOT = { ca_frca_ai_historic = yes }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		random = { chance = ca_intervention_success_chance set_variable = frca_interv_reinforced }
 		if = {
 			limit = { has_variable = frca_interv_reinforced }
@@ -4432,11 +4472,11 @@ ca_central_america.35 = {
 			ca_frca_loyalty_down = { TAG = cos }
 			ca_frca_bar_minor_down = yes
 			scope:ca_target = { set_variable = opposition_crisis_var }
-		scope:ca_target = { set_variable = cos_carrillo_strengthened }
+		scope:ca_target = { set_variable = cos_carrillo_strengthened remove_variable = cos_carrillo_deposed }
 		}
 		ai_chance = {
 			base = 40
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 		}
 	}
 }
@@ -4492,14 +4532,15 @@ ca_central_america.36 = {
 		trigger = { has_variable = frca_interv_success }
 		ca_frca_loyalty_change = { TAG = hon VALUE = 2 }
 		ca_frca_bar_moderate_up = yes
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		set_variable = { name = frca_loyalty_min2_hon days = 365 }
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
 		set_global_variable = { name = hon_ferrera_out days = 730 }
+		remove_global_variable = hon_ferrera_prestige
 		custom_tooltip = ca_central_america.36.ok_tt
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Retirar las tropas
@@ -4510,6 +4551,7 @@ ca_central_america.36 = {
 		ca_frca_bar_moderate_up = yes
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
 		set_global_variable = { name = hon_ferrera_out days = 730 }
+		remove_global_variable = hon_ferrera_prestige
 		custom_tooltip = ca_central_america.36.ok_tt
 		ai_chance = { base = 40 }
 	}
@@ -4523,6 +4565,7 @@ ca_central_america.36 = {
 		ca_frca_loyalty_down = { TAG = hon }
 		ca_frca_bar_minor_down = yes
 		set_global_variable = hon_ferrera_prestige
+		remove_global_variable = hon_ferrera_out
 		ai_chance = { base = 60 }
 	}
 	# b. Enviar refuerzos: otra tirada; si vuelve a fallar, crisis y guerra civil del estado
@@ -4532,7 +4575,7 @@ ca_central_america.36 = {
 			NOT = { has_variable = frca_interv_success }
 			NOT = { ca_frca_ai_historic = yes }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		random = { chance = ca_intervention_success_chance set_variable = frca_interv_reinforced }
 		if = {
 			limit = { has_variable = frca_interv_reinforced }
@@ -4548,10 +4591,11 @@ ca_central_america.36 = {
 			ca_frca_bar_minor_down = yes
 			scope:ca_target = { set_variable = opposition_crisis_var }
 		set_global_variable = hon_ferrera_prestige
+		remove_global_variable = hon_ferrera_out
 		}
 		ai_chance = {
 			base = 40
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 		}
 	}
 }
@@ -4559,7 +4603,7 @@ ca_central_america.36 = {
 ## UCA Accept the intervention in Nicaragua 
 # CAFM F7 (grupo 7): resultado de la intervencion federal en Nicaragua.
 # Exito: 50 % + 10 % por nivel de lealtad +- ejercito y ajuste del estado (ca_intervention_success_chance).
-# Con la IA historica se fuerza el resultado real.
+# Con la IA historica no se llega aqui: Nicaragua combate sola (.63 a); si se llega, se tira el dado.
 ca_central_america.37 = {
 	type = country_event
 	placement = root
@@ -4601,14 +4645,14 @@ ca_central_america.37 = {
 		trigger = { has_variable = frca_interv_success }
 		ca_frca_loyalty_change = { TAG = nic VALUE = 2 }
 		ca_frca_bar_moderate_up = yes
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		set_variable = { name = frca_loyalty_min2_nic days = 365 }
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
-		scope:ca_target = { set_variable = nic_leon_bastion }
+		scope:ca_target = { set_variable = nic_leon_bastion remove_variable = nic_leon_granada_war }
 		custom_tooltip = ca_central_america.37.ok_tt
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Retirar las tropas
@@ -4618,7 +4662,7 @@ ca_central_america.37 = {
 		ca_frca_loyalty_change = { TAG = nic VALUE = 1 }
 		ca_frca_bar_moderate_up = yes
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
-		scope:ca_target = { set_variable = nic_leon_bastion }
+		scope:ca_target = { set_variable = nic_leon_bastion remove_variable = nic_leon_granada_war }
 		custom_tooltip = ca_central_america.37.ok_tt
 		ai_chance = { base = 40 }
 	}
@@ -4631,7 +4675,7 @@ ca_central_america.37 = {
 		trigger = { NOT = { has_variable = frca_interv_success } }
 		ca_frca_loyalty_down = { TAG = nic }
 		ca_frca_bar_minor_down = yes
-		scope:ca_target = { set_variable = nic_leon_granada_war }
+		scope:ca_target = { set_variable = nic_leon_granada_war remove_variable = nic_leon_bastion }
 		ai_chance = { base = 60 }
 	}
 	# b. Enviar refuerzos: otra tirada; si vuelve a fallar, crisis y guerra civil del estado
@@ -4641,7 +4685,7 @@ ca_central_america.37 = {
 			NOT = { has_variable = frca_interv_success }
 			NOT = { ca_frca_ai_historic = yes }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		random = { chance = ca_intervention_success_chance set_variable = frca_interv_reinforced }
 		if = {
 			limit = { has_variable = frca_interv_reinforced }
@@ -4656,11 +4700,11 @@ ca_central_america.37 = {
 			ca_frca_loyalty_down = { TAG = nic }
 			ca_frca_bar_minor_down = yes
 			scope:ca_target = { set_variable = opposition_crisis_var }
-		scope:ca_target = { set_variable = nic_leon_granada_war }
+		scope:ca_target = { set_variable = nic_leon_granada_war remove_variable = nic_leon_bastion }
 		}
 		ai_chance = {
 			base = 40
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 		}
 	}
 }
@@ -4716,14 +4760,14 @@ ca_central_america.38 = {
 		trigger = { has_variable = frca_interv_success }
 		ca_frca_loyalty_change = { TAG = els VALUE = 2 }
 		ca_frca_bar_moderate_up = yes
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		set_variable = { name = frca_loyalty_min2_els days = 365 }
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
 		set_variable = { name = frca_loyalty_min2_els days = 730 }
 		custom_tooltip = ca_central_america.38.ok_tt
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Retirar las tropas
@@ -4756,7 +4800,7 @@ ca_central_america.38 = {
 			NOT = { has_variable = frca_interv_success }
 			NOT = { ca_frca_ai_historic = yes }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		random = { chance = ca_intervention_success_chance set_variable = frca_interv_reinforced }
 		if = {
 			limit = { has_variable = frca_interv_reinforced }
@@ -4775,7 +4819,7 @@ ca_central_america.38 = {
 		}
 		ai_chance = {
 			base = 40
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 		}
 	}
 }
@@ -4837,13 +4881,13 @@ ca_central_america.39 = {
 		trigger = { has_variable = frca_interv_success }
 		ca_frca_loyalty_change = { TAG = gua VALUE = 2 }
 		ca_frca_bar_moderate_up = yes
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		set_variable = { name = frca_loyalty_min2_gua days = 365 }
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
 		custom_tooltip = ca_central_america.39.ok_tt
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Retirar las tropas
@@ -4867,6 +4911,13 @@ ca_central_america.39 = {
 		ca_frca_bar_minor_down = yes
 		set_variable = frca_carrera_strengthened
 		set_global_variable = gua_carrera_power
+		# CAFM 3 dic: la guerrilla de la Montana hace de Carrera un bandido social (habilita la orden de guerrilla de vanilla)
+		global_var:cafm_hc_carrera ?= {
+			if = {
+				limit = { NOT = { has_trait = social_bandit } }
+				add_trait = social_bandit
+			}
+		}
 		ai_chance = { base = 60 }
 	}
 	# b. Enviar refuerzos: otra tirada; si vuelve a fallar, crisis y guerra civil del estado
@@ -4876,7 +4927,7 @@ ca_central_america.39 = {
 			NOT = { has_variable = frca_interv_success }
 			NOT = { ca_frca_ai_historic = yes }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		random = { chance = ca_intervention_success_chance set_variable = frca_interv_reinforced }
 		if = {
 			limit = { has_variable = frca_interv_reinforced }
@@ -4893,10 +4944,17 @@ ca_central_america.39 = {
 			scope:ca_target = { set_variable = opposition_crisis_var }
 		set_variable = frca_carrera_strengthened
 		set_global_variable = gua_carrera_power
+		# CAFM 3 dic: la guerrilla de la Montana hace de Carrera un bandido social (habilita la orden de guerrilla de vanilla)
+		global_var:cafm_hc_carrera ?= {
+			if = {
+				limit = { NOT = { has_trait = social_bandit } }
+				add_trait = social_bandit
+			}
+		}
 		}
 		ai_chance = {
 			base = 40
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 		}
 	}
 }
@@ -4904,7 +4962,7 @@ ca_central_america.39 = {
 ## UCA Accept the intervention in Los Altos 
 # CAFM F7 (grupo 7): resultado de la intervencion federal en Los Altos.
 # Exito: 50 % + 10 % por nivel de lealtad +- ejercito y ajuste del estado (ca_intervention_success_chance).
-# Con la IA historica se fuerza el resultado real.
+# Sin resultado historico forzado: con la IA historica no se tira el dado y la intervencion fracasa.
 ca_central_america.40 = {
 	type = country_event
 	placement = root
@@ -4949,13 +5007,13 @@ ca_central_america.40 = {
 		trigger = { has_variable = frca_interv_success }
 		ca_frca_loyalty_change = { TAG = alt VALUE = 2 }
 		ca_frca_bar_moderate_up = yes
-		add_treasury = -5000
+		add_treasury = { value = ca_money_k multiply = -5 }
 		set_variable = { name = frca_loyalty_min2_alt days = 365 }
 		scope:ca_target = { add_modifier = { name = ca_federal_intervention_boost months = 12 } }
 		custom_tooltip = ca_central_america.40.ok_tt
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Retirar las tropas
@@ -4988,7 +5046,7 @@ ca_central_america.40 = {
 			NOT = { has_variable = frca_interv_success }
 			NOT = { ca_frca_ai_historic = yes }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		random = { chance = ca_intervention_success_chance set_variable = frca_interv_reinforced }
 		if = {
 			limit = { has_variable = frca_interv_reinforced }
@@ -5008,7 +5066,7 @@ ca_central_america.40 = {
 		}
 		ai_chance = {
 			base = 40
-			modifier = { trigger = { gold_reserves < 10000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_k10 } add = -40 }
 		}
 	}
 }
@@ -5106,6 +5164,11 @@ ca_central_america.42 = {
 		set_variable = frca_federal_war_declared
 		set_variable = { name = frca_fw_fresh days = 30 }
 		custom_tooltip = ca_central_america.42.a_tt
+		# CAFM 3 dic (f1): con la invasion de Morazan preparada, Costa Rica cuenta como reconquista preparada
+		if = {
+			limit = { has_variable = ca_morazan_costa_rica_invasion_prep }
+			set_variable = frca_reconquest_cos
+		}
 		ca_frca_federal_war_target = { TAG = gua CTAG = GUA STATE = STATE_GUATEMALA }
 		ca_frca_federal_war_target = { TAG = hon CTAG = HON STATE = STATE_HONDURAS }
 		ca_frca_federal_war_target = { TAG = nic CTAG = NIC STATE = STATE_NICARAGUA }
@@ -5230,7 +5293,7 @@ ca_central_america.44 = {
 
 ## Costa Rica declares independence 15 November de 1838
 # CAFM F6 (grupo 11): respuesta de la UCA a la independencia de Costa Rica (paso 2).
-# Historico (IA 80 %): 1838.11.15. Dinamico: peticion pacifica del estado (.26).
+# Historico (IA 80 %): 1838.11.14. Dinamico: peticion pacifica del estado (.26).
 ca_central_america.45 = {
 	type = country_event
 	placement = root
@@ -5264,7 +5327,7 @@ ca_central_america.45 = {
 		OR = {
 			AND = {
 				ca_frca_ai_historic = yes
-				game_date >= 1838.11.15
+				game_date >= 1838.11.14
 			}
 			has_variable = frca_cos_independence_request
 		}
@@ -5474,7 +5537,7 @@ ca_central_america.47 = {
 	}
 }
 
-## Honduras declares independence 5 de noviembre de 1839
+## Honduras declares independence 26 de octubre de 1838
 # CAFM F6 (grupo 11): respuesta de la UCA a la independencia de Honduras (paso 2).
 # Historico (IA 80 %): 1838.10.26. Dinamico: peticion pacifica del estado (.49).
 ca_central_america.48 = {
@@ -5832,6 +5895,7 @@ ca_central_america.52 = {
 			has_variable = ca_independence_denied
 			AND = {
 				ca_frca_phase_ge = { VALUE = 2 }
+				NOT = { ca_frca_phase_ge = { VALUE = 4 } } # CAFM 3 dic (h1): igual que .26, .27, .49, .55 y .58
 				NOT = { has_variable = ca_independence_declared }
 				NOT = { has_variable = ca_declaration_wait }
 				NOT = { has_journal_entry = je_ca_federalists_vs_separatists_situation }
@@ -6262,7 +6326,9 @@ ca_central_america.57 = {
 	option = {
 		name = ca_central_america.57.b
 		ca_frca_loyalty_set = { TAG = alt VALUE = 0 }
+		# CAFM h3: Los Altos ocupa parte de Guatemala y de Chiapas; reclamo sobre ambos
 		s:STATE_GUATEMALA ?= { add_claim = c:UCA }
+		s:STATE_CHIAPAS ?= { add_claim = c:UCA }
 		set_variable = frca_reconquest_alt
 		ca_frca_bar_minor_down = yes
 		ai_chance = {
@@ -6402,6 +6468,15 @@ ca_central_america.59 = {
 			change_relations = { country = c:GBR value = 50 }
 		}
 		set_variable = ca_pnm_seeks_protector
+		# CAFM h4: el protector (EE. UU. o, si no existe, Gran Bretana) decide si garantiza el Istmo (.177)
+		if = {
+			limit = { exists = c:USA }
+			c:USA = { trigger_event = { id = ca_central_america.177 days = 30 } }
+		}
+		else_if = {
+			limit = { exists = c:GBR }
+			c:GBR = { trigger_event = { id = ca_central_america.177 days = 30 } }
+		}
 		ai_chance = { base = 40 }
 	}
 }
@@ -6497,6 +6572,7 @@ ca_central_america.61 = {
 			name = ca_isthmus_war_play
 			target_country = c:PNM
 			type = dp_annex_war
+			escalation = 50
 		}
 		c:PNM ?= { trigger_event = { id = ca_central_america.75 days = 1 } }
 		ai_chance = { base = 20
@@ -6655,8 +6731,8 @@ ca_central_america.63 = {
 #ca_central_america.64
 
 ## Civil war in Costa Rica
-# CAFM F7 (grupo 10): guerra civil en Costa Rica (lado del estado). Puerta: la marca de crisis
-# (.24, .25 b, intervencion fallida) o, con la IA historica, la fecha real. Fases I-III, sin guerra,
+# CAFM F7 (grupo 10): guerra civil en Costa Rica (lado del estado). Puerta: solo la marca de crisis
+# (.24, .25 b, intervencion fallida); no tiene puerta historica por fecha. Fases I-III, sin guerra,
 # una vez. Abre el capitulo de la UCA (.104 a los 7 dias, .105 a los 60; resolucion .106 a los
 # 180) y la resolucion llama a ca_fvs_resolve (causa: guerra civil).
 ca_central_america.65 = {
@@ -6840,12 +6916,26 @@ ca_central_america.67 = {
 				has_variable = opposition_crisis_var
 				ca_frca_phase_ge = { VALUE = 2 }
 			}
+			# CAFM f2: puerta historica. Honduras: de la separacion (26 oct 1838) a la derrota federal de Llano del Potrero (31 ene 1840)
+			AND = {
+				ca_frca_ai_historic = yes
+				game_date >= 1838.10.26
+				game_date < 1840.1.31
+			}
 		}
 	}
 
 	immediate = {
 		set_variable = ca_cw_fired
 		remove_variable = opposition_crisis_var
+		if = {
+			limit = {
+				ca_frca_ai_historic = yes
+				game_date >= 1838.10.26
+				game_date < 1840.1.31
+			}
+			set_variable = ca_cw_winner_separatists
+		}
 		c:UCA ?= { ca_frca_bar_moderate_down = yes }
 	}
 
@@ -7169,12 +7259,26 @@ ca_central_america.71 = {
 				has_variable = opposition_crisis_var
 				ca_frca_phase_ge = { VALUE = 2 }
 			}
+			# CAFM f2: puerta historica. El Salvador: del fracaso de Morazan en Guatemala (19 mar 1840) a la separacion salvadorena (2 feb 1841)
+			AND = {
+				ca_frca_ai_historic = yes
+				game_date >= 1840.3.19
+				game_date < 1841.2.2
+			}
 		}
 	}
 
 	immediate = {
 		set_variable = ca_cw_fired
 		remove_variable = opposition_crisis_var
+		if = {
+			limit = {
+				ca_frca_ai_historic = yes
+				game_date >= 1840.3.19
+				game_date < 1841.2.2
+			}
+			set_variable = ca_cw_winner_separatists
+		}
 		c:UCA ?= { ca_frca_bar_moderate_down = yes }
 	}
 
@@ -7585,7 +7689,7 @@ ca_central_america.78 = {
     trigger = {
         c:UCA ?= this
         has_variable = frca_alt_independence_request
-        NOT = { has_variable = losaltos_independence_event_var }
+        NOT = { has_variable = frca_alt_independence_done } # CAFM 3 dic (d1): variable propia, como .45; antes losaltos_independence_event_var, que el arranque pone el dia 1
         c:ALT ?= {
             is_subject_of = c:UCA
             is_subject_type = subject_type_ca_dependency
@@ -7594,7 +7698,7 @@ ca_central_america.78 = {
     }
 
     immediate = {
-        set_variable = losaltos_independence_event_var
+        set_variable = frca_alt_independence_done
         remove_variable = frca_alt_independence_request
         c:ALT = {
             save_scope_as = secession_country
@@ -7627,6 +7731,7 @@ ca_central_america.78 = {
     option = {
         name = ca_central_america.78.b
         set_variable = frca_alt_independence_denied
+        remove_variable = frca_alt_independence_done # CAFM 3 dic (d1): permite volver a pedirla
         scope:secession_country = {
             change_relations = { country = ROOT value = -50 }
             # CAFM F6: Los Altos elige someterse o alzarse en armas (.58 -> .74)
@@ -8659,6 +8764,13 @@ ca_central_america.92 = {
 		add_modifier = { name = ca_economic_chaos_prestige_loss months = 120 }
 		ca_g16_bar = { VALUE = -20 }
 		ca_frca_front_change = { FRONT = british VALUE = 1 }
+		if = { # CAFM 3 dic: dejar de pagar la deuda inglesa provoca la presion britanica
+			limit = {
+				has_journal_entry = je_ca_british_debt
+				exists = c:GBR
+			}
+			cafm_catalyst_fire = { TYPE = catalyst_ca_debt_coercion TARGET = c:GBR }
+		}
 		ca_coffee_bar_change = { VALUE = -10 }
 		set_variable = { name = ca_debt_crisis days = 1825 }
 		ai_chance = { base = 40 }
@@ -8675,38 +8787,108 @@ ca_central_america.93 = {
 	type = country_event
 	placement = scope:earthquake_state
 	title = ca_central_america.93.t
-	desc = ca_central_america.93.d
-	flavor = ca_central_america.93.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_central_america.93.d_cartago
+				trigger = { has_variable = ca_quake_hist var:ca_quake_hist = flag:cartago }
+			}
+			triggered_desc = {
+				desc = ca_central_america.93.d_sansalvador
+				trigger = { has_variable = ca_quake_hist var:ca_quake_hist = flag:sansalvador }
+			}
+			triggered_desc = { desc = ca_central_america.93.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = ca_central_america.93.f_cartago
+				trigger = { has_variable = ca_quake_hist var:ca_quake_hist = flag:cartago }
+			}
+			triggered_desc = {
+				desc = ca_central_america.93.f_sansalvador
+				trigger = { has_variable = ca_quake_hist var:ca_quake_hist = flag:sansalvador }
+			}
+			triggered_desc = { desc = ca_central_america.93.f }
+		}
+	}
 	event_image = { video = "unspecific_devastation" }
 	icon = "gfx/interface/icons/event_icons/event_fire.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
+	# CAFM 3 dic: el terremoto es la condicion de cosecha `earthquake` de vanilla (se ve en el mapa).
+	# Tres entradas: (1) el pulso anual de ambientacion (aqui se arranca el terremoto);
+	# (2) un terremoto que genera el juego (ca_quake_started_country, en ca_on_actions.txt);
+	# (3) los historicos de Cartago (2 sep 1841) y San Salvador (16 abr 1854), en ca_historic_quakes_monthly.
 	trigger = {
 		ca_g16_eligible = yes
-		NOT = { has_variable = ca_g16_93_cd }
 		any_scope_state = {
 			state_is_in_ca_central_america = yes
-				is_incorporated = yes
+			is_incorporated = yes
+		}
+		OR = {
+			NOT = { has_variable = ca_g16_93_cd }
+			has_global_variable = ca_quake_1841_pending
+			has_global_variable = ca_quake_1854_pending
 		}
 	}
 	immediate = {
-		random_scope_state = {
+		# La espera va primero: el terremoto que se arranca abajo dispara el on_action y no debe repetir el evento
+		set_variable = { name = ca_g16_93_cd days = 1825 }
+		if = { limit = { has_variable = ca_quake_hist } remove_variable = ca_quake_hist }
+		if = {
+			limit = { exists = scope:ca_quake_state }
+			scope:ca_quake_state = { save_scope_as = earthquake_state }
+		}
+		else_if = {
 			limit = {
-				state_is_in_ca_central_america = yes
-				is_incorporated = yes
+				has_global_variable = ca_quake_1841_pending
+				any_scope_state = { state_region = s:STATE_COSTA_RICA }
 			}
-			save_scope_as = earthquake_state
+			remove_global_variable = ca_quake_1841_pending
+			set_variable = { name = ca_quake_hist value = flag:cartago days = 30 }
+			random_scope_state = {
+				limit = { state_region = s:STATE_COSTA_RICA }
+				save_scope_as = earthquake_state
+			}
+			s:STATE_COSTA_RICA = {
+				start_harvest_condition_with_params = { type = earthquake intensity = 4 duration = 8 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_variable = ca_quake_1854_pending
+				any_scope_state = { state_region = s:STATE_SAN_SALVADOR }
+			}
+			remove_global_variable = ca_quake_1854_pending
+			set_variable = { name = ca_quake_hist value = flag:sansalvador days = 30 }
+			random_scope_state = {
+				limit = { state_region = s:STATE_SAN_SALVADOR }
+				save_scope_as = earthquake_state
+			}
+			s:STATE_SAN_SALVADOR = {
+				start_harvest_condition_with_params = { type = earthquake intensity = 5 duration = 10 }
+			}
+		}
+		else = {
+			random_scope_state = {
+				limit = {
+					state_is_in_ca_central_america = yes
+					is_incorporated = yes
+				}
+				save_scope_as = earthquake_state
+			}
+			scope:earthquake_state.state_region = { start_harvest_condition = earthquake }
 		}
 	}
 	option = {
 		name = ca_central_america.93.a
 		default_option = yes
-		set_variable = { name = ca_g16_93_cd days = 1825 }
 		add_treasury = { value = ca_money_medium multiply = -1 }
 		add_modifier = { name = ca_federal_relief_bureaucracy_cost months = 24 }
 		scope:earthquake_state = {
-			add_devastation = 10
 			add_modifier = { name = ca_federal_reconstruction months = 24 }
 		}
 		scope:earthquake_state = { ca_g16_state_loyalty_up = yes }
@@ -8716,9 +8898,8 @@ ca_central_america.93 = {
 	}
 	option = {
 		name = ca_central_america.93.b
-		set_variable = { name = ca_g16_93_cd days = 1825 }
 		scope:earthquake_state = {
-			add_devastation = 30
+			add_devastation = 10
 			add_radicals_in_state = { value = 0.2 strata = lower }
 			add_modifier = { name = ca_abandoned_by_federal_gov months = 60 }
 		}
@@ -9068,7 +9249,7 @@ ca_central_america.102 = {
 			c:NIC ?= { ca_cw_help_change = { VALUE = 1 } }
 		}
 		default_option = yes
-		add_treasury = -20000
+		add_treasury = { value = ca_money_k multiply = -20 }
 		set_variable = ca_uca_funded_nicaragua_loyalists # Variable para amor futuro
 		ai_chance = { base = 75 } # F21
 	}
@@ -9167,7 +9348,7 @@ ca_central_america.104 = {
 	option = {
 		name = ca_central_america.104.b # "Confisquen sus exportaciones..."
 		c:COS ?= {
-			# trigger_event = { id = ca_costa_rica_events.99 } # CAFM fix: CR.99 no existe (y es el Colapso del Norte, no una crisis economica)
+			# trigger_event = { id = ca_costa_rica_events.99 } # CAFM fix: CR.99 (hoy .119) es el Colapso del Norte, no una crisis economica
 			add_modifier = { name = ca_coffee_exports_seized_modifier months = 24 }
 		}
 		add_radicals = { value = 0.1 interest_group = ig:ig_industrialists } # CAFM fix
@@ -9193,7 +9374,7 @@ ca_central_america.105 = {
 	option = {
 		name = ca_central_america.105.a # "Aceptamos el oro extranjero"
 		ca_frca_bar_minor_down = yes # CAFM F7
-		add_treasury = 30000
+		add_treasury = { value = ca_money_k multiply = 30 }
 		ig:ig_landowners = {
 			add_modifier = {
 				name = ca_ig_betrayal_anger_modifier
@@ -9252,9 +9433,13 @@ ca_central_america.106 = {
 		default_option = yes
 		trigger = { has_variable = ca_costa_rica_separatists_won }
 		
+		# CAFM 3 dic (f1): is_morazan es una variable del PERSONAJE, no del pais (antes la condicion nunca se cumplia).
+		# La marca prepara la invasion de 1842: reclamo sobre Costa Rica y guerra federal con escalada 100 (ver .42 a).
 		if = {
-			limit = { has_variable = is_morazan }
+			limit = { ruler ?= { has_variable = is_morazan } }
 			set_variable = ca_morazan_costa_rica_invasion_prep
+			set_variable = frca_reconquest_cos
+			s:STATE_COSTA_RICA = { add_claim = root }
 		}
 		ai_chance = { base = 1 } # F21
 	}
@@ -9425,6 +9610,16 @@ ca_central_america.110 = {
 	# CAFM: solo para la UCA (antes saltaba en cualquier pais)
 	trigger = {
 		c:UCA ?= this
+	}
+	immediate = {
+		# CAFM 3 dic: la guerrilla de la Montana hace de Carrera un bandido social (habilita la orden de guerrilla de vanilla).
+		# Si todavia no existe, lo gana luego en el fracaso de la intervencion federal (.39) o en Guatemala (ca_guatemala_events.13).
+		global_var:cafm_hc_carrera ?= {
+			if = {
+				limit = { NOT = { has_trait = social_bandit } }
+				add_trait = social_bandit
+			}
+		}
 	}
 	option = {
 		name = ca_central_america.110.a # "La ignorancia es nuestro peor enemigo"
@@ -9756,7 +9951,7 @@ ca_central_america.117 = {
 			c:ALT ?= { ca_cw_help_change = { VALUE = 1 } }
 		}
 		default_option = yes
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		# Asumiendo que ALT es el tag de Los Altos
 		c:ALT ?= {
 			add_modifier = {
@@ -9886,11 +10081,7 @@ ca_central_america.119 = {
         custom_tooltip = ca_central_america.119.a_guide_tt # P5: dificultad, objetivo y mecanicas
         default_option = yes
         ca_frca_choose_route = { ROUTE = federal }
-		    trigger_event = { id = ca_guatemala_events.1 }
-            trigger_event = { id = ca_el_salvador_events.1 }
-            trigger_event = { id = ca_honduras_events.1 }
-            trigger_event = { id = ca_nicaragua_events.1 }
-            trigger_event = { id = ca_costa_rica_events.1 }
+		ca_frca_send_intros = yes # CAFM fix 2 dic: una sola vez
         ai_chance = { base = 100 }
     }
 
@@ -9901,11 +10092,7 @@ ca_central_america.119 = {
         trigger = { is_ai = no }
         ca_frca_choose_route = { ROUTE = centralist }
         add_modifier = { name = unitary_stronghold }
-		    trigger_event = { id = ca_guatemala_events.1 }
-            trigger_event = { id = ca_el_salvador_events.1 }
-            trigger_event = { id = ca_honduras_events.1 }
-            trigger_event = { id = ca_nicaragua_events.1 }
-            trigger_event = { id = ca_costa_rica_events.1 }
+		ca_frca_send_intros = yes # CAFM fix 2 dic: una sola vez
         ig:ig_armed_forces ?= {
             add_modifier = { name = ca_ig_approval_strong_republic months = 24 }
         }
@@ -9922,11 +10109,7 @@ ca_central_america.119 = {
         trigger = { is_ai = no }
         remove_variable = ca_faction_federal
         remove_variable = ca_faction_centralist
-            trigger_event = { id = ca_guatemala_events.1 }
-            trigger_event = { id = ca_el_salvador_events.1 }
-            trigger_event = { id = ca_honduras_events.1 }
-            trigger_event = { id = ca_nicaragua_events.1 }
-            trigger_event = { id = ca_costa_rica_events.1 }
+		ca_frca_send_intros = yes # CAFM fix 2 dic: una sola vez
         set_variable = ca_faction_separatist
         set_variable = ca_state_selection_to_playing
         set_variable = frca_selector_from_119
@@ -10175,7 +10358,7 @@ ca_central_america.64 = {
 }
 
 # CAFM F6 (grupo 11): respuesta de la UCA a la independencia de El Salvador (paso 2).
-# Historico (IA 80 %): 1841.1.30. Dinamico: peticion pacifica del estado (.52).
+# Historico (IA 80 %): 1841.2.2. Dinamico: peticion pacifica del estado (.52).
 ca_central_america.99 = {
 	type = country_event
 	placement = root
@@ -10211,7 +10394,7 @@ ca_central_america.99 = {
 		OR = {
 			AND = {
 				ca_frca_ai_historic = yes
-				game_date >= 1841.1.30
+				game_date >= 1841.2.2
 			}
 			has_variable = frca_els_independence_request
 		}
@@ -10371,7 +10554,7 @@ ca_central_america.150 = {
 		add_modifier = { name = ca_frca_british_concessions months = 24 }
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Resistir: el frente empeora
@@ -10471,7 +10654,7 @@ ca_central_america.152 = {
 		ca_frca_loyalty_up = { TAG = cip }
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Resistir: el frente empeora
@@ -10568,7 +10751,7 @@ ca_central_america.154 = {
 		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Resistir: el frente empeora
@@ -10653,7 +10836,7 @@ ca_central_america.156 = {
 		ig:ig_armed_forces ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		ai_chance = {
 			base = 60
-			modifier = { trigger = { gold_reserves < 5000 } add = -40 }
+			modifier = { trigger = { gold_reserves < ca_money_medium } add = -40 }
 		}
 	}
 	# b. Resistir: el frente empeora
@@ -10971,7 +11154,10 @@ ca_central_america.163 = {
 	duration = 3
 
 	trigger = {
-		has_journal_entry = je_ca_patria_grande
+		OR = { # CAFM 6 dic: tambien desde La Guerra Nacional
+			has_journal_entry = je_ca_patria_grande
+			has_journal_entry = je_ca_guerra_nacional
+		}
 		NOT = { has_global_variable = ca_national_war_fired }
 		OR = {
 			AND = {
@@ -11000,6 +11186,11 @@ ca_central_america.163 = {
 		set_global_variable = ca_national_war_fired
 		add_treasury = { value = ca_money_medium multiply = -1 }
 		ca_unity_change = { VALUE = 20 }
+		# CAFM g4/g5: no acumular con el de .145
+		if = {
+			limit = { has_modifier = ca_national_war_mod }
+			remove_modifier = ca_national_war_mod
+		}
 		add_modifier = { name = ca_national_war_mod months = 24 }
 		ai_chance = { base = 70 }
 	}
@@ -11758,7 +11949,9 @@ ca_central_america.145 = {
 	trigger = {
 		ca_g16_eligible = yes
 		NOT = { has_variable = ca_g16_145_cd }
-		game_date >= 1850.1.1
+		# CAFM g4/g5: la Guerra Nacional empieza en 1856; no se solapa con el modificador de .163
+		game_date >= 1856.1.1
+		NOT = { has_modifier = ca_national_war_mod }
 	}
 	option = {
 		name = ca_central_america.145.a
@@ -11998,6 +12191,7 @@ ca_central_america.169 = {
 			name = ca_caudillo_campaign_play
 			target_country = var:ca_caudillo_city
 			type = dp_annex_war
+			escalation = 50
 		}
 		ai_chance = { base = 40
 		modifier = { trigger = { is_at_war = yes } factor = 0 } }
@@ -12039,12 +12233,17 @@ ca_central_america.170 = {
 		name = ca_central_america.170.a
 		default_option = yes
 		set_variable = ca_caudillo_c4_done
+		if = { # CAFM 3 dic: catalizador de incursion del caudillo (root = atacado, target = pais del caudillo)
+			limit = { exists = var:ca_caudillo_city }
+			cafm_catalyst_fire = { TYPE = catalyst_ca_caudillo_border_raid TARGET = var:ca_caudillo_city }
+		}
 		if = {
 			limit = { is_at_war = no }
 			create_diplomatic_play = {
 				name = ca_caudillo_campaign_play
 				target_country = var:ca_caudillo_city
 				type = dp_annex_war
+				escalation = 50
 			}
 		}
 		ca_frca_front_change = { FRONT = caudillos VALUE = 1 }
@@ -12218,6 +12417,7 @@ ca_central_america.174 = {
 				name = ca_peasant_campaign_play
 				target_country = var:ca_peasant_city
 				type = dp_annex_war
+				escalation = 50
 			}
 		}
 		ai_chance = { base = 60 }
@@ -12322,6 +12522,329 @@ ca_central_america.176 = {
 		ca_frca_front_change = { FRONT = british VALUE = 1 }
 		c:GBR = { save_scope_as = ca_gbr }
 		change_relations = { country = scope:ca_gbr value = -15 }
+		ai_chance = { base = 40 }
+	}
+}
+
+# CAFM h4: Panama busca un protector (.59 b). Lo recibe EE. UU. o, si no existe, Gran Bretana.
+# a. Garantizar la independencia del Istmo (tratado con el articulo guarantee_independence).
+# b. No comprometerse: Panama se resiente. En ambos casos se consume ca_pnm_seeks_protector.
+ca_central_america.177 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.177.t
+	desc = ca_central_america.177.d
+	flavor = ca_central_america.177.f
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		OR = {
+			c:USA ?= this
+			c:GBR ?= this
+		}
+		exists = c:PNM
+		c:PNM = {
+			is_subject = no
+			has_variable = ca_pnm_seeks_protector
+		}
+	}
+
+	immediate = {
+		c:PNM = { save_scope_as = ca_isthmus }
+	}
+
+	option = {
+		name = ca_central_america.177.a
+		default_option = yes
+		create_treaty = {
+			first_country = root
+			second_country = scope:ca_isthmus
+			is_draft = no
+			articles_to_create = {
+				{
+					article = guarantee_independence
+					source_country = root
+					target_country = scope:ca_isthmus
+				}
+			}
+		}
+		scope:ca_isthmus = {
+			remove_variable = ca_pnm_seeks_protector
+			change_relations = { country = root value = 30 }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { trigger = { c:USA ?= this } add = 20 }
+			modifier = { trigger = { is_at_war = yes } add = -40 }
+		}
+	}
+	option = {
+		name = ca_central_america.177.b
+		scope:ca_isthmus = {
+			remove_variable = ca_pnm_seeks_protector
+			change_relations = { country = root value = -20 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+ca_central_america.1001 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1001.t
+	desc = ca_central_america.1001.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_guerra_nacional
+		NOT = { has_war_with = c:NIC }
+	}
+	option = {
+		name = ca_central_america.1001.a
+		default_option = yes
+		ca_gn_join_coalition = yes
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_central_america.1001.b
+		ca_gn_progress_add = { VALUE = -10 }
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_central_america.1011 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1011.t
+	desc = ca_central_america.1011.d
+	event_image = { video = "africa_public_protest" }
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+		NOT = { has_variable = ca_rl_uprising_cd }
+		OR = {
+			has_law = law_type:law_commercialized_agriculture
+			has_law = law_type:law_homesteading
+		}
+	}
+	immediate = {
+		set_variable = { name = ca_rl_uprising_cd days = 1825 }
+	}
+	option = {
+		name = ca_central_america.1011.a
+		default_option = yes
+		add_modifier = { name = ca_p11_martial_law months = 12 }
+		add_radicals = { value = small_radicals strata = lower }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ca_central_america.1011.b
+		add_modifier = { name = ca_peasant_concessions years = 5 }
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+ca_central_america.1021 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1021.t
+	desc = ca_central_america.1021.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_central_america.1021.a
+		default_option = yes
+		add_modifier = { name = ca_corte_centroamericana years = 10 }
+		if = { limit = { has_journal_entry = je_ca_patria_grande } ca_unity_change = { VALUE = 10 } }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_central_america.1031 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1031.t
+	desc = ca_central_america.1031.d
+	event_image = { video = "unspecific_steam_ship" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { has_modifier = ca_us_occupation }
+		exists = c:USA
+	}
+	option = {
+		name = ca_central_america.1031.a
+		default_option = yes
+		ca_us_occupy = yes
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_central_america.1031.b
+		ca_us_occupy = yes
+		add_modifier = { name = ca_nationalist_fervor_military_modifier years = 3 }
+		change_relations = { country = c:USA value = -30 }
+		ai_chance = { base = 30 }
+	}
+}
+
+ca_central_america.1032 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1032.t
+	desc = ca_central_america.1032.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { has_variable = ca_union_1921_member }
+	}
+	option = {
+		name = ca_central_america.1032.a
+		default_option = yes
+		trigger = {
+			NOT = {
+				AND = {
+					c:COS ?= this
+					has_global_variable = ca_world_historic
+					is_ai = yes
+				}
+			}
+		}
+		set_variable = ca_union_1921_member
+		add_modifier = { name = ca_patria_mayor_mod months = 13 }
+		if = { limit = { has_journal_entry = je_ca_patria_grande } ca_unity_change = { VALUE = 15 } }
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = ca_central_america.1032.b
+		if = { limit = { has_journal_entry = je_ca_patria_grande } ca_unity_change = { VALUE = -5 } }
+		ai_chance = { base = 20 }
+	}
+}
+
+ca_central_america.1033 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1033.t
+	desc = ca_central_america.1033.d
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_variable = ca_union_1921_member
+	}
+	option = {
+		name = ca_central_america.1033.a
+		default_option = yes
+		remove_variable = ca_union_1921_member
+		if = { limit = { has_modifier = ca_patria_mayor_mod } remove_modifier = ca_patria_mayor_mod }
+		if = { limit = { has_journal_entry = je_ca_patria_grande } ca_unity_change = { VALUE = -15 } }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_central_america.1034 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1034.t
+	desc = ca_central_america.1034.d
+	event_image = { video = "europenorthamerica_rich_and_poor" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_central_america.1034.a
+		default_option = yes
+		add_modifier = { name = ca_great_depression years = 5 }
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ca_central_america.1034.b
+		add_modifier = { name = ca_great_depression years = 5 }
+		add_modifier = { name = ca_foreign_coin years = 3 }
+		ai_chance = { base = 40 }
+	}
+}
+
+# Ambientacion (sorteo anual): huracan del Caribe con las condiciones de cosecha de vanilla
+ca_central_america.1041 = {
+	type = country_event
+	placement = root
+	title = ca_central_america.1041.t
+	desc = ca_central_america.1041.d
+	event_image = { video = "unspecific_devastation" }
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		NOT = { has_variable = ca_caribe_storm_cd }
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_HONDURAS
+				state_region = s:STATE_NICARAGUA
+				state_region = s:STATE_PANAMA
+				state_region = s:STATE_COSTA_RICA
+				state_region = s:STATE_GUATEMALA
+			}
+		}
+		ca_is_ca_national_country = yes
+	}
+	immediate = {
+		set_variable = { name = ca_caribe_storm_cd days = 1825 }
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_HONDURAS
+					state_region = s:STATE_NICARAGUA
+					state_region = s:STATE_PANAMA
+					state_region = s:STATE_COSTA_RICA
+					state_region = s:STATE_GUATEMALA
+				}
+			}
+			save_scope_as = ca_caribe_storm_state
+		}
+		scope:ca_caribe_storm_state.state_region = {
+			random_list = {
+				60 = { start_harvest_condition = torrential_rains }
+				40 = { start_harvest_condition = extreme_winds }
+			}
+		}
+	}
+	option = {
+		name = ca_central_america.1041.a
+		default_option = yes
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ca_central_america.1041.b
+		add_radicals = { value = small_radicals strata = lower }
 		ai_chance = { base = 40 }
 	}
 }

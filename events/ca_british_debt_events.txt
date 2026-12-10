@@ -643,7 +643,7 @@ ca_british_debt.14 = {
 		ca_debt_pressure_ge = { VALUE = ca_debt_pressure_default }
 		OR = {
 			in_default = yes
-			gold_reserves < 5000
+			gold_reserves < ca_money_medium
 		}
 		NOT = { has_variable = ca_debt_evt_14_cd }
 	}
@@ -691,6 +691,11 @@ ca_british_debt.15 = {
 	immediate = {
 		c:GBR ?= { save_scope_as = britain_scope }
 		set_variable = { name = ca_debt_evt_15_cd years = 5 }
+		c:GBR ?= { save_scope_as = ca_debt_creditor }
+		if = { # CAFM 3 dic: catalizador de coercion por la deuda (root = deudor, target = acreedor)
+			limit = { exists = scope:ca_debt_creditor }
+			cafm_catalyst_fire = { TYPE = catalyst_ca_debt_coercion TARGET = scope:ca_debt_creditor }
+		}
 	}
 
 	option = {
@@ -730,6 +735,11 @@ ca_british_debt.16 = {
 	immediate = {
 		c:GBR ?= { save_scope_as = britain_scope }
 		set_variable = { name = ca_debt_evt_16_cd years = 10 }
+		c:GBR ?= { save_scope_as = ca_debt_creditor }
+		if = { # CAFM 3 dic: catalizador de coercion por la deuda (root = deudor, target = acreedor)
+			limit = { exists = scope:ca_debt_creditor }
+			cafm_catalyst_fire = { TYPE = catalyst_ca_debt_coercion TARGET = scope:ca_debt_creditor }
+		}
 	}
 
 	option = {
@@ -776,6 +786,11 @@ ca_british_debt.17 = {
 	immediate = {
 		c:GBR ?= { save_scope_as = britain_scope }
 		set_variable = { name = ca_debt_evt_17_cd years = 10 }
+		c:GBR ?= { save_scope_as = ca_debt_creditor }
+		if = { # CAFM 3 dic: catalizador de coercion por la deuda (root = deudor, target = acreedor)
+			limit = { exists = scope:ca_debt_creditor }
+			cafm_catalyst_fire = { TYPE = catalyst_ca_debt_coercion TARGET = scope:ca_debt_creditor }
+		}
 	}
 
 	option = {

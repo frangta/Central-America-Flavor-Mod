@@ -656,7 +656,7 @@ ca_mosquitia_events.17 = {
 			text = mkt_protectorado_up_5_tt
 			change_variable = { name = mkt_protectorado add = 5 }
 		}
-		add_treasury = 10000
+		add_treasury = { value = ca_money_k multiply = 10 }
 		ai_chance = { base = 40 }
 	}
 }
@@ -689,7 +689,7 @@ ca_mosquitia_events.18 = {
 			text = mkt_reino_up_5_tt
 			change_variable = { name = mkt_reino add = 5 }
 		}
-		add_treasury = -8000
+		add_treasury = { value = ca_money_k multiply = -8 }
 		add_radicals = { value = 0.05 }
 		ai_chance = { base = 45 }
 	}
@@ -759,8 +759,141 @@ ca_mosquitia_events.20 = {
 			text = mkt_reino_up_10_tt
 			change_variable = { name = mkt_reino add = 10 }
 		}
-		add_treasury = -10000
+		add_treasury = { value = ca_money_k multiply = -10 }
 		ai_chance = { base = 40 }
 	}
 }
 
+ca_mosquitia_events.1001 = {
+	type = country_event
+	placement = root
+	title = ca_mosquitia_events.1001.t
+	desc = ca_mosquitia_events.1001.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_mosquitia_events.1001.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_mosquitia_events.1002 = {
+	type = country_event
+	placement = root
+	title = ca_mosquitia_events.1002.t
+	desc = ca_mosquitia_events.1002.d
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_religion.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_mkt_reserva
+	}
+	option = {
+		name = ca_mosquitia_events.1002.a
+		default_option = yes
+		ca_mkt_reserva_add = { VALUE = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_mosquitia_events.1003 = {
+	type = country_event
+	placement = root
+	title = ca_mosquitia_events.1003.t
+	desc = ca_mosquitia_events.1003.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_mkt_reserva
+	}
+	option = {
+		name = ca_mosquitia_events.1003.a
+		default_option = yes
+		ca_mkt_reserva_add = { VALUE = 15 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_mosquitia_events.1004 = {
+	type = country_event
+	placement = root
+	title = ca_mosquitia_events.1004.t
+	desc = ca_mosquitia_events.1004.d
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_mosquitia_events.1004.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = robert_henry_clarence TEMPLATE = cafm_robert_henry_clarence RULER = yes }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_mosquitia_events.1005 = {
+	type = country_event
+	placement = root
+	title = ca_mosquitia_events.1005.t
+	desc = ca_mosquitia_events.1005.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_mosquitia_events.1005.a
+		default_option = yes
+		ca_mkt_reserva_add = { VALUE = -20 }
+		change_relations = { country = c:GBR value = 20 }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ca_mosquitia_events.1005.b
+		ca_mkt_reserva_add = { VALUE = -30 }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 0 }
+	}
+}
+
+ca_mosquitia_events.1061 = {
+	type = country_event
+	placement = root
+	title = ca_mosquitia_events.1061.t
+	desc = ca_mosquitia_events.1061.d
+	flavor = ca_mosquitia_events.1061.f
+	event_image = { video = "unspecific_steam_ship" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_mosquitia_events.1061.a
+		default_option = yes
+		set_variable = ca_colonia_carlstadt
+		add_modifier = { name = ca_european_colony years = 10 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ca_mosquitia_events.1061.b
+		ai_chance = { base = 30 }
+	}
+}

@@ -183,7 +183,7 @@ ca_honduras_events.3 = {
 		name = ca_honduras_events.3.b
 		set_variable = hon_clero_expropiado
 		c:UCA ?= { ca_frca_front_change = { FRONT = conservative VALUE = 1 } } # F15 (E2)
-		add_treasury = 8000
+		add_treasury = { value = ca_money_k multiply = 8 }
 		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down_massive months = 36 } }
 		add_radicals = { value = medium_radicals pop_type = clergymen }
 		custom_tooltip = {
@@ -256,8 +256,8 @@ ca_honduras_events.4 = {
 	# Fortalecer la Casa de Moneda
 	option = {
 		name = ca_honduras_events.4.b
-		trigger = { gold_reserves >= 5000 }
-		add_treasury = -5000
+		trigger = { gold_reserves >= ca_money_medium }
+		add_treasury = { value = ca_money_k multiply = -5 }
 		add_modifier = { name = hon_casa_de_moneda months = 120 }
 		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = ca_ig_approval_up months = 24 } }
 		ai_chance = { base = 30 }
@@ -316,7 +316,7 @@ ca_honduras_events.5 = {
 		set_variable = hon_caoba_reclamada
 		c:UCA ?= { ca_frca_front_change = { FRONT = british VALUE = 1 } } # F15 (E2)
 		ca_agro_bar_change = { VALUE = 5 } # la tala de la costa norte (A2)
-		add_treasury = 5000
+		add_treasury = { value = ca_money_k multiply = 5 }
 		change_variable = { name = hon_british add = 5 }
 		c:UCA ?= { change_relations = { country = ROOT value = -15 } }
 		ai_chance = { base = 30 }
@@ -882,3 +882,236 @@ ca_honduras_events.42 = {
 	}
 }
 
+ca_honduras_events.1001 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1001.t
+	desc = ca_honduras_events.1001.d
+	event_image = { video = "southamerica_public_figure_assassination" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_walker
+		NOT = { has_global_variable = cafm_dead_walker }
+	}
+	option = {
+		name = ca_honduras_events.1001.a
+		default_option = yes
+		ca_walker_dies = yes
+		add_modifier = { name = ca_national_war_mod months = 24 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1002 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1002.t
+	desc = ca_honduras_events.1002.d
+	event_image = { video = "africa_diplomats_negotiating" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_honduras_events.1002.a
+		default_option = yes
+		ca_hon_bay_islands = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1011 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1011.t
+	desc = ca_honduras_events.1011.d
+	event_image = { video = "unspecific_reform" }
+	icon = "gfx/interface/icons/event_icons/event_constitutional.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	immediate = {
+		ca_rl_open = yes
+	}
+	option = {
+		name = ca_honduras_events.1011.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = marco_aurelio_soto TEMPLATE = hon_marco_aurelio_soto_character_template RULER = yes }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1012 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1012.t
+	desc = ca_honduras_events.1012.d
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+		NOT = { has_variable = ca_rl_meta_propia }
+	}
+	option = {
+		name = ca_honduras_events.1012.a
+		default_option = yes
+		set_variable = ca_rl_meta_propia
+		ca_era_add_company = { C = company_rosario_mining }
+		add_modifier = { name = hon_concesiones_mineras years = 10 }
+		add_modifier = { name = ca_foreign_capital_injection years = 5 }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_honduras_events.1012.b
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_honduras_events.1013 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1013.t
+	desc = ca_honduras_events.1013.d
+	event_image = { video = "africa_construction_colony" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+	}
+	option = {
+		name = ca_honduras_events.1013.a
+		default_option = yes
+		add_modifier = { name = hon_sede_tegucigalpa years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1021 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1021.t
+	desc = ca_honduras_events.1021.d
+	event_image = { video = "southamerica_election" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_honduras_events.1021.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = policarpo_bonilla TEMPLATE = cafm_policarpo_bonilla RULER = yes }
+		add_modifier = { name = ca_new_constitution_mod years = 5 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1022 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1022.t
+	desc = ca_honduras_events.1022.d
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_honduras_events.1022.a
+		default_option = yes
+		ca_era_add_company = { C = company_standard_fruit }
+		add_modifier = { name = ca_banana_concession_mod years = 20 }
+		add_modifier = { name = ca_foreign_monopoly_modifier years = 10 }
+		ca_us_pressure_add = { VALUE = 10 }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_honduras_events.1022.b
+		ig:ig_industrialists ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_honduras_events.1023 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1023.t
+	desc = ca_honduras_events.1023.d
+	event_image = { video = "europenorthamerica_before_the_battle" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_honduras_events.1023.a
+		default_option = yes
+		add_modifier = { name = ca_p11_foreign_mediation years = 3 }
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1031 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1031.t
+	desc = ca_honduras_events.1031.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_honduras_events.1031.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = carias TEMPLATE = cafm_tiburcio_carias RULER = yes }
+		add_modifier = { name = ca_p11_coup_regime years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_honduras_events.1024 = {
+	type = country_event
+	placement = root
+	title = ca_honduras_events.1024.t
+	desc = ca_honduras_events.1024.d
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_honduras_events.1024.a
+		default_option = yes
+		ca_era_add_company = { C = company_cuyamel_fruit }
+		add_modifier = { name = ca_banana_concession_mod years = 20 }
+		ca_us_pressure_add = { VALUE = 10 }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_honduras_events.1024.b
+		add_radicals = { value = small_radicals strata = upper }
+		ai_chance = { base = 10 }
+	}
+}

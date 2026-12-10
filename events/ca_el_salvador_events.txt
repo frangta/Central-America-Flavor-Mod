@@ -283,3 +283,200 @@ ca_el_salvador_events.13 = {
     	ai_chance = { base = 20 } # F21
     }
 }
+
+ca_el_salvador_events.1001 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1001.t
+	desc = ca_el_salvador_events.1001.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_guerra_nacional
+		NOT = { has_war_with = c:NIC }
+	}
+	option = {
+		name = ca_el_salvador_events.1001.a
+		default_option = yes
+		ca_gn_join_coalition = yes
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_el_salvador_events.1001.b
+		add_treasury = { value = ca_money_medium multiply = -1 }
+		ca_gn_progress_add = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_el_salvador_events.1011 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1011.t
+	desc = ca_el_salvador_events.1011.d
+	event_image = { video = "southamerica_war_civilians" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_global_variable = cafm_hc_gerardo_barrios
+		OR = {
+			has_global_variable = ca_world_historic
+			ruler ?= { this = global_var:cafm_hc_gerardo_barrios }
+		}
+	}
+	option = {
+		name = ca_el_salvador_events.1011.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = duenas TEMPLATE = els_francisco_duenas_character_template RULER = yes }
+		if = { limit = { has_global_variable = cafm_hc_gerardo_barrios } global_var:cafm_hc_gerardo_barrios = { exile_character = { exile_pool = ca_exile_pool } } }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_el_salvador_events.1012 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1012.t
+	desc = ca_el_salvador_events.1012.d
+	event_image = { video = "southamerica_election" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	immediate = {
+		ca_rl_open = yes
+	}
+	option = {
+		name = ca_el_salvador_events.1012.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = zaldivar TEMPLATE = cafm_rafael_zaldivar RULER = yes }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_el_salvador_events.1013 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1013.t
+	desc = ca_el_salvador_events.1013.d
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_agriculture.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_ca_reforma_liberal
+		NOT = { has_variable = ca_rl_meta_propia }
+	}
+	option = {
+		name = ca_el_salvador_events.1013.a
+		default_option = yes
+		set_variable = ca_rl_meta_propia
+		activate_law = law_type:law_commercialized_agriculture
+		add_radicals = { value = medium_radicals strata = lower }
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_up months = 60 } }
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ca_el_salvador_events.1013.b
+		add_modifier = { name = ca_peasant_concessions years = 5 }
+		ig:ig_landowners ?= { add_modifier = { name = ca_ig_approval_down months = 36 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+ca_el_salvador_events.1021 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1021.t
+	desc = ca_el_salvador_events.1021.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_el_salvador_events.1021.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = regalado TEMPLATE = cafm_tomas_regalado RULER = yes }
+		add_modifier = { name = ca_p11_coup_regime years = 4 }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_el_salvador_events.1031 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1031.t
+	desc = ca_el_salvador_events.1031.d
+	event_image = { video = "southamerica_election" }
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_el_salvador_events.1031.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = arturo_araujo TEMPLATE = cafm_arturo_araujo RULER = yes }
+		cafm_spawn_or_transfer = { KEY = hernandez_martinez TEMPLATE = cafm_maximiliano_hernandez_martinez RULER = no }
+		ai_chance = { base = 100 }
+	}
+}
+
+ca_el_salvador_events.1032 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1032.t
+	desc = ca_el_salvador_events.1032.d
+	event_image = { video = "unspecific_military_parade" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_el_salvador_events.1032.a
+		default_option = yes
+		cafm_spawn_or_transfer = { KEY = hernandez_martinez TEMPLATE = cafm_maximiliano_hernandez_martinez RULER = yes }
+		if = { limit = { has_global_variable = cafm_hc_arturo_araujo } global_var:cafm_hc_arturo_araujo = { exile_character = { exile_pool = ca_exile_pool } } }
+		add_modifier = { name = ca_p11_coup_regime years = 10 }
+		ai_chance = { base = 100 }
+	}
+}
+
+# Evento sobrio (decision 14 del autor): una sola opcion, sin premio por la represion.
+ca_el_salvador_events.1033 = {
+	type = country_event
+	placement = root
+	title = ca_el_salvador_events.1033.t
+	desc = ca_el_salvador_events.1033.d
+	flavor = ca_el_salvador_events.1033.f
+	event_image = { video = "unspecific_devastation" }
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = {
+	}
+	option = {
+		name = ca_el_salvador_events.1033.a
+		default_option = yes
+		add_radicals = { value = large_radicals strata = lower }
+		ig:ig_rural_folk ?= { add_modifier = { name = ca_ig_approval_down months = 120 } }
+		set_global_variable = cafm_dead_farabundo_marti
+		if = { limit = { has_global_variable = cafm_hc_farabundo_marti } global_var:cafm_hc_farabundo_marti = { kill_character = yes } }
+		ai_chance = { base = 1 }
+	}
+}

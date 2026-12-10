@@ -1,10 +1,10 @@
 ﻿namespace = ca_cos_pn
 
 # CAFM P15 - Pacificacion del Norte
-# .1-.7: despachadores ocultos. El evento .40 (10 may 1836) los programa con
+# .1-.7: despachadores ocultos. El evento ca_costa_rica_events.100 (10 may 1836) los programa con
 # days exactos, segun el calendario de Fernandez Guardia (1939). Cada uno revisa
 # su condicion al salir y lanza el evento visible.
-# .10: el motin de la Villa triunfa (Guanacaste en armas).
+# El motin triunfante (Guanacaste en armas) es ahora ca_costa_rica_events.104.
 
 ca_cos_pn.1 = {
 	type = country_event
@@ -17,7 +17,7 @@ ca_cos_pn.1 = {
 				NOT = { has_variable = ca_cos_pn_ligueros_fired }
 			}
 			set_variable = ca_cos_pn_ligueros_fired
-			trigger_event = { id = ca_costa_rica_events.41 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.101 popup = yes }
 		}
 	}
 }
@@ -33,7 +33,7 @@ ca_cos_pn.2 = {
 				NOT = { has_variable = ca_motin_villa_fired }
 			}
 			set_variable = ca_motin_villa_fired
-			trigger_event = { id = ca_costa_rica_events.4 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.102 popup = yes }
 		}
 	}
 }
@@ -49,7 +49,7 @@ ca_cos_pn.3 = {
 				NOT = { has_variable = ca_saqueo_bagaces_fired }
 			}
 			set_variable = ca_saqueo_bagaces_fired
-			trigger_event = { id = ca_costa_rica_events.6 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.105 popup = yes }
 		}
 	}
 }
@@ -65,7 +65,7 @@ ca_cos_pn.4 = {
 				NOT = { has_variable = ca_cos_pn_segundo_asalto_fired }
 			}
 			set_variable = ca_cos_pn_segundo_asalto_fired
-			trigger_event = { id = ca_costa_rica_events.61 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.106 popup = yes }
 		}
 	}
 }
@@ -83,7 +83,7 @@ ca_cos_pn.5 = {
 				var:ca_pacificacion_progress >= 40
 			}
 			set_variable = ca_desembarco_bolson_fired
-			trigger_event = { id = ca_costa_rica_events.7 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.107 popup = yes }
 		}
 	}
 }
@@ -100,7 +100,7 @@ ca_cos_pn.6 = {
 				has_variable = ca_cos_expedicion_en_campo
 			}
 			set_variable = ca_cos_pn_sapoa_fired
-			trigger_event = { id = ca_costa_rica_events.71 popup = yes }
+			trigger_event = { id = ca_costa_rica_events.108 popup = yes }
 		}
 	}
 }
@@ -117,42 +117,28 @@ ca_cos_pn.7 = {
 				exists = c:UCA
 			}
 			set_variable = ca_cos_pn_mediacion_pedida
-			c:UCA ?= { trigger_event = { id = ca_costa_rica_events.8 popup = yes } }
+			c:UCA ?= { trigger_event = { id = ca_costa_rica_events.109 popup = yes } }
 		}
 	}
 }
 
-# El motin de la Villa triunfa: los Ligueros de Quijano
-ca_cos_pn.10 = {
+# .8: los 500 de Zepeda cruzan (CAFM 5 dic). Lo programa .103.b si se tolero a Munoz
+# y Zepeda solo prometio ayuda condicional. 30 %: la Villa se alza otra vez (.104).
+ca_cos_pn.8 = {
 	type = country_event
-	placement = root
+	hidden = yes
 
-	title = ca_cos_pn.10.t
-	desc = ca_cos_pn.10.d
-	flavor = ca_cos_pn.10.f
-	event_image = { video = "unspecific_military_parade" }
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	duration = 3
+	trigger = {
+		has_journal_entry = je_ca_pacificacion_norte
+		NOT = { has_variable = ca_cos_pn_ligueros_alzados }
+		NOT = { has_variable = ca_cos_quijano_expulsado }
+		NOT = { has_global_variable = ca_nic_zepeda_expulsa }
+	}
 
 	immediate = {
-		ca_cos_pn_ligueros_rise = yes
-	}
-
-	# Que hablen las armas
-	option = {
-		name = ca_cos_pn.10.a
-		default_option = yes
-		add_loyalists = { value = 0.03 culture = cu:costa_rican }
-		ai_chance = { base = 70 }
-	}
-
-	# Pedir a Morazan que medie cuanto antes
-	option = {
-		name = ca_cos_pn.10.b
-		ca_cos_pn_progress_add = { VALUE = 5 }
-		ca_cos_change_soberania_effect = { VALUE = -5 }
-		ai_chance = { base = 30 }
+		random = {
+			chance = 30
+			trigger_event = { id = ca_costa_rica_events.104 popup = yes }
+		}
 	}
 }

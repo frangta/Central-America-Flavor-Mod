@@ -139,7 +139,7 @@ ca_el_salvador_events.16 = {
 			text = els_disolucion_up_8_tt
 			change_variable = { name = els_disolucion add = 8 }
 		}
-		add_treasury = 10000
+		add_treasury = { value = ca_money_k multiply = 10 }
 		ai_chance = { base = 40 }
 	}
 
@@ -360,7 +360,7 @@ ca_el_salvador_events.22 = {
 		trigger = {
 			ca_els_alt_history = yes
 		}
-		add_treasury = 5000
+		add_treasury = { value = ca_money_k multiply = 5 }
 		ig:ig_intelligentsia ?= { add_modifier = { name = ca_ig_approval_down months = 36 } }
 		ai_chance = { base = 20 }
 	}
@@ -598,7 +598,7 @@ ca_el_salvador_events.28 = {
 			text = els_malespin_up_10_tt
 			change_variable = { name = els_malespin add = 10 }
 		}
-		add_treasury = 20000
+		add_treasury = { value = ca_money_k multiply = 20 }
 		ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down_massive months = 36 } }
 		ai_chance = { base = 60 }
 	}
@@ -963,7 +963,7 @@ ca_el_salvador_events.35 = {
 	option = {
 		name = ca_el_salvador_events.35.b
 		set_variable = els_pagar_a_chatfield
-		add_treasury = -30000
+		add_treasury = { value = ca_money_k multiply = -30 }
 		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = ca_ig_approval_up months = 36 } }
 		ai_chance = { base = 40 }
 	}
@@ -1026,7 +1026,7 @@ ca_el_salvador_events.39 = {
 		name = ca_el_salvador_events.39.a
 		default_option = yes
 		set_variable = els_financia_montana
-		add_treasury = -20000
+		add_treasury = { value = ca_money_k multiply = -20 }
 		custom_tooltip = {
 			text = els_arada_up_20_tt
 			change_variable = { name = els_arada add = 20 }
