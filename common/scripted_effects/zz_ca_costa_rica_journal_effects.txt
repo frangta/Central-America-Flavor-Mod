@@ -502,6 +502,10 @@ ca_cos_aguila_beats_effect = {
 			NOT = { has_variable = ca_encrucijada_andina_fired }
 		}
 		set_variable = ca_encrucijada_andina_fired
+		if = { # CAFM 10 dic: las opciones de .406 leen esta variable
+			limit = { NOT = { has_variable = ca_morazan_invasion_prep } }
+			set_variable = { name = ca_morazan_invasion_prep value = 0 }
+		}
 		trigger_event = { id = ca_costa_rica_events.406 popup = yes }
 	}
 	# 7 abr 1842: Caldera
