@@ -1,0 +1,44 @@
+﻿
+
+# CAFM 6 dic: guerra de guerrillas centroamericana (Pacificacion del Norte, Sandino).
+# Copia de defend_guerilla_warfare de vanilla sin el requisito de rasgo: la puede dar cualquier
+# general de un pais en guerra de guerrillas (is_in_ca_guerilla_war) con >= 80 % de infanteria irregular.
+# Se deja un solo unit_morale_loss_mult (vanilla lo repite) y se suma la emboscada del mod.
+ca_defend_guerrilla_war = {
+	texture = "gfx/interface/icons/commander_order_icons/defend.dds"
+
+	military_type = army
+	behavior = defend
+
+	visible = {
+		has_role_of_type = general
+		owner ?= { is_in_ca_guerilla_war = yes }
+	}
+
+	possible = {
+		has_role_of_type = general
+		owner ?= { is_in_ca_guerilla_war = yes }
+		commander_military_formation ?= {
+			formation_army_unit_type_fraction = {
+				target = unit_type:combat_unit_type_irregular_infantry
+				value >= 0.8
+			}
+		}
+	}
+
+	modifier = {
+		unit_defense_mult = 0.1
+		unit_morale_loss_mult = 0.1
+		character_battle_condition_camouflaged_mult = 2
+		character_battle_condition_surprise_maneuver_mult = 1
+		character_battle_condition_guerilla_ambush_mult = 2
+	}
+
+	entity_animation = "defend"
+	clicksound = "event:/SFX/UI/Military/order_general_front_defend"
+	experience = 0.1
+
+	ai_weight = {
+		value = 3
+	}
+}

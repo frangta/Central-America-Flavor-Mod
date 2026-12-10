@@ -821,3 +821,438 @@ cafm_jose_guerrero = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_laureano_pineda = {
+	# Laureano Pineda - cast NIC - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Director Supremo 1851-1853 (democratico). Muere el 17 sep 1853.
+
+	first_name = "cafm_Laureano"
+	last_name = "cafm_Pineda"
+	historical = yes
+	female = no
+	birth_date = 1802.7.4
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+
+	traits = {
+		cautious
+		erudite
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_laureano_pineda value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:NIC ?= THIS
+			NOT = { has_global_variable = cafm_hc_laureano_pineda }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1853.9.17
+	}
+}
+
+cafm_jose_maria_estrada_nic = {
+	# Jose Maria Estrada - cast NIC - CAFM 6 dic (1850-1936) - certeza P (solo el ano)
+	# NOTAS: Presidente legitimista 12 mar-23 oct 1855. Asesinado en Ocotal el 13 ago 1856.
+
+	first_name = "cafm_Jose_Maria"
+	last_name = "cafm_Estrada"
+	historical = yes
+	female = no
+	birth_date = 1802.1.1
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_granadine_legitimism
+
+	traits = {
+		honorable
+		cautious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_jose_maria_estrada_nic value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_ponciano_corral = {
+	# Ponciano Corral - cast NIC - CAFM 6 dic (1850-1936) - certeza P (solo el ano)
+	# NOTAS: General legitimista. Firma la paz con Walker (23 oct 1855); fusilado el 8 nov 1855.
+
+	first_name = "cafm_Ponciano"
+	last_name = "cafm_Corral"
+	historical = yes
+	female = no
+	birth_date = 1805.1.1
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_granadine_legitimism
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		ambitious
+		basic_defensive_strategist
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_ponciano_corral value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_tomas_martinez_nic = {
+	# Tomas Martinez Guerrero - cast NIC - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Jefe legitimista en la Guerra Nacional; presidente 1857-1867. Muere en 1873.
+
+	first_name = "cafm_Tomas"
+	last_name = "cafm_Martinez_Guerrero"
+	historical = yes
+	female = no
+	birth_date = 1820.12.21
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		brave
+		experienced_political_operator
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_tomas_martinez_nic value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:NIC ?= THIS
+			NOT = { has_global_variable = cafm_hc_tomas_martinez_nic }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1873.3.12
+	}
+}
+
+cafm_jose_santos_zelaya = {
+	# Jose Santos Zelaya - cast NIC - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Presidente 25 jul 1893-21 dic 1909; reincorpora la Mosquitia (1894). No es Jose Francisco Zelaya (hon_jose_zelaya).
+
+	first_name = "cafm_Jose_Santos"
+	last_name = "cafm_Zelaya"
+	historical = yes
+	female = no
+	birth_date = 1853.11.1
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_coffee_liberalism
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		ambitious
+		imperious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_jose_santos_zelaya value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_adolfo_diaz = {
+	# Adolfo Diaz - cast NIC - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Conservador; presidente 1911-1917 y 1926-1929; pide la intervencion de EE. UU. (1912).
+
+	first_name = "cafm_Adolfo"
+	last_name = "cafm_Diaz"
+	historical = yes
+	female = no
+	birth_date = 1875.7.15
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = character_role_politician
+
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+
+	traits = {
+		cautious
+		tactful
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_adolfo_diaz value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:NIC ?= THIS
+			NOT = { has_global_variable = cafm_hc_adolfo_diaz }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_industrialists
+		}
+		earliest_usage_date = 1909.1.1
+		latest_usage_date = 1930.1.1
+	}
+}
+
+cafm_emiliano_chamorro = {
+	# Emiliano Chamorro - cast NIC - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: General conservador; firma el tratado Bryan-Chamorro (1914); presidente 1917-1921.
+
+	first_name = "cafm_Emiliano"
+	last_name = "cafm_Chamorro"
+	historical = yes
+	female = no
+	birth_date = 1871.5.11
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_granadine_legitimism
+
+	commander_rank = commander_rank_1
+	hq = region_central_america
+
+	traits = {
+		ambitious
+		brave
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_emiliano_chamorro value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_jose_maria_moncada = {
+	# Jose Maria Moncada - cast NIC - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: General liberal; firma el pacto del Espino Negro (1927); presidente 1929-1933.
+
+	first_name = "cafm_Jose_Maria"
+	last_name = "cafm_Moncada"
+	historical = yes
+	female = no
+	birth_date = 1870.12.8
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_liberal_leader
+
+	commander_rank = commander_rank_1
+	hq = region_central_america
+
+	traits = {
+		tactful
+		experienced_political_operator
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_moncada value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_juan_bautista_sacasa = {
+	# Juan Bautista Sacasa - cast NIC - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Medico liberal; presidente desde el 1 ene 1933.
+
+	first_name = "cafm_Juan_Bautista"
+	last_name = "cafm_Sacasa"
+	historical = yes
+	female = no
+	birth_date = 1874.12.21
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+
+	traits = {
+		honorable
+		cautious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_juan_bautista_sacasa value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:NIC ?= THIS
+			NOT = { has_global_variable = cafm_hc_juan_bautista_sacasa }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1925.1.1
+		latest_usage_date = 1936.6.9
+	}
+}
+
+cafm_augusto_cesar_sandino = {
+	# Augusto Cesar Sandino - cast NIC - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Jefe del Ejercito Defensor de la Soberania Nacional (1927-1933); asesinado el 21 feb 1934.
+
+	first_name = "cafm_Augusto_Cesar"
+	last_name = "cafm_Sandino"
+	historical = yes
+	female = no
+	birth_date = 1895.5.18
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_agitator
+
+	interest_group = ig_rural_folk
+	ideology = ideology_anti_imperialist_sovereigntism
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		brave
+		social_bandit
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_sandino value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_anastasio_somoza = {
+	# Anastasio Somoza Garcia - cast NIC - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Jefe director de la Guardia Nacional desde 1933.
+
+	first_name = "cafm_Anastasio"
+	last_name = "cafm_Somoza_Garcia"
+	historical = yes
+	female = no
+	birth_date = 1896.2.1
+	culture = cu:nicaraguan
+	religion = rel:catholic
+	home_region = STATE_NICARAGUA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_central_america_caudillo
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		ambitious
+		ruthless
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_nic
+		set_global_variable = { name = cafm_hc_somoza value = this }
+		set_variable = cafm_hc_registered
+	}
+}

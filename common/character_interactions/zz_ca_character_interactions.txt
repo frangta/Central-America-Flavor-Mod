@@ -1,0 +1,204 @@
+﻿
+
+# CAFM 6 dic: interacciones de personaje (CAFM_VANILLA_COSECHAS_INTERACCIONES_ORDENES.md, §3).
+# Scope: el personaje; el pais que actua es scope:actor. Modelos de vanilla: exile_character,
+# invite_exile / return_to_home_country y sway_to_bonapartism.
+
+# --- Desterrar al exilio centroamericano (ca_exile_pool) ---
+ca_exile_to_ca_pool = {
+	clicksound = "event:/SFX/DLC/1.3_ip1/UI/exile_character"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor = { ca_is_ca_national_country = yes }
+		is_in_exile_pool = no
+		is_in_void = no
+		is_ruler_of_own_country = no
+		is_heir_of_own_country = no
+		OR = {
+			has_role_of_type = politician
+			has_role_of_type = agitator
+			has_role_of_type = general
+		}
+	}
+
+	show_requirements = yes
+
+	possible = {
+		is_busy = no
+		scope:actor = {
+			NOR = {
+				has_law_or_variant = law_type:law_protected_speech
+				has_law_or_variant = law_type:law_guaranteed_liberties
+			}
+		}
+		interest_group ?= {
+			is_in_government = no
+		}
+	}
+
+	effect = {
+		interest_group ?= {
+			add_modifier = { name = ca_ig_approval_down months = 24 }
+		}
+		exile_character = { exile_pool = ca_exile_pool }
+	}
+
+	cooldown = { months = 12 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+# --- Invitar a volver a un desterrado del propio pais ---
+ca_invite_back_from_exile = {
+	clicksound = "event:/SFX/DLC/1.3_ip1/UI/character_invite"
+
+	potential = {
+		is_in_exile_pool = yes
+		scope:actor = { ca_is_ca_national_country = yes }
+		home_country ?= scope:actor
+	}
+
+	show_requirements = yes
+	ai_considers_exiles = yes
+
+	possible = {
+		scope:actor = {
+			NOT = { has_law_or_variant = law_type:law_closed_borders }
+		}
+	}
+
+	effect = {
+		transfer_character = scope:actor
+		hidden_effect = {
+			free_from_exile_effect = yes
+		}
+		interest_group ?= {
+			add_modifier = { name = ca_ig_approval_up months = 24 }
+		}
+	}
+
+	cooldown = { months = 12 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 10
+	}
+}
+
+# --- Ganar para la causa: la Reforma liberal (bloque B) ---
+ca_win_for_the_reform = {
+	potential = {
+		owner ?= scope:actor
+		scope:actor = { has_journal_entry = je_ca_reforma_liberal }
+		is_ruler_of_own_country = no
+		is_heir_of_own_country = no
+		has_role_of_type = politician
+		NOT = { has_ideology = ideology:ideology_coffee_liberalism }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ca_win_for_the_reform_ig_tt
+			interest_group ?= {
+				is_in_government = yes
+				OR = {
+					is_interest_group_type = ig_landowners
+					is_interest_group_type = ig_industrialists
+					is_interest_group_type = ig_intelligentsia
+					is_interest_group_type = ig_petty_bourgeoisie
+				}
+			}
+		}
+		NOR = {
+			has_ideology = ideology:ideology_theocrat
+			has_ideology = ideology:ideology_traditionalist
+			has_ideology = ideology:ideology_granadine_legitimism
+		}
+	}
+
+	effect = {
+		set_ideology = ideology:ideology_coffee_liberalism
+		scope:actor = {
+			ig:ig_devout ?= { add_modifier = { name = ca_ig_approval_down months = 24 } }
+		}
+	}
+
+	cooldown = { months = 24 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 20
+	}
+}
+
+# --- Ganar para la causa: la Union (je_ca_patria_grande) ---
+ca_win_for_the_union = {
+	potential = {
+		owner ?= scope:actor
+		scope:actor = { has_journal_entry = je_ca_patria_grande }
+		is_ruler_of_own_country = no
+		is_heir_of_own_country = no
+		has_role_of_type = politician
+		NOT = { has_ideology = ideology:ideology_ca_late_unionist }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ca_win_for_the_union_tt
+			scope:actor = {
+				has_variable = ca_unity
+				var:ca_unity >= 30
+			}
+		}
+		interest_group ?= { is_in_government = yes }
+	}
+
+	effect = {
+		set_ideology = ideology:ideology_ca_late_unionist
+		scope:actor = { ca_unity_change = { VALUE = 3 } }
+	}
+
+	cooldown = { months = 24 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 10
+	}
+}
+
+# --- Ganar para la causa: la soberania (bloque D, con la ocupacion) ---
+ca_win_for_sovereignty = {
+	potential = {
+		owner ?= scope:actor
+		scope:actor = {
+			has_journal_entry = je_ca_intervencion
+			has_modifier = ca_us_occupation
+		}
+		is_ruler_of_own_country = no
+		is_heir_of_own_country = no
+		has_role_of_type = politician
+		NOT = { has_ideology = ideology:ideology_anti_imperialist_sovereigntism }
+	}
+
+	possible = {
+		interest_group ?= {
+			NOT = { is_interest_group_type = ig_industrialists }
+		}
+	}
+
+	effect = {
+		set_ideology = ideology:ideology_anti_imperialist_sovereigntism
+		scope:actor = { ca_us_pressure_add = { VALUE = 5 } }
+	}
+
+	cooldown = { months = 24 }
+	show_confirmation_box = yes
+
+	ai_chance = {
+		value = 10
+	}
+}

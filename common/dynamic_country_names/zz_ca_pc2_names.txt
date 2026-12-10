@@ -5,3 +5,11 @@ PC2 = {
 	# Partido de Guanacaste, subdito de Costa Rica
 	dynamic_country_name = { name = dyn_c_ca_pc2_partido adjective = PC2_ADJ is_main_tag_only = yes priority = 100 trigger = { exists = scope:actor exists = c:COS scope:actor = { is_subject_of = c:COS } } }
 }
+
+# CAFM 6 dic: Leon de los democraticos (1854) y el ejercito de Sandino (PN5, 1927)
+PN1 = {
+	dynamic_country_name = { name = dyn_c_ca_pn1_democratas adjective = PN1_ADJ is_main_tag_only = yes priority = 200 trigger = { exists = scope:actor scope:actor = { has_variable = ca_pn1_democratas } } }
+}
+PN5 = {
+	dynamic_country_name = { name = dyn_c_ca_pn5_edsn adjective = dyn_c_ca_pn5_edsn_adj is_main_tag_only = yes priority = 200 trigger = { exists = scope:actor scope:actor = { has_variable = ca_edsn } } }
+}

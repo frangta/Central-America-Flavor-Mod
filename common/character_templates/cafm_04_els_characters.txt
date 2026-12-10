@@ -672,3 +672,245 @@ cafm_joaquin_eufrasio_guzman = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_rafael_campo = {
+	# Rafael Campo - cast ELS - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Presidente 12 feb 1856-1 feb 1858; manda tropas contra Walker.
+
+	first_name = "cafm_Rafael"
+	last_name = "cafm_Campo"
+	historical = yes
+	female = no
+	birth_date = 1813.10.24
+	culture = cu:el_salvadorian
+	religion = rel:catholic
+	home_region = STATE_SAN_SALVADOR
+
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+
+	traits = {
+		cautious
+		tactful
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_els
+		set_global_variable = { name = cafm_hc_rafael_campo value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:ELS ?= THIS
+			NOT = { has_global_variable = cafm_hc_rafael_campo }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1870.1.1
+	}
+}
+
+cafm_rafael_zaldivar = {
+	# Rafael Zaldivar - cast ELS - CAFM 6 dic (1850-1936) - certeza P (solo el ano)
+	# NOTAS: Medico; presidente 1 may 1876-21 jun 1885. Firma la extincion de las comunidades (1881).
+
+	first_name = "cafm_Rafael"
+	last_name = "cafm_Zaldivar"
+	historical = yes
+	female = no
+	birth_date = 1834.1.1
+	culture = cu:el_salvadorian
+	religion = rel:catholic
+	home_region = STATE_SAN_SALVADOR
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_market_liberal
+
+	traits = {
+		erudite
+		ambitious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_els
+		set_global_variable = { name = cafm_hc_zaldivar value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:ELS ?= THIS
+			NOT = { has_global_variable = cafm_hc_zaldivar }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1890.1.1
+	}
+}
+
+cafm_tomas_regalado = {
+	# Tomas Regalado - cast ELS - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: General; toma el poder el 13-14 nov 1898 y disuelve la Republica Mayor. Presidente hasta el 1 mar 1903.
+
+	first_name = "cafm_Tomas"
+	last_name = "cafm_Regalado"
+	historical = yes
+	female = no
+	birth_date = 1861.11.7
+	culture = cu:el_salvadorian
+	religion = rel:catholic
+	home_region = STATE_SAN_SALVADOR
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_central_america_caudillo
+
+	commander_rank = commander_rank_1
+	hq = region_central_america
+
+	traits = {
+		reckless
+		ambitious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_els
+		set_global_variable = { name = cafm_hc_regalado value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_arturo_araujo = {
+	# Arturo Araujo - cast ELS - CAFM 6 dic (1850-1936) - certeza P (solo el ano)
+	# NOTAS: Ingeniero y terrateniente laborista; presidente 1 mar-2 dic 1931, derrocado por los militares.
+
+	first_name = "cafm_Arturo"
+	last_name = "cafm_Araujo"
+	historical = yes
+	female = no
+	birth_date = 1878.1.1
+	culture = cu:el_salvadorian
+	religion = rel:catholic
+	home_region = STATE_SAN_SALVADOR
+
+	role = character_role_politician
+
+	interest_group = ig_trade_unions
+	ideology = ideology_reformer
+
+	traits = {
+		honorable
+		cautious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_els
+		set_global_variable = { name = cafm_hc_arturo_araujo value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:ELS ?= THIS
+			NOT = { has_global_variable = cafm_hc_arturo_araujo }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1925.1.1
+		latest_usage_date = 1932.1.1
+	}
+}
+
+cafm_maximiliano_hernandez_martinez = {
+	# Maximiliano Hernandez Martinez - cast ELS - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: General y vicepresidente de Araujo; presidente desde el 4 dic 1931.
+
+	first_name = "cafm_Maximiliano"
+	last_name = "cafm_Hernandez_Martinez"
+	historical = yes
+	female = no
+	birth_date = 1882.10.21
+	culture = cu:el_salvadorian
+	religion = rel:catholic
+	home_region = STATE_SAN_SALVADOR
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_central_america_caudillo
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		cruel
+		meticulous
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_els
+		set_global_variable = { name = cafm_hc_hernandez_martinez value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_farabundo_marti = {
+	# Farabundo Marti - cast ELS - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Dirigente comunista; secretario de Sandino; fusilado el 1 feb 1932.
+
+	first_name = "cafm_Farabundo"
+	last_name = "cafm_Marti"
+	historical = yes
+	female = no
+	birth_date = 1893.5.5
+	culture = cu:el_salvadorian
+	religion = rel:catholic
+	home_region = STATE_SAN_SALVADOR
+
+	role = character_role_agitator
+
+	interest_group = ig_trade_unions
+	ideology = ideology_vanguardist
+
+	traits = {
+		firebrand
+		brave
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_els
+		set_global_variable = { name = cafm_hc_farabundo_marti value = this }
+		set_variable = cafm_hc_registered
+	}
+}

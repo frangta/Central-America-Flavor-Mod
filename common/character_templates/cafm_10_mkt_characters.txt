@@ -86,3 +86,38 @@ TRY_REPLACE:MKT_george_augustus_frederic = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_robert_henry_clarence = {
+	# Robert Henry Clarence - cast MKT - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Ultimo jefe hereditario de la Reserva Mosquita (1890-1894); muere en Kingston en 1908.
+
+	first_name = "cafm_Robert_Henry"
+	last_name = "cafm_Clarence"
+	historical = yes
+	female = no
+	birth_date = 1872.9.6
+	culture = cu:miskito
+	religion = rel:protestant
+	home_region = STATE_NICARAGUA
+
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_ca_moravian_pietism
+
+	traits = {
+		tactful
+		pious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_mkt
+		set_global_variable = { name = cafm_hc_robert_henry_clarence value = this }
+		set_variable = cafm_hc_registered
+	}
+}

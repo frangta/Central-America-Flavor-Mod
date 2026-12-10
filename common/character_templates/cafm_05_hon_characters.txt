@@ -654,3 +654,100 @@ hon_marco_aurelio_soto_character_template = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_policarpo_bonilla = {
+	# Policarpo Bonilla - cast HON - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Liberal; presidente 1894-1899; firma el Tratado de Amapala (1895).
+
+	first_name = "cafm_Policarpo"
+	last_name = "cafm_Bonilla"
+	historical = yes
+	female = no
+	birth_date = 1858.3.17
+	culture = cu:honduran
+	religion = rel:catholic
+	home_region = STATE_HONDURAS
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+
+	traits = {
+		erudite
+		tactful
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_hon
+		set_global_variable = { name = cafm_hc_policarpo_bonilla value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:HON ?= THIS
+			NOT = { has_global_variable = cafm_hc_policarpo_bonilla }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1903.1.1
+	}
+}
+
+cafm_tiburcio_carias = {
+	# Tiburcio Carias Andino - cast HON - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: General nacionalista; presidente desde el 1 feb 1933.
+
+	first_name = "cafm_Tiburcio"
+	last_name = "cafm_Carias_Andino"
+	historical = yes
+	female = no
+	birth_date = 1876.3.5
+	culture = cu:honduran
+	religion = rel:catholic
+	home_region = STATE_HONDURAS
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_central_america_caudillo
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		cautious
+		imperious
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_hon
+		set_global_variable = { name = cafm_hc_carias value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:HON ?= THIS
+			NOT = { has_global_variable = cafm_hc_carias }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1920.1.1
+		latest_usage_date = 1949.1.1
+	}
+}

@@ -289,3 +289,96 @@ pnm_santiago_guardia_character_template = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_manuel_amador_guerrero = {
+	# Manuel Amador Guerrero - cast PNM - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Medico; primer presidente de la Republica de Panama (1904-1908).
+
+	first_name = "cafm_Manuel"
+	last_name = "cafm_Amador_Guerrero"
+	historical = yes
+	female = no
+	birth_date = 1833.6.30
+	culture = cu:panamanian
+	religion = rel:catholic
+	home_region = STATE_PANAMA
+
+	role = character_role_politician
+
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_market_liberal
+
+	traits = {
+		cautious
+		tactful
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_pnm
+		set_global_variable = { name = cafm_hc_amador_guerrero value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:PNM ?= THIS
+			NOT = { has_global_variable = cafm_hc_amador_guerrero }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+		earliest_usage_date = 1903.11.3
+		latest_usage_date = 1909.5.2
+	}
+}
+
+cafm_belisario_porras = {
+	# Belisario Porras - cast PNM - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Liberal; presidente 1912-1916 y 1918-1924.
+
+	first_name = "cafm_Belisario"
+	last_name = "cafm_Porras"
+	historical = yes
+	female = no
+	birth_date = 1856.11.28
+	culture = cu:panamanian
+	religion = rel:catholic
+	home_region = STATE_PANAMA
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+
+	traits = {
+		innovative
+		charismatic
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_pnm
+		set_global_variable = { name = cafm_hc_belisario_porras value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:PNM ?= THIS
+			NOT = { has_global_variable = cafm_hc_belisario_porras }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1904.1.1
+		latest_usage_date = 1924.10.1
+	}
+}

@@ -738,3 +738,164 @@ cos_bernardo_soto_character_template = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_jose_maria_montealegre = {
+	# Jose Maria Montealegre Fernandez - cast COS - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Medico y cafetalero; presidente 14 ago 1859-8 may 1863 tras el golpe contra Mora.
+
+	first_name = "cafm_Jose_Maria"
+	last_name = "cafm_Montealegre_Fernandez"
+	historical = yes
+	female = no
+	birth_date = 1815.3.19
+	culture = cu:costa_rican
+	religion = rel:catholic
+	home_region = STATE_COSTA_RICA
+
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_market_liberal
+
+	traits = {
+		meticulous
+		tactful
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_cos
+		set_global_variable = { name = cafm_hc_montealegre value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:COS ?= THIS
+			NOT = { has_global_variable = cafm_hc_montealegre }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1872.1.1
+	}
+}
+
+cafm_federico_tinoco = {
+	# Federico Tinoco Granados - cast COS - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Ministro de Guerra; golpe del 27 ene 1917; sale del pais el 12 ago 1919.
+
+	first_name = "cafm_Federico"
+	last_name = "cafm_Tinoco_Granados"
+	historical = yes
+	female = no
+	birth_date = 1868.11.21
+	culture = cu:costa_rican
+	religion = rel:catholic
+	home_region = STATE_COSTA_RICA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+
+	commander_rank = commander_rank_1
+	hq = region_central_america
+
+	traits = {
+		ambitious
+		arrogant
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_cos
+		set_global_variable = { name = cafm_hc_tinoco value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_ricardo_jimenez = {
+	# Ricardo Jimenez Oreamuno - cast COS - CAFM 6 dic (1850-1936) - certeza P
+	# NOTAS: Liberal del Olimpo; presidente 1910-1914, 1924-1928 y 1932-1936.
+
+	first_name = "cafm_Ricardo"
+	last_name = "cafm_Jimenez_Oreamuno"
+	historical = yes
+	female = no
+	birth_date = 1859.2.6
+	culture = cu:costa_rican
+	religion = rel:catholic
+	home_region = STATE_COSTA_RICA
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_olympus_liberalism
+
+	traits = {
+		erudite
+		tactful
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_cos
+		set_global_variable = { name = cafm_hc_ricardo_jimenez value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:COS ?= THIS
+			NOT = { has_global_variable = cafm_hc_ricardo_jimenez }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1900.1.1
+		latest_usage_date = 1936.5.8
+	}
+}
+
+cafm_toribio_arguello = {
+	# Toribio Arguello - cast COS - CAFM 6 dic (eleccion de 1837) - certeza M (ano aproximado, sin fuente)
+	# NOTAS: Candidato a jefe de Estado en 1837 (2 electores, TSE). Solo gobierna si gana la opcion c de las elecciones de 1837 (.300).
+
+	first_name = "cafm_Toribio"
+	last_name = "cafm_Arguello"
+	historical = yes
+	female = no
+	birth_date = 1790.1.1
+	culture = cu:costa_rican
+	religion = rel:catholic
+	home_region = STATE_COSTA_RICA
+
+	role = character_role_politician
+
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+
+	traits = {
+		cautious
+		honorable
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_cos
+		set_global_variable = { name = cafm_hc_toribio_arguello value = this }
+		set_variable = cafm_hc_registered
+	}
+}

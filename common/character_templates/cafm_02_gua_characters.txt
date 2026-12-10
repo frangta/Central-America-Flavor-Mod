@@ -906,3 +906,136 @@ cafm_juan_antonio_martinez = {
 		set_variable = cafm_hc_registered # CAFM P18
 	}
 }
+
+# =====================================================================
+# CAFM 6 dic: personajes 1850-1936
+# =====================================================================
+cafm_jose_maria_reina_barrios = {
+	# Jose Maria Reina Barrios - cast GUA - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Presidente 15 mar 1892-8 feb 1898; asesinado el 8 feb 1898.
+
+	first_name = "cafm_Jose_Maria"
+	last_name = "cafm_Reina_Barrios"
+	historical = yes
+	female = no
+	birth_date = 1854.12.24
+	culture = cu:guatemalan
+	religion = rel:catholic
+	home_region = STATE_GUATEMALA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_coffee_liberalism
+
+	commander_rank = commander_rank_1
+	hq = region_central_america
+
+	traits = {
+		ambitious
+		innovative
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_gua
+		set_global_variable = { name = cafm_hc_reina_barrios value = this }
+		set_variable = cafm_hc_registered
+	}
+}
+
+cafm_manuel_estrada_cabrera = {
+	# Manuel Estrada Cabrera - cast GUA - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: Presidente 8 feb 1898-15 abr 1920. Muere el 24 sep 1924.
+
+	first_name = "cafm_Manuel"
+	last_name = "cafm_Estrada_Cabrera"
+	historical = yes
+	female = no
+	birth_date = 1857.11.21
+	culture = cu:guatemalan
+	religion = rel:catholic
+	home_region = STATE_GUATEMALA
+
+	role = character_role_politician
+
+	interest_group = ig_landowners
+	ideology = ideology_authoritarian
+
+	traits = {
+		cruel
+		experienced_political_operator
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_gua
+		set_global_variable = { name = cafm_hc_estrada_cabrera value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:GUA ?= THIS
+			NOT = { has_global_variable = cafm_hc_estrada_cabrera }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1892.1.1
+		latest_usage_date = 1920.4.15
+	}
+}
+
+cafm_jorge_ubico = {
+	# Jorge Ubico - cast GUA - CAFM 6 dic (1850-1936) - certeza V
+	# NOTAS: General; presidente desde el 14 feb 1931.
+
+	first_name = "cafm_Jorge"
+	last_name = "cafm_Ubico"
+	historical = yes
+	female = no
+	birth_date = 1878.11.10
+	culture = cu:guatemalan
+	religion = rel:catholic
+	home_region = STATE_GUATEMALA
+
+	role = general
+	role = character_role_politician
+
+	interest_group = ig_armed_forces
+	ideology = ideology_central_america_caudillo
+
+	commander_rank = commander_rank_2
+	hq = region_central_america
+
+	traits = {
+		imperious
+		meticulous
+	}
+
+	trait_generation = { }
+
+	on_created = {
+		set_variable = cafm_cast_gua
+		set_global_variable = { name = cafm_hc_ubico value = this }
+		set_variable = cafm_hc_registered
+	}
+
+	interest_group_leader_usage = {
+		country_trigger = {
+			c:GUA ?= THIS
+			NOT = { has_global_variable = cafm_hc_ubico }
+		}
+		interest_group_trigger = {
+			is_marginal = no
+			is_interest_group_type = ig_armed_forces
+		}
+		earliest_usage_date = 1920.1.1
+		latest_usage_date = 1944.7.1
+	}
+}
